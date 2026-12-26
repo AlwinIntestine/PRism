@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "PRISM issue fit",
+  "version": "1.0.0",
+  "description": "Shows the PRISM fit score (fit x merge chance x availability) on GitHub issue pages and issue lists.",
+  "permissions": ["storage"],
+  "host_permissions": ["http://localhost:8000/*", "http://127.0.0.1:8000/*"],
+  "optional_host_permissions": ["http://*/*", "https://*/*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://github.com/*"],
+      "js": ["content.js"],
+      "css": ["badge.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": { "default_popup": "popup.html", "default_title": "PRISM settings" }
+}

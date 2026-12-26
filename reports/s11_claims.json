@@ -1,0 +1,536 @@
+{
+  "n_comments_collected": 50992,
+  "n_comments_regex_positive": 3877,
+  "strata_population": {
+    "other_neg": 26563,
+    "hard_neg": 20552,
+    "regex_pos": 3877
+  },
+  "strata_labelled": {
+    "regex_pos": 290,
+    "hard_neg": 160,
+    "other_neg": 150
+  },
+  "n_labelled": 600,
+  "n_labelled_claims": 258,
+  "labelled_claims_per_stratum": {
+    "hard_neg": 27,
+    "other_neg": 13,
+    "regex_pos": 218
+  },
+  "estimated_claim_share_natural_mix": 0.1703,
+  "labelled_crosstab_regex_vs_hand": {
+    "regex0_hand0": 270,
+    "regex0_hand1": 40,
+    "regex1_hand0": 72,
+    "regex1_hand1": 218
+  },
+  "cv_results": {
+    "regex_rule": {
+      "sample": {
+        "precision": 0.7517,
+        "recall": 0.845,
+        "f1": 0.7956
+      },
+      "natural_mix": {
+        "precision": 0.7517,
+        "recall": 0.3356,
+        "f1": 0.464
+      },
+      "fold_f1_mean": 0.7963,
+      "fold_f1_std": 0.0258,
+      "natural_fold_f1_mean": 0.4682,
+      "natural_fold_f1_std": 0.0536
+    },
+    "nb_word_a0.1": {
+      "sample": {
+        "precision": 0.817,
+        "recall": 0.7093,
+        "f1": 0.7593,
+        "roc_auc": 0.869
+      },
+      "natural_mix": {
+        "precision": 0.5431,
+        "recall": 0.5329,
+        "f1": 0.538,
+        "roc_auc": 0.796
+      },
+      "fold_f1_mean": 0.7585,
+      "fold_f1_std": 0.0399,
+      "natural_fold_f1_mean": 0.5362,
+      "natural_fold_f1_std": 0.0499
+    },
+    "nb_word_a0.3": {
+      "sample": {
+        "precision": 0.8318,
+        "recall": 0.6899,
+        "f1": 0.7542,
+        "roc_auc": 0.8709
+      },
+      "natural_mix": {
+        "precision": 0.5979,
+        "recall": 0.512,
+        "f1": 0.5516,
+        "roc_auc": 0.7974
+      },
+      "fold_f1_mean": 0.7535,
+      "fold_f1_std": 0.0452,
+      "natural_fold_f1_mean": 0.5482,
+      "natural_fold_f1_std": 0.0483
+    },
+    "nb_word_a1.0": {
+      "sample": {
+        "precision": 0.8587,
+        "recall": 0.6124,
+        "f1": 0.7149,
+        "roc_auc": 0.8658
+      },
+      "natural_mix": {
+        "precision": 0.6279,
+        "recall": 0.4114,
+        "f1": 0.4971,
+        "roc_auc": 0.7925
+      },
+      "fold_f1_mean": 0.7148,
+      "fold_f1_std": 0.0155,
+      "natural_fold_f1_mean": 0.4963,
+      "natural_fold_f1_std": 0.0349
+    },
+    "cnb_char": {
+      "sample": {
+        "precision": 0.7978,
+        "recall": 0.5659,
+        "f1": 0.6621,
+        "roc_auc": 0.822
+      },
+      "natural_mix": {
+        "precision": 0.5655,
+        "recall": 0.4892,
+        "f1": 0.5246,
+        "roc_auc": 0.7862
+      },
+      "fold_f1_mean": 0.6617,
+      "fold_f1_std": 0.053,
+      "natural_fold_f1_mean": 0.5248,
+      "natural_fold_f1_std": 0.0971
+    },
+    "nb_word_char": {
+      "sample": {
+        "precision": 0.7802,
+        "recall": 0.7016,
+        "f1": 0.7388,
+        "roc_auc": 0.8573
+      },
+      "natural_mix": {
+        "precision": 0.5017,
+        "recall": 0.5752,
+        "f1": 0.536,
+        "roc_auc": 0.8037
+      },
+      "fold_f1_mean": 0.7374,
+      "fold_f1_std": 0.0533,
+      "natural_fold_f1_mean": 0.5392,
+      "natural_fold_f1_std": 0.0679
+    },
+    "nb_word_char_regex": {
+      "sample": {
+        "precision": 0.7869,
+        "recall": 0.7442,
+        "f1": 0.7649,
+        "roc_auc": 0.8765
+      },
+      "natural_mix": {
+        "precision": 0.5555,
+        "recall": 0.5789,
+        "f1": 0.5669,
+        "roc_auc": 0.809
+      },
+      "fold_f1_mean": 0.7643,
+      "fold_f1_std": 0.0477,
+      "natural_fold_f1_mean": 0.5656,
+      "natural_fold_f1_std": 0.056
+    },
+    "logreg_word_char": {
+      "sample": {
+        "precision": 0.8599,
+        "recall": 0.6899,
+        "f1": 0.7656,
+        "roc_auc": 0.904
+      },
+      "natural_mix": {
+        "precision": 0.6948,
+        "recall": 0.5273,
+        "f1": 0.5995,
+        "roc_auc": 0.8593
+      },
+      "fold_f1_mean": 0.7665,
+      "fold_f1_std": 0.0359,
+      "natural_fold_f1_mean": 0.5955,
+      "natural_fold_f1_std": 0.0536
+    },
+    "logreg_word_char_regex": {
+      "sample": {
+        "precision": 0.792,
+        "recall": 0.8411,
+        "f1": 0.8158,
+        "roc_auc": 0.9124
+      },
+      "natural_mix": {
+        "precision": 0.8099,
+        "recall": 0.3738,
+        "f1": 0.5115,
+        "roc_auc": 0.8363
+      },
+      "fold_f1_mean": 0.8166,
+      "fold_f1_std": 0.0206,
+      "natural_fold_f1_mean": 0.5115,
+      "natural_fold_f1_std": 0.0392
+    },
+    "linear_svm_word_char": {
+      "sample": {
+        "precision": 0.8227,
+        "recall": 0.7016,
+        "f1": 0.7573,
+        "roc_auc": 0.8994
+      },
+      "natural_mix": {
+        "precision": 0.5922,
+        "recall": 0.5451,
+        "f1": 0.5677,
+        "roc_auc": 0.8537
+      },
+      "fold_f1_mean": 0.7577,
+      "fold_f1_std": 0.0297,
+      "natural_fold_f1_mean": 0.5633,
+      "natural_fold_f1_std": 0.0539
+    },
+    "knn_word_k15": {
+      "sample": {
+        "precision": 0.7681,
+        "recall": 0.7829,
+        "f1": 0.7754,
+        "roc_auc": 0.8768
+      },
+      "natural_mix": {
+        "precision": 0.4723,
+        "recall": 0.5963,
+        "f1": 0.5271,
+        "roc_auc": 0.795
+      },
+      "fold_f1_mean": 0.776,
+      "fold_f1_std": 0.0299,
+      "natural_fold_f1_mean": 0.5277,
+      "natural_fold_f1_std": 0.0579
+    }
+  },
+  "chosen": {
+    "name": "nb_word_char_regex",
+    "why": "criterion = mean natural-mix fold F1. Best = logreg_word_char (0.596); best Naive Bayes = nb_word_char_regex (0.566); gap 0.030 vs fold-to-fold std 0.054 -> Naive Bayes is within noise, so we keep the simpler, faster, explainable Bayesian model",
+    "threshold": 0.8013,
+    "threshold_rule": "max natural-mix F1 on stratified 5-fold out-of-fold probabilities",
+    "sample_at_threshold": {
+      "precision": 0.8947,
+      "recall": 0.6589,
+      "f1": 0.7589,
+      "roc_auc": 0.8765
+    },
+    "natural_mix_at_threshold": {
+      "precision": 0.827,
+      "recall": 0.4808,
+      "f1": 0.6081,
+      "roc_auc": 0.809
+    },
+    "sample_optimal_threshold_(not_used)": 0.4331,
+    "confusion_matrix_at_threshold": [
+      [
+        322,
+        20
+      ],
+      [
+        88,
+        170
+      ]
+    ],
+    "regex_confusion_matrix": [
+      [
+        270,
+        72
+      ],
+      [
+        40,
+        218
+      ]
+    ],
+    "regex_missed_claims": 40,
+    "of_which_model_catches": 14,
+    "regex_false_positives": 72,
+    "of_which_model_rejects": 56,
+    "nested_threshold_cv": {
+      "what": "threshold chosen by an inner 5-fold CV on each outer training part only (fair estimate)",
+      "thresholds_per_outer_fold": [
+        0.5541,
+        0.8701,
+        0.6206,
+        0.6087,
+        0.728
+      ],
+      "sample": {
+        "precision": 0.8389,
+        "recall": 0.686,
+        "f1": 0.7548,
+        "roc_auc": 0.8765
+      },
+      "natural_mix": {
+        "precision": 0.6674,
+        "recall": 0.5293,
+        "f1": 0.5904,
+        "roc_auc": 0.809
+      },
+      "natural_fold_f1_mean": 0.5875,
+      "natural_fold_f1_std": 0.062
+    },
+    "top_claim_terms": [
+      "word:can i",
+      "word:i work",
+      "word:you assign",
+      "word:i take",
+      "word:d like",
+      "word:work on",
+      "word:my first",
+      "word:/attempt",
+      "word:pr for",
+      "word:to work",
+      "word:like to",
+      "word:hi i",
+      "word:assign it",
+      "word:hey i",
+      "word:me please",
+      "word:i d",
+      "word:it soon",
+      "word:take this",
+      "word:u",
+      "word:ll look",
+      "word:can work",
+      "word:shortly",
+      "word:yet i",
+      "word:be happy",
+      "char:i'd"
+    ],
+    "top_not_claim_terms": [
+      "word:you are",
+      "word:thanks user",
+      "word:m not",
+      "word:here url",
+      "word:user you",
+      "word:values",
+      "word:their",
+      "word:means",
+      "word:update on",
+      "word:any update",
+      "word:it should",
+      "word:it looks",
+      "word:/app",
+      "word:fixed by",
+      "word:chat",
+      "word:v4",
+      "word:a similar",
+      "word:size",
+      "word:we ll",
+      "word:shared",
+      "word:tag",
+      "word:same issue",
+      "word:new issue",
+      "word:unassigning",
+      "word:unassigning user"
+    ],
+    "regex_feature_log_ratio": 1.326,
+    "regex_feature_rank_of": [
+      818,
+      27167
+    ]
+  },
+  "ablation_repo_grouped_cv": {
+    "why": "bots, templates and local habits repeat inside a repo; folds grouped by repository test comments from repositories the model never saw",
+    "n_repos": 157,
+    "chosen_model_at_threshold_sample": {
+      "precision": 0.8514,
+      "recall": 0.5775,
+      "f1": 0.6882,
+      "roc_auc": 0.859
+    },
+    "chosen_model_at_threshold_natural_mix": {
+      "precision": 0.6904,
+      "recall": 0.371,
+      "f1": 0.4827,
+      "roc_auc": 0.7931
+    },
+    "all_models_default_cut": {
+      "regex_rule": {
+        "sample_f1": 0.7956,
+        "natural_mix_f1": 0.464
+      },
+      "nb_word_a0.1": {
+        "sample_f1": 0.7453,
+        "natural_mix_f1": 0.5351
+      },
+      "nb_word_a0.3": {
+        "sample_f1": 0.7398,
+        "natural_mix_f1": 0.5488
+      },
+      "nb_word_a1.0": {
+        "sample_f1": 0.7005,
+        "natural_mix_f1": 0.4597
+      },
+      "cnb_char": {
+        "sample_f1": 0.6411,
+        "natural_mix_f1": 0.4639
+      },
+      "nb_word_char": {
+        "sample_f1": 0.7182,
+        "natural_mix_f1": 0.5192
+      },
+      "nb_word_char_regex": {
+        "sample_f1": 0.7407,
+        "natural_mix_f1": 0.544
+      },
+      "logreg_word_char": {
+        "sample_f1": 0.7725,
+        "natural_mix_f1": 0.5968
+      },
+      "logreg_word_char_regex": {
+        "sample_f1": 0.8121,
+        "natural_mix_f1": 0.4941
+      },
+      "linear_svm_word_char": {
+        "sample_f1": 0.7615,
+        "natural_mix_f1": 0.5649
+      },
+      "knn_word_k15": {
+        "sample_f1": 0.7452,
+        "natural_mix_f1": 0.4564
+      }
+    }
+  },
+  "weak_supervision": {
+    "trained_on": "49840 unlabelled comments, target = regex output (3563 positives)",
+    "eval_on_hand_labels_sample": {
+      "precision": 0.898,
+      "recall": 0.3411,
+      "f1": 0.4944,
+      "roc_auc": 0.8148
+    },
+    "eval_on_hand_labels_natural_mix": {
+      "precision": 0.9093,
+      "recall": 0.1543,
+      "f1": 0.2639,
+      "roc_auc": 0.7461
+    },
+    "agreement_with_regex": 0.6767,
+    "regex_missed_claims_caught": "1 of 40",
+    "regex_false_positives_rejected": "62 of 72",
+    "best_f1_threshold_on_hand_labels_(optimistic)": 0.7283
+  },
+  "n_comments_flagged": {
+    "regex": 3767,
+    "model": 4531
+  },
+  "asking_questions_check": {
+    "what": "short comments (<= 80 chars) that ask whether someone is working on / assigned to the issue and contain no offer words; these should NOT be claims",
+    "n": 7,
+    "flagged_by_regex": 5,
+    "flagged_by_model": 6,
+    "examples": [
+      "is anyone working on this issue?",
+      "@derberg Is anyone working on this issue?",
+      "is someone working on this issue still?",
+      "Is this still being worked on @medha-14 ?",
+      "Is anyone assigned to this high priority issue?"
+    ]
+  },
+  "behaviour_check": {
+    "n_comments": 31929,
+    "base_rate": 0.1903,
+    "regex": {
+      "n_flagged": 3154,
+      "pr_after_rate_if_flagged": 0.3903,
+      "pr_after_rate_if_not_flagged": 0.1684
+    },
+    "model": {
+      "n_flagged": 3803,
+      "pr_after_rate_if_flagged": 0.3495,
+      "pr_after_rate_if_not_flagged": 0.1688
+    }
+  },
+  "availability_check": {
+    "n_pairs": 11868,
+    "note": "state as of just before the PR was opened, from the PR author's point of view; open PRs NOT given",
+    "regex_full": {
+      "claimed": {
+        "n": 822,
+        "other_pr_before_rate": 0.2798,
+        "merge_rate": 0.5353
+      },
+      "free": {
+        "n": 10504,
+        "other_pr_before_rate": 0.0985,
+        "merge_rate": 0.6475
+      },
+      "stale_claim": {
+        "n": 542,
+        "other_pr_before_rate": 0.3819,
+        "merge_rate": 0.5332
+      }
+    },
+    "model_full": {
+      "claimed": {
+        "n": 915,
+        "other_pr_before_rate": 0.2929,
+        "merge_rate": 0.5268
+      },
+      "free": {
+        "n": 10371,
+        "other_pr_before_rate": 0.0946,
+        "merge_rate": 0.6509
+      },
+      "stale_claim": {
+        "n": 582,
+        "other_pr_before_rate": 0.3832,
+        "merge_rate": 0.5103
+      }
+    },
+    "regex_comments_only": {
+      "claimed": {
+        "n": 435,
+        "other_pr_before_rate": 0.3287,
+        "merge_rate": 0.5103
+      },
+      "free": {
+        "n": 11062,
+        "other_pr_before_rate": 0.1055,
+        "merge_rate": 0.6433
+      },
+      "stale_claim": {
+        "n": 371,
+        "other_pr_before_rate": 0.4367,
+        "merge_rate": 0.5175
+      }
+    },
+    "model_comments_only": {
+      "claimed": {
+        "n": 541,
+        "other_pr_before_rate": 0.3457,
+        "merge_rate": 0.5009
+      },
+      "free": {
+        "n": 10908,
+        "other_pr_before_rate": 0.1012,
+        "merge_rate": 0.6466
+      },
+      "stale_claim": {
+        "n": 419,
+        "other_pr_before_rate": 0.432,
+        "merge_rate": 0.4916
+      }
+    }
+  }
+}

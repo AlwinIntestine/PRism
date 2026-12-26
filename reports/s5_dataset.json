@@ -1,0 +1,284 @@
+{
+  "pairs": 11868,
+  "repos": 277,
+  "issues": 11300,
+  "merged": 7530,
+  "unmerged": 4338,
+  "outsider_share": 0.6401247050893157,
+  "by_language": {
+    "pairs": {
+      "JavaScript": 3392,
+      "Python": 5928,
+      "TypeScript": 2548
+    },
+    "merge_rate": {
+      "JavaScript": 0.644,
+      "Python": 0.643,
+      "TypeScript": 0.602
+    }
+  },
+  "by_split": {
+    "pairs": {
+      "test": "3331",
+      "train": "6768",
+      "val": "1769"
+    },
+    "merge_rate": {
+      "test": "0.5430801561092765",
+      "train": "0.6826241134751773",
+      "val": "0.6223855285472019"
+    },
+    "outsider_merge_rate": {
+      "test": "0.42979819665092317",
+      "train": "0.5979754157628344",
+      "val": "0.5084897229669347"
+    },
+    "first": {
+      "test": "2026-01-01 22:03:16+00:00",
+      "train": "2023-01-01 18:12:01+00:00",
+      "val": "2025-07-02 11:00:21+00:00"
+    },
+    "last": {
+      "test": "2026-07-30 23:46:36+00:00",
+      "train": "2025-06-30 23:36:19+00:00",
+      "val": "2025-12-31 20:52:26+00:00"
+    }
+  },
+  "dropped": {
+    "issue_opened_after_pr": 294,
+    "bot_author": 560,
+    "pr_after_dataset_end (right-censoring)": 3404,
+    "unmerged_superseded_by_same_authors_merged_pr": 148,
+    "links_more_than_one_issue": 981,
+    "issue_in_other_repo": 315,
+    "repo_not_collected_yet": 1,
+    "issue_already_seen_in_earlier_split": 65
+  },
+  "merged_fix_size": {
+    "lines_changed": {
+      "p25": 12.0,
+      "p50": 48.0,
+      "p75": 174.0,
+      "p90": 558.1
+    },
+    "files": {
+      "p25": 1.0,
+      "p50": 3.0,
+      "p75": 6.0,
+      "p90": 13.0
+    },
+    "effort_share": {
+      "small": 0.41,
+      "medium": 0.362,
+      "large": 0.227
+    }
+  },
+  "review": {
+    "review_rounds": {
+      "p25": 0.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p90": 2.0
+    },
+    "share_with_changes_requested": 0.08313413014608234,
+    "days_to_merge": {
+      "p25": 0.08,
+      "p50": 1.01,
+      "p75": 7.02,
+      "p90": 26.99
+    },
+    "hours_to_first_response": {
+      "p25": 0.26,
+      "p50": 4.21,
+      "p75": 39.51,
+      "p90": 184.35
+    }
+  },
+  "issue_age_days_at_pr": {
+    "p25": 0.43,
+    "p50": 5.43,
+    "p75": 52.1,
+    "p90": 350.11
+  },
+  "label_gfi_share": 0.0692618806875632,
+  "merge_rate_gfi_vs_not": {
+    "gfi": 0.49148418491484186,
+    "not": 0.6451204055766794
+  },
+  "self_issue_share": 0.3138692281766094,
+  "code_read_merged": 7530,
+  "top_libraries": [
+    [
+      "pytest",
+      1078
+    ],
+    [
+      "node",
+      825
+    ],
+    [
+      "unittest",
+      711
+    ],
+    [
+      "numpy",
+      652
+    ],
+    [
+      "react",
+      525
+    ],
+    [
+      "urllib",
+      433
+    ],
+    [
+      "subprocess",
+      419
+    ],
+    [
+      "asyncio",
+      415
+    ],
+    [
+      "threading",
+      404
+    ],
+    [
+      "pydantic",
+      373
+    ],
+    [
+      "importlib",
+      318
+    ],
+    [
+      "torch",
+      297
+    ],
+    [
+      "pandas",
+      282
+    ],
+    [
+      "vitest",
+      254
+    ],
+    [
+      "argparse",
+      244
+    ],
+    [
+      "requests",
+      236
+    ],
+    [
+      "lodash",
+      202
+    ],
+    [
+      "pyyaml-or-yaml",
+      171
+    ],
+    [
+      "vue",
+      164
+    ],
+    [
+      "pickle",
+      156
+    ],
+    [
+      "httpx",
+      142
+    ],
+    [
+      "socket",
+      141
+    ],
+    [
+      "fastapi",
+      140
+    ],
+    [
+      "shlex",
+      138
+    ],
+    [
+      "chai",
+      136
+    ]
+  ],
+  "top_languages": [
+    [
+      "python",
+      3039
+    ],
+    [
+      "typescript",
+      1715
+    ],
+    [
+      "markdown",
+      1693
+    ],
+    [
+      "javascript",
+      1596
+    ],
+    [
+      "json",
+      1026
+    ],
+    [
+      "yaml",
+      731
+    ],
+    [
+      "rst",
+      354
+    ],
+    [
+      "toml",
+      294
+    ],
+    [
+      "vue",
+      264
+    ],
+    [
+      "css",
+      232
+    ],
+    [
+      "html",
+      219
+    ],
+    [
+      "text",
+      176
+    ]
+  ],
+  "area_share": {
+    "source": 0.761,
+    "tests": 0.44,
+    "docs": 0.296,
+    "frontend": 0.19,
+    "config": 0.114,
+    "build": 0.098,
+    "ci": 0.056
+  },
+  "share_merged_with_any_library": 0.6859229747675962,
+  "added_imports_sample": {
+    "merged_prs_with_diff": 1923,
+    "share_adding_any_import": 0.29381175247009883
+  },
+  "outsider_merge_rate_across_repos": {
+    "repos_with_10plus_outsider_prs": 215,
+    "p10": 0.3,
+    "p25": 0.41,
+    "p50": 0.52,
+    "p75": 0.68,
+    "p90": 0.86
+  }
+}

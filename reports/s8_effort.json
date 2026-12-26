@@ -1,0 +1,1526 @@
+{
+  "task": "effort bucket (small <=30 / medium 31-200 / large >200 lines changed), merged pairs only",
+  "rows": {
+    "all_pairs": 11868,
+    "train": 4620,
+    "val": 1101,
+    "test": 1809
+  },
+  "class_counts": {
+    "train": {
+      "small": 2094,
+      "medium": 1653,
+      "large": 873
+    },
+    "val": {
+      "small": 473,
+      "medium": 370,
+      "large": 258
+    },
+    "test": {
+      "small": 524,
+      "medium": 704,
+      "large": 581
+    }
+  },
+  "features_used": {
+    "text": "issue title + body (TF-IDF)",
+    "issue": [
+      "label_gfi",
+      "label_help_wanted",
+      "label_bug",
+      "label_feature",
+      "label_docs",
+      "n_labels",
+      "log_issue_age_days",
+      "log_issue_comments_before",
+      "issue_assigned_before",
+      "issue_other_prs_before",
+      "issue_author_insider",
+      "log_body_len",
+      "log_title_len",
+      "n_code_blocks",
+      "has_traceback",
+      "n_file_mentions"
+    ],
+    "repo": [
+      "log_repo_n_prs_year",
+      "repo_outsider_merge_rate",
+      "repo_merge_rate",
+      "log_repo_median_days_to_merge",
+      "log_repo_median_hours_first_response",
+      "repo_no_response_rate",
+      "repo_stale_open_rate",
+      "repo_outsider_share",
+      "log_repo_n_outsider_decided",
+      "log_repo_median_pr_lines",
+      "repo_history_missing",
+      "repo_language"
+    ],
+    "author": "NOT used, and neither is self_issue (PR author opened the issue): effort describes the issue; at inference the author is the user"
+  },
+  "main_metric": "macro-F1 on val (every class counts equally, so 'always small' cannot look good)",
+  "baselines_val": {
+    "majority": {
+      "macro_f1": 0.2003388394747988,
+      "accuracy": 0.4296094459582198,
+      "f1_per_class": {
+        "small": 0.6010165184243964,
+        "medium": 0.0,
+        "large": 0.0
+      },
+      "log_loss": 1.0758075247233647,
+      "confusion_matrix": [
+        [
+          473,
+          0,
+          0
+        ],
+        [
+          370,
+          0,
+          0
+        ],
+        [
+          258,
+          0,
+          0
+        ]
+      ],
+      "note": "always 'small'; log loss uses the train class frequencies as the probabilities"
+    },
+    "repo_only": {
+      "macro_f1": 0.42155753395268963,
+      "accuracy": 0.45958219800181654,
+      "f1_per_class": {
+        "small": 0.5028968713789108,
+        "medium": 0.4918032786885246,
+        "large": 0.2699724517906336
+      },
+      "log_loss": null,
+      "confusion_matrix": [
+        [
+          217,
+          230,
+          26
+        ],
+        [
+          100,
+          240,
+          30
+        ],
+        [
+          73,
+          136,
+          49
+        ]
+      ],
+      "note": "repo_median_pr_lines known for 97% of val rows; the rest fall back to the majority class"
+    },
+    "label_only": {
+      "macro_f1": 0.2003388394747988,
+      "accuracy": 0.4296094459582198,
+      "f1_per_class": {
+        "small": 0.6010165184243964,
+        "medium": 0.0,
+        "large": 0.0
+      },
+      "log_loss": null,
+      "confusion_matrix": [
+        [
+          473,
+          0,
+          0
+        ],
+        [
+          370,
+          0,
+          0
+        ],
+        [
+          258,
+          0,
+          0
+        ]
+      ],
+      "note": "majority class is 'small' already, so this rule predicts the same as the majority baseline"
+    }
+  },
+  "slow_models_subsample": {
+    "models": [
+      "bagging_trees",
+      "hist_gradient_boosting",
+      "mlp"
+    ],
+    "max_rows": 6000,
+    "train_rows_used": 4620
+  },
+  "candidates_val": {
+    "logreg_multinomial": {
+      "macro_f1": 0.4770856926996631,
+      "accuracy": 0.4868301544050863,
+      "f1_per_class": {
+        "small": 0.5809935205183585,
+        "medium": 0.358974358974359,
+        "large": 0.4912891986062718
+      },
+      "log_loss": 1.0024785968406293,
+      "confusion_matrix": [
+        [
+          269,
+          133,
+          71
+        ],
+        [
+          140,
+          126,
+          104
+        ],
+        [
+          44,
+          73,
+          141
+        ]
+      ],
+      "description": "multinomial logistic regression, categorical cross-entropy, L2, class_weight=balanced",
+      "best_params": {
+        "C": 0.3
+      },
+      "grid": [
+        {
+          "params": {
+            "C": 0.1
+          },
+          "val_macro_f1": 0.4587658981510658
+        },
+        {
+          "params": {
+            "C": 0.3
+          },
+          "val_macro_f1": 0.4770856926996631
+        },
+        {
+          "params": {
+            "C": 1
+          },
+          "val_macro_f1": 0.4765298610766134
+        },
+        {
+          "params": {
+            "C": 3
+          },
+          "val_macro_f1": 0.4720238957128527
+        }
+      ],
+      "gives_probabilities": true,
+      "seconds": 6.0
+    },
+    "logreg_unweighted": {
+      "macro_f1": 0.47349926998844777,
+      "accuracy": 0.4904632152588556,
+      "f1_per_class": {
+        "small": 0.58,
+        "medium": 0.4061302681992337,
+        "large": 0.4343675417661098
+      },
+      "log_loss": 1.0311950773482448,
+      "confusion_matrix": [
+        [
+          290,
+          152,
+          31
+        ],
+        [
+          172,
+          159,
+          39
+        ],
+        [
+          65,
+          102,
+          91
+        ]
+      ],
+      "description": "same, no class weights (shows the effect of handling imbalance)",
+      "best_params": {
+        "C": 3
+      },
+      "grid": [
+        {
+          "params": {
+            "C": 0.3
+          },
+          "val_macro_f1": 0.44733208176751854
+        },
+        {
+          "params": {
+            "C": 1
+          },
+          "val_macro_f1": 0.4713060065207892
+        },
+        {
+          "params": {
+            "C": 3
+          },
+          "val_macro_f1": 0.47349926998844777
+        }
+      ],
+      "gives_probabilities": true,
+      "seconds": 5.0
+    },
+    "multinomial_nb": {
+      "macro_f1": 0.4713522120978863,
+      "accuracy": 0.4950045413260672,
+      "f1_per_class": {
+        "small": 0.5954500494559841,
+        "medium": 0.41064638783269963,
+        "large": 0.4079601990049751
+      },
+      "log_loss": 1.142785468316464,
+      "confusion_matrix": [
+        [
+          301,
+          146,
+          26
+        ],
+        [
+          172,
+          162,
+          36
+        ],
+        [
+          65,
+          111,
+          82
+        ]
+      ],
+      "description": "Multinomial Naive Bayes on TF-IDF text",
+      "best_params": {
+        "alpha": 0.1,
+        "fit_prior": true
+      },
+      "grid": [
+        {
+          "params": {
+            "alpha": 0.1,
+            "fit_prior": true
+          },
+          "val_macro_f1": 0.4713522120978863
+        },
+        {
+          "params": {
+            "alpha": 0.1,
+            "fit_prior": false
+          },
+          "val_macro_f1": 0.46356991334865144
+        },
+        {
+          "params": {
+            "alpha": 0.3,
+            "fit_prior": true
+          },
+          "val_macro_f1": 0.39206972033424786
+        },
+        {
+          "params": {
+            "alpha": 0.3,
+            "fit_prior": false
+          },
+          "val_macro_f1": 0.4560286566284715
+        },
+        {
+          "params": {
+            "alpha": 1.0,
+            "fit_prior": true
+          },
+          "val_macro_f1": 0.2868291827789583
+        },
+        {
+          "params": {
+            "alpha": 1.0,
+            "fit_prior": false
+          },
+          "val_macro_f1": 0.34420556678837905
+        }
+      ],
+      "gives_probabilities": true,
+      "seconds": 0.1
+    },
+    "complement_nb": {
+      "macro_f1": 0.4712620207848144,
+      "accuracy": 0.48864668483197093,
+      "f1_per_class": {
+        "small": 0.5922131147540983,
+        "medium": 0.3832167832167832,
+        "large": 0.4383561643835616
+      },
+      "log_loss": 1.026826018618765,
+      "confusion_matrix": [
+        [
+          289,
+          121,
+          63
+        ],
+        [
+          155,
+          137,
+          78
+        ],
+        [
+          59,
+          87,
+          112
+        ]
+      ],
+      "description": "Complement Naive Bayes on TF-IDF text (made for imbalanced text classes)",
+      "best_params": {
+        "alpha": 0.3
+      },
+      "grid": [
+        {
+          "params": {
+            "alpha": 0.1
+          },
+          "val_macro_f1": 0.45899995570901164
+        },
+        {
+          "params": {
+            "alpha": 0.3
+          },
+          "val_macro_f1": 0.4712620207848144
+        },
+        {
+          "params": {
+            "alpha": 1.0
+          },
+          "val_macro_f1": 0.43167102327317447
+        }
+      ],
+      "gives_probabilities": true,
+      "seconds": 0.0
+    },
+    "linear_svm_hinge": {
+      "macro_f1": 0.38451815915668125,
+      "accuracy": 0.4786557674841054,
+      "f1_per_class": {
+        "small": 0.6254355400696864,
+        "medium": 0.04556962025316456,
+        "large": 0.48254931714719274
+      },
+      "log_loss": null,
+      "confusion_matrix": [
+        [
+          359,
+          7,
+          107
+        ],
+        [
+          226,
+          9,
+          135
+        ],
+        [
+          90,
+          9,
+          159
+        ]
+      ],
+      "description": "linear SVM, hinge loss, one-vs-rest, class_weight=balanced (no probabilities)",
+      "best_params": {
+        "C": 0.03
+      },
+      "grid": [
+        {
+          "params": {
+            "C": 0.003
+          },
+          "val_macro_f1": 0.37116118340483406
+        },
+        {
+          "params": {
+            "C": 0.01
+          },
+          "val_macro_f1": 0.3777167085964044
+        },
+        {
+          "params": {
+            "C": 0.03
+          },
+          "val_macro_f1": 0.38451815915668125
+        },
+        {
+          "params": {
+            "C": 0.1
+          },
+          "val_macro_f1": 0.3839346107711367
+        }
+      ],
+      "gives_probabilities": false,
+      "seconds": 7.0
+    },
+    "knn": {
+      "macro_f1": 0.43760721076916936,
+      "accuracy": 0.49318801089918257,
+      "f1_per_class": {
+        "small": 0.6152512998266898,
+        "medium": 0.38235294117647056,
+        "large": 0.31521739130434784
+      },
+      "log_loss": 1.3523270608534066,
+      "confusion_matrix": [
+        [
+          355,
+          94,
+          24
+        ],
+        [
+          212,
+          130,
+          28
+        ],
+        [
+          114,
+          86,
+          58
+        ]
+      ],
+      "description": "k-nearest neighbours, Euclidean distance on scaled SVD + numeric features",
+      "best_params": {
+        "n_neighbors": 31
+      },
+      "grid": [
+        {
+          "params": {
+            "n_neighbors": 5
+          },
+          "val_macro_f1": 0.41772859963209225
+        },
+        {
+          "params": {
+            "n_neighbors": 15
+          },
+          "val_macro_f1": 0.42742170291279186
+        },
+        {
+          "params": {
+            "n_neighbors": 31
+          },
+          "val_macro_f1": 0.43760721076916936
+        },
+        {
+          "params": {
+            "n_neighbors": 61
+          },
+          "val_macro_f1": 0.42740639100865585
+        }
+      ],
+      "gives_probabilities": true,
+      "seconds": 0.3
+    },
+    "decision_tree_entropy": {
+      "macro_f1": 0.43685337254320133,
+      "accuracy": 0.44595821980018163,
+      "f1_per_class": {
+        "small": 0.532130777903044,
+        "medium": 0.32190760059612517,
+        "large": 0.45652173913043476
+      },
+      "log_loss": 2.0623781206904295,
+      "confusion_matrix": [
+        [
+          236,
+          128,
+          109
+        ],
+        [
+          132,
+          108,
+          130
+        ],
+        [
+          46,
+          65,
+          147
+        ]
+      ],
+      "description": "decision tree, information gain (entropy, as in ID3), class_weight=balanced",
+      "best_params": {
+        "max_depth": 6
+      },
+      "grid": [
+        {
+          "params": {
+            "max_depth": 2
+          },
+          "val_macro_f1": 0.3309514622784117
+        },
+        {
+          "params": {
+            "max_depth": 3
+          },
+          "val_macro_f1": 0.4137707781607532
+        },
+        {
+          "params": {
+            "max_depth": 4
+          },
+          "val_macro_f1": 0.4092075167411213
+        },
+        {
+          "params": {
+            "max_depth": 5
+          },
+          "val_macro_f1": 0.41837259183871245
+        },
+        {
+          "params": {
+            "max_depth": 6
+          },
+          "val_macro_f1": 0.43685337254320133
+        },
+        {
+          "params": {
+            "max_depth": 8
+          },
+          "val_macro_f1": 0.40755906794850905
+        },
+        {
+          "params": {
+            "max_depth": 10
+          },
+          "val_macro_f1": 0.41278761218118404
+        },
+        {
+          "params": {
+            "max_depth": 12
+          },
+          "val_macro_f1": 0.4087491643434095
+        },
+        {
+          "params": {
+            "max_depth": 15
+          },
+          "val_macro_f1": 0.3929507191932447
+        }
+      ],
+      "gives_probabilities": true,
+      "seconds": 3.3
+    },
+    "random_forest": {
+      "macro_f1": 0.481829856353501,
+      "accuracy": 0.5031789282470481,
+      "f1_per_class": {
+        "small": 0.6218655967903711,
+        "medium": 0.35171385991058124,
+        "large": 0.47191011235955055
+      },
+      "log_loss": 0.9907069666622644,
+      "confusion_matrix": [
+        [
+          310,
+          107,
+          56
+        ],
+        [
+          158,
+          118,
+          94
+        ],
+        [
+          56,
+          76,
+          126
+        ]
+      ],
+      "description": "random forest = bagging + random feature subsets at each split",
+      "best_params": {
+        "max_depth": null,
+        "min_samples_leaf": 5
+      },
+      "grid": [
+        {
+          "params": {
+            "max_depth": 8,
+            "min_samples_leaf": 1
+          },
+          "val_macro_f1": 0.4573054767075511
+        },
+        {
+          "params": {
+            "max_depth": 8,
+            "min_samples_leaf": 5
+          },
+          "val_macro_f1": 0.47254435756701413
+        },
+        {
+          "params": {
+            "max_depth": 16,
+            "min_samples_leaf": 1
+          },
+          "val_macro_f1": 0.4703876829101665
+        },
+        {
+          "params": {
+            "max_depth": 16,
+            "min_samples_leaf": 5
+          },
+          "val_macro_f1": 0.46212815725280776
+        },
+        {
+          "params": {
+            "max_depth": null,
+            "min_samples_leaf": 1
+          },
+          "val_macro_f1": 0.4702833311988352
+        },
+        {
+          "params": {
+            "max_depth": null,
+            "min_samples_leaf": 5
+          },
+          "val_macro_f1": 0.481829856353501
+        }
+      ],
+      "gives_probabilities": true,
+      "seconds": 8.6
+    },
+    "bagging_trees": {
+      "macro_f1": 0.4586040950680093,
+      "accuracy": 0.4786557674841054,
+      "f1_per_class": {
+        "small": 0.590818363273453,
+        "medium": 0.3263473053892216,
+        "large": 0.45864661654135336
+      },
+      "log_loss": 0.9960390558619352,
+      "confusion_matrix": [
+        [
+          296,
+          123,
+          54
+        ],
+        [
+          163,
+          109,
+          98
+        ],
+        [
+          70,
+          66,
+          122
+        ]
+      ],
+      "description": "bagging: 50 entropy trees, each on a bootstrap sample, majority vote",
+      "best_params": {
+        "tree_min_samples_leaf": 20
+      },
+      "grid": [
+        {
+          "params": {
+            "tree_min_samples_leaf": 5
+          },
+          "val_macro_f1": 0.45334226751291945
+        },
+        {
+          "params": {
+            "tree_min_samples_leaf": 20
+          },
+          "val_macro_f1": 0.4586040950680093
+        }
+      ],
+      "gives_probabilities": true,
+      "seconds": 11.2
+    },
+    "adaboost": {
+      "macro_f1": 0.43543281188049754,
+      "accuracy": 0.4586739327883742,
+      "f1_per_class": {
+        "small": 0.5812310797174571,
+        "medium": 0.2954898911353033,
+        "large": 0.4295774647887324
+      },
+      "log_loss": 1.052319841151214,
+      "confusion_matrix": [
+        [
+          288,
+          105,
+          80
+        ],
+        [
+          167,
+          95,
+          108
+        ],
+        [
+          63,
+          73,
+          122
+        ]
+      ],
+      "description": "AdaBoost (boosting) of shallow trees: each new tree focuses on the rows the last ones got wrong",
+      "best_params": {
+        "tree_max_depth": 2,
+        "learning_rate": 0.5
+      },
+      "grid": [
+        {
+          "params": {
+            "tree_max_depth": 1,
+            "learning_rate": 0.1
+          },
+          "val_macro_f1": 0.34360471992503433
+        },
+        {
+          "params": {
+            "tree_max_depth": 1,
+            "learning_rate": 0.5
+          },
+          "val_macro_f1": 0.32117539847357673
+        },
+        {
+          "params": {
+            "tree_max_depth": 2,
+            "learning_rate": 0.1
+          },
+          "val_macro_f1": 0.4100235148999812
+        },
+        {
+          "params": {
+            "tree_max_depth": 2,
+            "learning_rate": 0.5
+          },
+          "val_macro_f1": 0.43543281188049754
+        }
+      ],
+      "gives_probabilities": true,
+      "seconds": 3.8
+    },
+    "hist_gradient_boosting": {
+      "macro_f1": 0.4810767517694487,
+      "accuracy": 0.4977293369663942,
+      "f1_per_class": {
+        "small": 0.6190975865687304,
+        "medium": 0.3561253561253561,
+        "large": 0.4680073126142596
+      },
+      "log_loss": 0.987900122428323,
+      "confusion_matrix": [
+        [
+          295,
+          129,
+          49
+        ],
+        [
+          133,
+          125,
+          112
+        ],
+        [
+          52,
+          78,
+          128
+        ]
+      ],
+      "description": "gradient boosting (histogram version): trees fit to the gradient of the log loss",
+      "best_params": {
+        "max_depth": 3
+      },
+      "grid": [
+        {
+          "params": {
+            "max_depth": 3
+          },
+          "val_macro_f1": 0.4810767517694487
+        },
+        {
+          "params": {
+            "max_depth": 6
+          },
+          "val_macro_f1": 0.4698784653840021
+        }
+      ],
+      "gives_probabilities": true,
+      "seconds": 47.7
+    },
+    "mlp": {
+      "macro_f1": 0.4478839881878552,
+      "accuracy": 0.4659400544959128,
+      "f1_per_class": {
+        "small": 0.5814696485623003,
+        "medium": 0.3753351206434316,
+        "large": 0.38684719535783363
+      },
+      "log_loss": 1.120486754265569,
+      "confusion_matrix": [
+        [
+          273,
+          142,
+          58
+        ],
+        [
+          129,
+          140,
+          101
+        ],
+        [
+          64,
+          94,
+          100
+        ]
+      ],
+      "description": "multilayer perceptron (ReLU, Adam, backpropagation), trained on randomly oversampled train rows",
+      "best_params": {
+        "alpha": 0.001,
+        "hidden_layer_sizes": [
+          64
+        ]
+      },
+      "grid": [
+        {
+          "params": {
+            "alpha": 0.001,
+            "hidden_layer_sizes": [
+              64
+            ]
+          },
+          "val_macro_f1": 0.4478839881878552
+        },
+        {
+          "params": {
+            "alpha": 0.1,
+            "hidden_layer_sizes": [
+              64
+            ]
+          },
+          "val_macro_f1": 0.41602229747633285
+        },
+        {
+          "params": {
+            "alpha": 0.001,
+            "hidden_layer_sizes": [
+              128,
+              64
+            ]
+          },
+          "val_macro_f1": 0.43241351239724857
+        },
+        {
+          "params": {
+            "alpha": 0.1,
+            "hidden_layer_sizes": [
+              128,
+              64
+            ]
+          },
+          "val_macro_f1": 0.4254657911712176
+        }
+      ],
+      "gives_probabilities": true,
+      "seconds": 79.2
+    }
+  },
+  "overfitting_tree_curve": {
+    "max_depth": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25
+    ],
+    "train_macro_f1": [
+      0.28972523730768696,
+      0.34230944870030006,
+      0.42203134436667566,
+      0.42480437326201015,
+      0.46220601954707985,
+      0.5032008586682796,
+      0.5319725094789137,
+      0.5769315825919663,
+      0.6588831206290611,
+      0.729454388276669,
+      0.7900972798546059,
+      0.8558575665526252,
+      0.9020062544300785,
+      0.9385344600854584,
+      0.9575882809284489,
+      0.9753629747867022,
+      0.982455874349582,
+      0.9861445460659747,
+      0.9904035948791496,
+      0.994089776994162,
+      0.994992417809649,
+      0.9971555127314033,
+      0.9971555127314033,
+      0.9994168361212538,
+      0.9997081817417772
+    ],
+    "val_macro_f1": [
+      0.29477780967875716,
+      0.3309514622784117,
+      0.4137707781607532,
+      0.4092075167411213,
+      0.41837259183871245,
+      0.4369303585382212,
+      0.4323063060458703,
+      0.4001562861856529,
+      0.40014962974639906,
+      0.41410067914242515,
+      0.40690251007766615,
+      0.4183145816862292,
+      0.4012650797295041,
+      0.39247763801301466,
+      0.3736990397460707,
+      0.38598439665875656,
+      0.37853128727344026,
+      0.3769174591182634,
+      0.38144506230085556,
+      0.38770125080413,
+      0.3827803723530782,
+      0.38332735916287913,
+      0.3792134424829363,
+      0.38088247235898304,
+      0.38144795274179905
+    ],
+    "best_val_depth": 6,
+    "note": "no min_samples_leaf here, so deep trees can memorise single training rows"
+  },
+  "regression": {
+    "target": "log1p(lines_changed)",
+    "why_log": "lines changed is extremely skewed (median ~45, max > 100,000); the log makes the errors comparable and the bucket thresholds become log1p(30) and log1p(200)",
+    "simple_linear_log_body_len": {
+      "slope": -0.09892276459510901,
+      "intercept": 4.354203985063472,
+      "train": {
+        "r2": 0.007548289254571405,
+        "mse": 3.2887105264617773,
+        "mae": 1.4445303654465578
+      },
+      "val": {
+        "r2": -0.014775828466173424,
+        "mse": 3.658531399390311,
+        "mae": 1.5357569373282771
+      }
+    },
+    "models_val": {
+      "linear_least_squares": {
+        "r2": 0.22592135240146916,
+        "mse": 2.790755315996585,
+        "mae": 1.3122545045430607,
+        "train": {
+          "r2": 0.24945607759086408,
+          "mse": 2.48709501074353,
+          "mae": 1.233142179846978
+        },
+        "bucketed_val": {
+          "macro_f1": 0.4228397293396642,
+          "accuracy": 0.48138056312443234,
+          "f1_per_class": {
+            "small": 0.5603751465416178,
+            "medium": 0.4919278252611586,
+            "large": 0.21621621621621623
+          },
+          "log_loss": null,
+          "confusion_matrix": [
+            [
+              239,
+              234,
+              0
+            ],
+            [
+              105,
+              259,
+              6
+            ],
+            [
+              36,
+              190,
+              32
+            ]
+          ]
+        }
+      },
+      "ridge": {
+        "r2": 0.22589899788076206,
+        "mse": 2.7908359098712427,
+        "mae": 1.312317507667234,
+        "train": {
+          "r2": 0.24945579040852506,
+          "mse": 2.4870959623863875,
+          "mae": 1.2331507466748375
+        },
+        "bucketed_val": {
+          "macro_f1": 0.4228397293396642,
+          "accuracy": 0.48138056312443234,
+          "f1_per_class": {
+            "small": 0.5603751465416178,
+            "medium": 0.4919278252611586,
+            "large": 0.21621621621621623
+          },
+          "log_loss": null,
+          "confusion_matrix": [
+            [
+              239,
+              234,
+              0
+            ],
+            [
+              105,
+              259,
+              6
+            ],
+            [
+              36,
+              190,
+              32
+            ]
+          ]
+        },
+        "alpha_grid": [
+          {
+            "alpha": 0.01,
+            "val_r2": 0.22589899788076206,
+            "n_zero_coefficients": 0
+          },
+          {
+            "alpha": 0.1,
+            "val_r2": 0.225681789323823,
+            "n_zero_coefficients": 0
+          },
+          {
+            "alpha": 1,
+            "val_r2": 0.2225001287615428,
+            "n_zero_coefficients": 0
+          },
+          {
+            "alpha": 10,
+            "val_r2": 0.1924708338757718,
+            "n_zero_coefficients": 0
+          },
+          {
+            "alpha": 100,
+            "val_r2": 0.15474106830469958,
+            "n_zero_coefficients": 0
+          },
+          {
+            "alpha": 1000,
+            "val_r2": 0.1376212078992456,
+            "n_zero_coefficients": 0
+          }
+        ],
+        "best_alpha": 0.01
+      },
+      "lasso": {
+        "r2": 0.22355905833635892,
+        "mse": 2.7992720019181077,
+        "mae": 1.3169161922613388,
+        "train": {
+          "r2": 0.24710335142260875,
+          "mse": 2.4948912946651043,
+          "mae": 1.2360814147531094
+        },
+        "bucketed_val": {
+          "macro_f1": 0.42579923427447075,
+          "accuracy": 0.48501362397820164,
+          "f1_per_class": {
+            "small": 0.5647058823529412,
+            "medium": 0.4957426679280984,
+            "large": 0.21694915254237288
+          },
+          "log_loss": null,
+          "confusion_matrix": [
+            [
+              240,
+              233,
+              0
+            ],
+            [
+              103,
+              262,
+              5
+            ],
+            [
+              34,
+              192,
+              32
+            ]
+          ]
+        },
+        "alpha_grid": [
+          {
+            "alpha": 0.0003,
+            "val_r2": 0.22355905833635892,
+            "n_zero_coefficients": 9
+          },
+          {
+            "alpha": 0.001,
+            "val_r2": 0.20737977032671095,
+            "n_zero_coefficients": 52
+          },
+          {
+            "alpha": 0.003,
+            "val_r2": 0.17066347305290974,
+            "n_zero_coefficients": 95
+          },
+          {
+            "alpha": 0.01,
+            "val_r2": 0.14593022694797497,
+            "n_zero_coefficients": 108
+          },
+          {
+            "alpha": 0.03,
+            "val_r2": 0.14299761001153544,
+            "n_zero_coefficients": 115
+          },
+          {
+            "alpha": 0.1,
+            "val_r2": 0.12046367789578982,
+            "n_zero_coefficients": 130
+          }
+        ],
+        "best_alpha": 0.0003,
+        "n_coefficients": 138,
+        "n_zero_coefficients": 9
+      },
+      "sgd_mse": {
+        "r2": -106001825.90372965,
+        "mse": 382164219.17164224,
+        "mae": 12327.452659370601,
+        "train": {
+          "r2": -13341846274770.242,
+          "mse": 44211189130117.73,
+          "mae": 110978.65385957062
+        },
+        "bucketed_val": {
+          "macro_f1": 0.2766361346647554,
+          "accuracy": 0.3533151680290645,
+          "f1_per_class": {
+            "small": 0.4856046065259117,
+            "medium": 0.0,
+            "large": 0.34430379746835443
+          },
+          "log_loss": null,
+          "confusion_matrix": [
+            [
+              253,
+              0,
+              220
+            ],
+            [
+              194,
+              0,
+              176
+            ],
+            [
+              122,
+              0,
+              136
+            ]
+          ]
+        }
+      },
+      "sgd_huber": {
+        "r2": 0.15474472322507804,
+        "mse": 3.0473656189224867,
+        "mae": 1.3855647728542737,
+        "train": {
+          "r2": 0.16945230547136614,
+          "mse": 2.7522053880821127,
+          "mae": 1.298824628509955
+        },
+        "bucketed_val": {
+          "macro_f1": 0.38925868514403184,
+          "accuracy": 0.45049954586739327,
+          "f1_per_class": {
+            "small": 0.5286839145106862,
+            "medium": 0.4585365853658537,
+            "large": 0.18055555555555555
+          },
+          "log_loss": null,
+          "confusion_matrix": [
+            [
+              235,
+              238,
+              0
+            ],
+            [
+              131,
+              235,
+              4
+            ],
+            [
+              50,
+              182,
+              26
+            ]
+          ]
+        }
+      },
+      "sgd_mae": {
+        "r2": 0.1573979084595195,
+        "mse": 3.0378001945042934,
+        "mae": 1.3811790682292582,
+        "train": {
+          "r2": 0.1711622313456468,
+          "mse": 2.7465391665810257,
+          "mae": 1.2950074639177658
+        },
+        "bucketed_val": {
+          "macro_f1": 0.40437306440256293,
+          "accuracy": 0.4604904632152589,
+          "f1_per_class": {
+            "small": 0.5382882882882883,
+            "medium": 0.46607669616519176,
+            "large": 0.20875420875420875
+          },
+          "log_loss": null,
+          "confusion_matrix": [
+            [
+              239,
+              232,
+              2
+            ],
+            [
+              127,
+              237,
+              6
+            ],
+            [
+              49,
+              178,
+              31
+            ]
+          ]
+        }
+      }
+    },
+    "best_regressor_by_val_r2": "linear_least_squares",
+    "best_regressor_by_val_bucket_macro_f1": "lasso",
+    "residuals_val": {
+      "mean": 0.0966158642978037,
+      "std": 1.6677591824848617,
+      "corr_with_fitted": 0.03745636657368755
+    }
+  },
+  "choice": {
+    "chosen_model": "random_forest",
+    "chosen_params": {
+      "max_depth": null,
+      "min_samples_leaf": 5
+    },
+    "chosen_val_macro_f1": 0.481829856353501,
+    "best_classifier_overall_on_val": "random_forest",
+    "best_classifier_overall_val_macro_f1": 0.481829856353501,
+    "best_regression_to_bucket_on_val": "lasso",
+    "best_regression_to_bucket_val_macro_f1": 0.42579923427447075,
+    "why": "highest val macro-F1 among classifiers that give class probabilities (the UI shows 'small fix (72%)'); hyper-parameters were also chosen on val, so the val number is slightly optimistic and the test number is the honest one"
+  },
+  "test": {
+    "chosen_model": {
+      "macro_f1": 0.47470037544262206,
+      "accuracy": 0.476506357103372,
+      "f1_per_class": {
+        "small": 0.5083207261724659,
+        "medium": 0.3723776223776224,
+        "large": 0.5434027777777778
+      },
+      "log_loss": 1.014448820469714,
+      "confusion_matrix": [
+        [
+          336,
+          106,
+          82
+        ],
+        [
+          315,
+          213,
+          176
+        ],
+        [
+          147,
+          121,
+          313
+        ]
+      ]
+    },
+    "baselines": {
+      "majority": {
+        "macro_f1": 0.14973567652521788,
+        "accuracy": 0.2896627971254837,
+        "f1_per_class": {
+          "small": 0.44920702957565367,
+          "medium": 0.0,
+          "large": 0.0
+        },
+        "log_loss": 1.1573318662054903,
+        "confusion_matrix": [
+          [
+            524,
+            0,
+            0
+          ],
+          [
+            704,
+            0,
+            0
+          ],
+          [
+            581,
+            0,
+            0
+          ]
+        ]
+      },
+      "repo_only": {
+        "macro_f1": 0.4397351705234447,
+        "accuracy": 0.44776119402985076,
+        "f1_per_class": {
+          "small": 0.4226415094339623,
+          "medium": 0.4878048780487805,
+          "large": 0.40875912408759124
+        },
+        "log_loss": null,
+        "confusion_matrix": [
+          [
+            224,
+            239,
+            61
+          ],
+          [
+            193,
+            390,
+            121
+          ],
+          [
+            119,
+            266,
+            196
+          ]
+        ]
+      },
+      "label_only": {
+        "macro_f1": 0.14973567652521788,
+        "accuracy": 0.2896627971254837,
+        "f1_per_class": {
+          "small": 0.44920702957565367,
+          "medium": 0.0,
+          "large": 0.0
+        },
+        "log_loss": null,
+        "confusion_matrix": [
+          [
+            524,
+            0,
+            0
+          ],
+          [
+            704,
+            0,
+            0
+          ],
+          [
+            581,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "repo_median_pr_lines_coverage": 0.953012714206744,
+    "regression_to_bucket": {
+      "model": "lasso",
+      "r2": 0.13979004898318204,
+      "mse": 2.8859285114773248,
+      "mae": 1.3470236034001886,
+      "bucketed": {
+        "macro_f1": 0.4204578222326843,
+        "accuracy": 0.4671088999447208,
+        "f1_per_class": {
+          "small": 0.4954314720812183,
+          "medium": 0.5392561983471075,
+          "large": 0.2266857962697274
+        },
+        "log_loss": null,
+        "confusion_matrix": [
+          [
+            244,
+            265,
+            15
+          ],
+          [
+            160,
+            522,
+            22
+          ],
+          [
+            57,
+            445,
+            79
+          ]
+        ]
+      }
+    }
+  },
+  "repo_history_missing_share": {
+    "train": 0.001948051948051948,
+    "val": 0.0009082652134423251,
+    "test": 0.004422332780541736
+  },
+  "ablations": {
+    "model": "random_forest",
+    "max_train_rows": null,
+    "text_only": {
+      "val_macro_f1": 0.4353607928175904,
+      "test_macro_f1": 0.44493518368554086
+    },
+    "repo_only": {
+      "val_macro_f1": 0.39262564956247714,
+      "test_macro_f1": 0.39044638736011256
+    },
+    "issue_only": {
+      "val_macro_f1": 0.43135007554063715,
+      "test_macro_f1": 0.4169706023554078
+    },
+    "text_plus_issue_no_repo": {
+      "val_macro_f1": 0.4677218917768173,
+      "test_macro_f1": 0.45706197622181327
+    },
+    "all": {
+      "val_macro_f1": 0.481829856353501,
+      "test_macro_f1": 0.47470037544262206
+    }
+  },
+  "bundle": {
+    "path": "models/effort.joblib",
+    "keys": [
+      "pipe",
+      "classes",
+      "metrics"
+    ],
+    "classes": [
+      "large",
+      "medium",
+      "small"
+    ]
+  },
+  "seconds_total": 362.6
+}

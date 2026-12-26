@@ -1,0 +1,3328 @@
+{
+  "counts": {
+    "train": 4620,
+    "val": 1101,
+    "test": 1809,
+    "repos": 274,
+    "merged_all": 7530,
+    "merged_by_split": {
+      "train": 4620,
+      "test": 1809,
+      "val": 1101
+    },
+    "merged_code_read_0": 0
+  },
+  "vocab_size": 197,
+  "vocab_by_group": {
+    "lib": 163,
+    "lang": 27,
+    "area": 7
+  },
+  "vocab": [
+    "area:build",
+    "area:ci",
+    "area:config",
+    "area:docs",
+    "area:frontend",
+    "area:source",
+    "area:tests",
+    "lang:c-cpp",
+    "lang:config",
+    "lang:csharp",
+    "lang:css",
+    "lang:dart",
+    "lang:docker",
+    "lang:go",
+    "lang:html",
+    "lang:java",
+    "lang:javascript",
+    "lang:json",
+    "lang:jupyter",
+    "lang:make",
+    "lang:markdown",
+    "lang:php",
+    "lang:protobuf",
+    "lang:python",
+    "lang:rst",
+    "lang:ruby",
+    "lang:rust",
+    "lang:shell",
+    "lang:sql",
+    "lang:svelte",
+    "lang:toml",
+    "lang:typescript",
+    "lang:vue",
+    "lang:yaml",
+    "lib:@emotion/react",
+    "lib:@emotion/styled",
+    "lib:@hookform/resolvers",
+    "lib:@mdi/svg",
+    "lib:@playwright/test",
+    "lib:@tanstack/react-query",
+    "lib:@testing-library/react",
+    "lib:@vueuse/core",
+    "lib:_pytest",
+    "lib:aiohttp",
+    "lib:anyio",
+    "lib:argparse",
+    "lib:ast",
+    "lib:asyncio",
+    "lib:attrs",
+    "lib:axios",
+    "lib:beautifulsoup",
+    "lib:boto3",
+    "lib:botocore",
+    "lib:certifi",
+    "lib:chai",
+    "lib:chalk",
+    "lib:classnames",
+    "lib:click",
+    "lib:colorama",
+    "lib:common",
+    "lib:concurrent",
+    "lib:configparser",
+    "lib:contextvars",
+    "lib:csv",
+    "lib:ctypes",
+    "lib:date-fns",
+    "lib:dayjs",
+    "lib:debounce",
+    "lib:decimal",
+    "lib:difflib",
+    "lib:django",
+    "lib:dotenv",
+    "lib:drizzle-orm",
+    "lib:express",
+    "lib:fastapi",
+    "lib:fcntl",
+    "lib:flask",
+    "lib:freezegun",
+    "lib:fs-extra",
+    "lib:get-port",
+    "lib:getpass",
+    "lib:gettext",
+    "lib:google",
+    "lib:html",
+    "lib:http",
+    "lib:httpx",
+    "lib:huggingface_hub",
+    "lib:hypothesis",
+    "lib:importlib",
+    "lib:importlib_resources",
+    "lib:ipaddress",
+    "lib:ipython",
+    "lib:jax",
+    "lib:jinja2",
+    "lib:jose",
+    "lib:jsonschema",
+    "lib:lodash",
+    "lib:lodash-es",
+    "lib:lucide-react",
+    "lib:matplotlib",
+    "lib:mitt",
+    "lib:mock",
+    "lib:moment",
+    "lib:multiprocessing",
+    "lib:nanoid",
+    "lib:networkx",
+    "lib:next",
+    "lib:node",
+    "lib:node-fetch",
+    "lib:numpy",
+    "lib:openai",
+    "lib:opencv",
+    "lib:p-limit",
+    "lib:packaging",
+    "lib:pandas",
+    "lib:parameterized",
+    "lib:peft",
+    "lib:pickle",
+    "lib:pillow",
+    "lib:pinia",
+    "lib:pkg_resources",
+    "lib:playwright",
+    "lib:plotly",
+    "lib:polars",
+    "lib:preact",
+    "lib:prop-types",
+    "lib:psutil",
+    "lib:puppeteer",
+    "lib:pyarrow",
+    "lib:pydantic",
+    "lib:pydantic_core",
+    "lib:pyspark",
+    "lib:pytest",
+    "lib:pytest_mock",
+    "lib:python-dateutil",
+    "lib:pytz",
+    "lib:pyyaml-or-yaml",
+    "lib:queue",
+    "lib:ramda",
+    "lib:rasterio",
+    "lib:react",
+    "lib:react-hook-form",
+    "lib:react-i18next",
+    "lib:react-icons",
+    "lib:react-native",
+    "lib:react-native-safe-area-context",
+    "lib:react-redux",
+    "lib:react-router-dom",
+    "lib:reportlab",
+    "lib:requests",
+    "lib:rich",
+    "lib:scikit-learn",
+    "lib:scipy",
+    "lib:secrets",
+    "lib:semver",
+    "lib:setproctitle",
+    "lib:setuptools",
+    "lib:shapely",
+    "lib:shlex",
+    "lib:signal",
+    "lib:sinon",
+    "lib:socket",
+    "lib:sqlalchemy",
+    "lib:ssl",
+    "lib:starlette",
+    "lib:structlog",
+    "lib:subprocess",
+    "lib:supertest",
+    "lib:svelte",
+    "lib:sympy",
+    "lib:tarfile",
+    "lib:tensorflow",
+    "lib:threading",
+    "lib:time_machine",
+    "lib:torch",
+    "lib:tqdm",
+    "lib:transformers",
+    "lib:unidecode",
+    "lib:unittest",
+    "lib:urllib",
+    "lib:urllib3",
+    "lib:utils",
+    "lib:uuid",
+    "lib:uvicorn",
+    "lib:vite",
+    "lib:vitest",
+    "lib:vue",
+    "lib:vue-i18n",
+    "lib:vue-material-design-icons",
+    "lib:vue-router",
+    "lib:webbrowser",
+    "lib:xarray",
+    "lib:xml",
+    "lib:yargs",
+    "lib:zipfile",
+    "lib:zod",
+    "lib:zoneinfo"
+  ],
+  "min_tag_rows": 10,
+  "min_tag_repos": 3,
+  "train_tag_counts": {
+    "area:build": 473,
+    "area:ci": 261,
+    "area:config": 485,
+    "area:docs": 1266,
+    "area:frontend": 914,
+    "area:source": 3467,
+    "area:tests": 1822,
+    "lang:c-cpp": 43,
+    "lang:config": 31,
+    "lang:csharp": 11,
+    "lang:css": 157,
+    "lang:dart": 60,
+    "lang:docker": 36,
+    "lang:go": 12,
+    "lang:html": 130,
+    "lang:java": 16,
+    "lang:javascript": 1077,
+    "lang:json": 585,
+    "lang:jupyter": 34,
+    "lang:make": 24,
+    "lang:markdown": 902,
+    "lang:php": 38,
+    "lang:protobuf": 10,
+    "lang:python": 1753,
+    "lang:rst": 243,
+    "lang:ruby": 42,
+    "lang:rust": 27,
+    "lang:shell": 69,
+    "lang:sql": 22,
+    "lang:svelte": 28,
+    "lang:toml": 169,
+    "lang:typescript": 1006,
+    "lang:vue": 178,
+    "lang:yaml": 443,
+    "lib:@emotion/react": 23,
+    "lib:@emotion/styled": 40,
+    "lib:@hookform/resolvers": 11,
+    "lib:@mdi/svg": 13,
+    "lib:@playwright/test": 44,
+    "lib:@tanstack/react-query": 22,
+    "lib:@testing-library/react": 21,
+    "lib:@vueuse/core": 11,
+    "lib:_pytest": 28,
+    "lib:aiohttp": 20,
+    "lib:anyio": 23,
+    "lib:argparse": 138,
+    "lib:ast": 29,
+    "lib:asyncio": 206,
+    "lib:attrs": 20,
+    "lib:axios": 38,
+    "lib:beautifulsoup": 32,
+    "lib:boto3": 41,
+    "lib:botocore": 26,
+    "lib:certifi": 10,
+    "lib:chai": 102,
+    "lib:chalk": 10,
+    "lib:classnames": 16,
+    "lib:click": 52,
+    "lib:colorama": 15,
+    "lib:common": 22,
+    "lib:concurrent": 34,
+    "lib:configparser": 14,
+    "lib:contextvars": 22,
+    "lib:csv": 32,
+    "lib:ctypes": 45,
+    "lib:date-fns": 15,
+    "lib:dayjs": 18,
+    "lib:debounce": 22,
+    "lib:decimal": 61,
+    "lib:difflib": 16,
+    "lib:django": 10,
+    "lib:dotenv": 26,
+    "lib:drizzle-orm": 10,
+    "lib:express": 36,
+    "lib:fastapi": 44,
+    "lib:fcntl": 15,
+    "lib:flask": 10,
+    "lib:freezegun": 34,
+    "lib:fs-extra": 25,
+    "lib:get-port": 13,
+    "lib:getpass": 16,
+    "lib:gettext": 16,
+    "lib:google": 47,
+    "lib:html": 15,
+    "lib:http": 14,
+    "lib:httpx": 58,
+    "lib:huggingface_hub": 22,
+    "lib:hypothesis": 17,
+    "lib:importlib": 147,
+    "lib:importlib_resources": 11,
+    "lib:ipaddress": 30,
+    "lib:ipython": 36,
+    "lib:jax": 36,
+    "lib:jinja2": 23,
+    "lib:jose": 10,
+    "lib:jsonschema": 15,
+    "lib:lodash": 151,
+    "lib:lodash-es": 12,
+    "lib:lucide-react": 17,
+    "lib:matplotlib": 67,
+    "lib:mitt": 18,
+    "lib:mock": 24,
+    "lib:moment": 18,
+    "lib:multiprocessing": 68,
+    "lib:nanoid": 12,
+    "lib:networkx": 10,
+    "lib:next": 45,
+    "lib:node": 458,
+    "lib:node-fetch": 20,
+    "lib:numpy": 414,
+    "lib:openai": 14,
+    "lib:opencv": 22,
+    "lib:p-limit": 10,
+    "lib:packaging": 55,
+    "lib:pandas": 182,
+    "lib:parameterized": 10,
+    "lib:peft": 17,
+    "lib:pickle": 95,
+    "lib:pillow": 58,
+    "lib:pinia": 35,
+    "lib:pkg_resources": 24,
+    "lib:playwright": 16,
+    "lib:plotly": 22,
+    "lib:polars": 19,
+    "lib:preact": 17,
+    "lib:prop-types": 11,
+    "lib:psutil": 23,
+    "lib:puppeteer": 10,
+    "lib:pyarrow": 25,
+    "lib:pydantic": 150,
+    "lib:pydantic_core": 23,
+    "lib:pyspark": 14,
+    "lib:pytest": 543,
+    "lib:pytest_mock": 32,
+    "lib:python-dateutil": 15,
+    "lib:pytz": 19,
+    "lib:pyyaml-or-yaml": 92,
+    "lib:queue": 50,
+    "lib:ramda": 14,
+    "lib:rasterio": 33,
+    "lib:react": 322,
+    "lib:react-hook-form": 19,
+    "lib:react-i18next": 41,
+    "lib:react-icons": 19,
+    "lib:react-native": 78,
+    "lib:react-native-safe-area-context": 14,
+    "lib:react-redux": 32,
+    "lib:react-router-dom": 30,
+    "lib:reportlab": 13,
+    "lib:requests": 140,
+    "lib:rich": 39,
+    "lib:scikit-learn": 12,
+    "lib:scipy": 89,
+    "lib:secrets": 21,
+    "lib:semver": 57,
+    "lib:setproctitle": 21,
+    "lib:setuptools": 31,
+    "lib:shapely": 39,
+    "lib:shlex": 67,
+    "lib:signal": 69,
+    "lib:sinon": 43,
+    "lib:socket": 62,
+    "lib:sqlalchemy": 64,
+    "lib:ssl": 20,
+    "lib:starlette": 27,
+    "lib:structlog": 16,
+    "lib:subprocess": 200,
+    "lib:supertest": 11,
+    "lib:svelte": 24,
+    "lib:sympy": 23,
+    "lib:tarfile": 27,
+    "lib:tensorflow": 51,
+    "lib:threading": 196,
+    "lib:time_machine": 10,
+    "lib:torch": 151,
+    "lib:tqdm": 38,
+    "lib:transformers": 52,
+    "lib:unidecode": 16,
+    "lib:unittest": 339,
+    "lib:urllib": 220,
+    "lib:urllib3": 14,
+    "lib:utils": 22,
+    "lib:uuid": 47,
+    "lib:uvicorn": 10,
+    "lib:vite": 10,
+    "lib:vitest": 41,
+    "lib:vue": 105,
+    "lib:vue-i18n": 13,
+    "lib:vue-material-design-icons": 77,
+    "lib:vue-router": 14,
+    "lib:webbrowser": 43,
+    "lib:xarray": 28,
+    "lib:xml": 31,
+    "lib:yargs": 12,
+    "lib:zipfile": 64,
+    "lib:zod": 46,
+    "lib:zoneinfo": 10
+  },
+  "share_rows_without_repo_history": {
+    "train": 0.0658008658008658,
+    "val": 0.025431425976385105,
+    "test": 0.04643449419568822
+  },
+  "val_all_configurations": [
+    {
+      "name": "baseline: global tag frequency",
+      "family": "baseline",
+      "val": {
+        "overall": {
+          "micro_auc": 0.8799715884649517,
+          "macro_auc": 0.5,
+          "n_labels_with_auc": 193,
+          "lrap": 0.4932820831336675,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.3970627863109674,
+          "threshold": 0.19523809523809524
+        },
+        "lib": {
+          "micro_auc": 0.7714396223764894,
+          "macro_auc": 0.5,
+          "n_labels_with_auc": 160,
+          "lrap": 0.23407800339879226,
+          "n_rows_with_tag": 690,
+          "micro_f1": 0.0,
+          "precision_at_3": 0.17198067632850242
+        },
+        "lang": {
+          "micro_auc": 0.880595152954952,
+          "macro_auc": 0.5,
+          "n_labels_with_auc": 26,
+          "lrap": 0.5712442639115299,
+          "n_rows_with_tag": 1076,
+          "micro_f1": 0.3792878144397256
+        },
+        "area": {
+          "micro_auc": 0.7991330643541088,
+          "macro_auc": 0.5,
+          "n_labels_with_auc": 7,
+          "lrap": 0.7841794593027474,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.5510644862696699
+        }
+      }
+    },
+    {
+      "name": "baseline: repo prior only",
+      "family": "baseline",
+      "val": {
+        "overall": {
+          "micro_auc": 0.944818403496719,
+          "macro_auc": 0.8921373244072872,
+          "n_labels_with_auc": 193,
+          "lrap": 0.7124896548389701,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.6199273645981368,
+          "threshold": 0.3333333333333333
+        },
+        "lib": {
+          "micro_auc": 0.9218964872545566,
+          "macro_auc": 0.8992116616754107,
+          "n_labels_with_auc": 160,
+          "lrap": 0.6438490775295463,
+          "n_rows_with_tag": 690,
+          "micro_f1": 0.47456887142545295,
+          "precision_at_3": 0.47632850241545893
+        },
+        "lang": {
+          "micro_auc": 0.9472762081172061,
+          "macro_auc": 0.8801761900892324,
+          "n_labels_with_auc": 26,
+          "lrap": 0.8264196635723785,
+          "n_rows_with_tag": 1076,
+          "micro_f1": 0.6823596142938173
+        },
+        "area": {
+          "micro_auc": 0.879779212933983,
+          "macro_auc": 0.7748652571743825,
+          "n_labels_with_auc": 7,
+          "lrap": 0.8313475393201424,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.717701250274183
+        }
+      }
+    },
+    {
+      "name": "logreg(C=0.01,class_weight=None)[text+prior]",
+      "family": "logreg",
+      "params": {
+        "C": 0.01,
+        "class_weight": null
+      },
+      "flags": {
+        "text": true,
+        "prior": true,
+        "svd": null
+      },
+      "val": {
+        "overall": {
+          "micro_auc": 0.9625358892939844,
+          "macro_auc": 0.9024977721898289,
+          "n_labels_with_auc": 193,
+          "lrap": 0.7129998820997002,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.6073507135454038,
+          "threshold": 0.2512614199801543
+        },
+        "lib": {
+          "micro_auc": 0.9460446624551312,
+          "macro_auc": 0.9161934214760074,
+          "n_labels_with_auc": 160,
+          "lrap": 0.6293010524912249,
+          "n_rows_with_tag": 690,
+          "micro_f1": 0.44984658956809065,
+          "precision_at_3": 0.44830917874396137
+        },
+        "lang": {
+          "micro_auc": 0.9583985789367305,
+          "macro_auc": 0.8574971597103069,
+          "n_labels_with_auc": 26,
+          "lrap": 0.8357952265803378,
+          "n_rows_with_tag": 1076,
+          "micro_f1": 0.672865595942519
+        },
+        "area": {
+          "micro_auc": 0.8757524752796898,
+          "macro_auc": 0.7565994920011112,
+          "n_labels_with_auc": 7,
+          "lrap": 0.8358109734000156,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.6987597225141896
+        }
+      },
+      "seconds": 11.7
+    },
+    {
+      "name": "logreg(C=0.03,class_weight=None)[text+prior]",
+      "family": "logreg",
+      "params": {
+        "C": 0.03,
+        "class_weight": null
+      },
+      "flags": {
+        "text": true,
+        "prior": true,
+        "svd": null
+      },
+      "val": {
+        "overall": {
+          "micro_auc": 0.9596598941028331,
+          "macro_auc": 0.8926802680130459,
+          "n_labels_with_auc": 193,
+          "lrap": 0.712195231346357,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.5974647213585267,
+          "threshold": 0.27107054799839025
+        },
+        "lib": {
+          "micro_auc": 0.9419413197940288,
+          "macro_auc": 0.9077999161578933,
+          "n_labels_with_auc": 160,
+          "lrap": 0.6325695653584203,
+          "n_rows_with_tag": 690,
+          "micro_f1": 0.43530499075785584,
+          "precision_at_3": 0.442512077294686
+        },
+        "lang": {
+          "micro_auc": 0.9548380653133653,
+          "macro_auc": 0.8374171137154831,
+          "n_labels_with_auc": 26,
+          "lrap": 0.8302612371262121,
+          "n_rows_with_tag": 1076,
+          "micro_f1": 0.6655376799322608
+        },
+        "area": {
+          "micro_auc": 0.8722212466686079,
+          "macro_auc": 0.7523514549503377,
+          "n_labels_with_auc": 7,
+          "lrap": 0.8373147423352911,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.6960616438356164
+        }
+      },
+      "seconds": 10.7
+    },
+    {
+      "name": "logreg(C=0.1,class_weight=None)[text+prior]",
+      "family": "logreg",
+      "params": {
+        "C": 0.1,
+        "class_weight": null
+      },
+      "flags": {
+        "text": true,
+        "prior": true,
+        "svd": null
+      },
+      "val": {
+        "overall": {
+          "micro_auc": 0.9542396866149302,
+          "macro_auc": 0.8786137351929025,
+          "n_labels_with_auc": 193,
+          "lrap": 0.7069340648807866,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.584070796460177,
+          "threshold": 0.2848966967949875
+        },
+        "lib": {
+          "micro_auc": 0.9326003114719874,
+          "macro_auc": 0.8935117182932615,
+          "n_labels_with_auc": 160,
+          "lrap": 0.6196485392651825,
+          "n_rows_with_tag": 690,
+          "micro_f1": 0.41291496134606637,
+          "precision_at_3": 0.43381642512077295
+        },
+        "lang": {
+          "micro_auc": 0.9498108062804195,
+          "macro_auc": 0.8217819027713442,
+          "n_labels_with_auc": 26,
+          "lrap": 0.8259867003568411,
+          "n_rows_with_tag": 1076,
+          "micro_f1": 0.6546478873239436
+        },
+        "area": {
+          "micro_auc": 0.8689723111666844,
+          "macro_auc": 0.7491780704647727,
+          "n_labels_with_auc": 7,
+          "lrap": 0.8367933608755536,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.6933623503808487
+        }
+      },
+      "seconds": 13.5
+    },
+    {
+      "name": "logreg(C=0.03,class_weight=balanced)[text+prior]",
+      "family": "logreg",
+      "params": {
+        "C": 0.03,
+        "class_weight": "balanced"
+      },
+      "flags": {
+        "text": true,
+        "prior": true,
+        "svd": null
+      },
+      "val": {
+        "overall": {
+          "micro_auc": 0.9383633295699441,
+          "macro_auc": 0.8822944746135184,
+          "n_labels_with_auc": 193,
+          "lrap": 0.5178249839980648,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.41845862211954266,
+          "threshold": 0.6999760046406044
+        },
+        "lib": {
+          "micro_auc": 0.9307838059253032,
+          "macro_auc": 0.896135868989321,
+          "n_labels_with_auc": 160,
+          "lrap": 0.5188944184755143,
+          "n_rows_with_tag": 690,
+          "micro_f1": 0.31171638564634674,
+          "precision_at_3": 0.3705314009661836
+        },
+        "lang": {
+          "micro_auc": 0.9325754514877993,
+          "macro_auc": 0.8320187031557611,
+          "n_labels_with_auc": 26,
+          "lrap": 0.7537032759176561,
+          "n_rows_with_tag": 1076,
+          "micro_f1": 0.5565644171779142
+        },
+        "area": {
+          "micro_auc": 0.7989404518844133,
+          "macro_auc": 0.7526583257239902,
+          "n_labels_with_auc": 7,
+          "lrap": 0.7588175690367479,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.537985368598762
+        }
+      },
+      "seconds": 15.0
+    },
+    {
+      "name": "linsvc(C=0.001,loss=hinge)[text+prior]",
+      "family": "linsvc",
+      "params": {
+        "C": 0.001,
+        "loss": "hinge"
+      },
+      "flags": {
+        "text": true,
+        "prior": true,
+        "svd": null
+      },
+      "val": {
+        "overall": {
+          "micro_auc": 0.849357499819235,
+          "macro_auc": 0.7165096020390902,
+          "n_labels_with_auc": 193,
+          "lrap": 0.6639384090945635,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.5988306134915786,
+          "threshold": -0.6158409143048208
+        },
+        "lib": {
+          "micro_auc": 0.7810922916124238,
+          "macro_auc": 0.7171130692008035,
+          "n_labels_with_auc": 160,
+          "lrap": 0.551056060323174,
+          "n_rows_with_tag": 690,
+          "micro_f1": 0.41794251947354283,
+          "precision_at_3": 0.41594202898550725
+        },
+        "lang": {
+          "micro_auc": 0.8638096785038869,
+          "macro_auc": 0.711137894464981,
+          "n_labels_with_auc": 26,
+          "lrap": 0.7957826047061511,
+          "n_rows_with_tag": 1076,
+          "micro_f1": 0.6640625
+        },
+        "area": {
+          "micro_auc": 0.8537684933190917,
+          "macro_auc": 0.7226681236180514,
+          "n_labels_with_auc": 7,
+          "lrap": 0.8255790389215054,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.7023593466424682
+        }
+      },
+      "seconds": 141.4
+    },
+    {
+      "name": "linsvc(C=0.003,loss=hinge)[text+prior]",
+      "family": "linsvc",
+      "params": {
+        "C": 0.003,
+        "loss": "hinge"
+      },
+      "flags": {
+        "text": true,
+        "prior": true,
+        "svd": null
+      },
+      "val": {
+        "overall": {
+          "micro_auc": 0.8244299275491862,
+          "macro_auc": 0.7111511427323572,
+          "n_labels_with_auc": 193,
+          "lrap": 0.6572857671472864,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.5941181603979405,
+          "threshold": -0.7082356887248453
+        },
+        "lib": {
+          "micro_auc": 0.7434028007288638,
+          "macro_auc": 0.7092817962049531,
+          "n_labels_with_auc": 160,
+          "lrap": 0.5364933314453565,
+          "n_rows_with_tag": 690,
+          "micro_f1": 0.4017232094776521,
+          "precision_at_3": 0.40531400966183573
+        },
+        "lang": {
+          "micro_auc": 0.8446653663750437,
+          "macro_auc": 0.7169981415918218,
+          "n_labels_with_auc": 26,
+          "lrap": 0.7910416085949309,
+          "n_rows_with_tag": 1076,
+          "micro_f1": 0.6582125603864735
+        },
+        "area": {
+          "micro_auc": 0.8513649837882368,
+          "macro_auc": 0.7321616390235866,
+          "n_labels_with_auc": 7,
+          "lrap": 0.8261171631514103,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.7074216106474172
+        }
+      },
+      "seconds": 350.4
+    },
+    {
+      "name": "linsvc(C=0.001,loss=squared_hinge)[text+prior]",
+      "family": "linsvc",
+      "params": {
+        "C": 0.001,
+        "loss": "squared_hinge"
+      },
+      "flags": {
+        "text": true,
+        "prior": true,
+        "svd": null
+      },
+      "val": {
+        "overall": {
+          "micro_auc": 0.9449203499015771,
+          "macro_auc": 0.874726896590521,
+          "n_labels_with_auc": 193,
+          "lrap": 0.7220187707251802,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.6126126126126126,
+          "threshold": -0.36271915023692985
+        },
+        "lib": {
+          "micro_auc": 0.922162420368688,
+          "macro_auc": 0.8850423917943534,
+          "n_labels_with_auc": 160,
+          "lrap": 0.6449776521927261,
+          "n_rows_with_tag": 690,
+          "micro_f1": 0.46595308585743567,
+          "precision_at_3": 0.45458937198067634
+        },
+        "lang": {
+          "micro_auc": 0.944247776502572,
+          "macro_auc": 0.8412514386838489,
+          "n_labels_with_auc": 26,
+          "lrap": 0.8368546062844965,
+          "n_rows_with_tag": 1076,
+          "micro_f1": 0.6755681818181818
+        },
+        "area": {
+          "micro_auc": 0.8763473255078925,
+          "macro_auc": 0.763281564156282,
+          "n_labels_with_auc": 7,
+          "lrap": 0.8395985721533679,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.7037996545768567
+        }
+      },
+      "seconds": 24.3
+    },
+    {
+      "name": "linsvc(C=0.003,loss=squared_hinge)[text+prior]",
+      "family": "linsvc",
+      "params": {
+        "C": 0.003,
+        "loss": "squared_hinge"
+      },
+      "flags": {
+        "text": true,
+        "prior": true,
+        "svd": null
+      },
+      "val": {
+        "overall": {
+          "micro_auc": 0.9369549566396568,
+          "macro_auc": 0.858810346388264,
+          "n_labels_with_auc": 193,
+          "lrap": 0.7197283924180714,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.606234553137208,
+          "threshold": -0.38726071565027487
+        },
+        "lib": {
+          "micro_auc": 0.9080500676709973,
+          "macro_auc": 0.8671711003545155,
+          "n_labels_with_auc": 160,
+          "lrap": 0.6391464036042509,
+          "n_rows_with_tag": 690,
+          "micro_f1": 0.4512306289881495,
+          "precision_at_3": 0.44879227053140097
+        },
+        "lang": {
+          "micro_auc": 0.9394553912510493,
+          "macro_auc": 0.8342617759073457,
+          "n_labels_with_auc": 26,
+          "lrap": 0.8339124070012394,
+          "n_rows_with_tag": 1076,
+          "micro_f1": 0.6721544138518308
+        },
+        "area": {
+          "micro_auc": 0.8739333005159757,
+          "macro_auc": 0.758887803231641,
+          "n_labels_with_auc": 7,
+          "lrap": 0.8401950786402849,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.7029360967184801
+        }
+      },
+      "seconds": 41.7
+    },
+    {
+      "name": "mnb(alpha=0.1)[text]",
+      "family": "mnb",
+      "params": {
+        "alpha": 0.1
+      },
+      "flags": {
+        "text": true,
+        "prior": false,
+        "svd": null
+      },
+      "val": {
+        "overall": {
+          "micro_auc": 0.9117337788336148,
+          "macro_auc": 0.7041568265477497,
+          "n_labels_with_auc": 193,
+          "lrap": 0.642986760343013,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.5344270878785234,
+          "threshold": 0.1490707414860873
+        },
+        "lib": {
+          "micro_auc": 0.827824507168531,
+          "macro_auc": 0.6919766912927321,
+          "n_labels_with_auc": 160,
+          "lrap": 0.45113368532067055,
+          "n_rows_with_tag": 690,
+          "micro_f1": 0.23154362416107382,
+          "precision_at_3": 0.34057971014492755
+        },
+        "lang": {
+          "micro_auc": 0.9318361768051355,
+          "macro_auc": 0.7557125578154018,
+          "n_labels_with_auc": 26,
+          "lrap": 0.7610231990467333,
+          "n_rows_with_tag": 1076,
+          "micro_f1": 0.5826993519301211
+        },
+        "area": {
+          "micro_auc": 0.882119928918903,
+          "macro_auc": 0.7910672019540159,
+          "n_labels_with_auc": 7,
+          "lrap": 0.846680908893239,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.6827586206896552
+        }
+      },
+      "seconds": 13.0
+    },
+    {
+      "name": "mnb(alpha=0.3)[text]",
+      "family": "mnb",
+      "params": {
+        "alpha": 0.3
+      },
+      "flags": {
+        "text": true,
+        "prior": false,
+        "svd": null
+      },
+      "val": {
+        "overall": {
+          "micro_auc": 0.892092472536682,
+          "macro_auc": 0.6306253936013393,
+          "n_labels_with_auc": 193,
+          "lrap": 0.6139459218789823,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.5089647194910353,
+          "threshold": 0.13672109736437274
+        },
+        "lib": {
+          "micro_auc": 0.7845552700048607,
+          "macro_auc": 0.6143500274137349,
+          "n_labels_with_auc": 160,
+          "lrap": 0.4053445524454538,
+          "n_rows_with_tag": 690,
+          "micro_f1": 0.11755233494363929,
+          "precision_at_3": 0.2932367149758454
+        },
+        "lang": {
+          "micro_auc": 0.9181528567380908,
+          "macro_auc": 0.6964359836279553,
+          "n_labels_with_auc": 26,
+          "lrap": 0.7393957882427906,
+          "n_rows_with_tag": 1076,
+          "micro_f1": 0.5614258434118395
+        },
+        "area": {
+          "micro_auc": 0.8681458215746825,
+          "macro_auc": 0.7581944292191551,
+          "n_labels_with_auc": 7,
+          "lrap": 0.8330376893527587,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.6790227464195451
+        }
+      },
+      "seconds": 9.6
+    },
+    {
+      "name": "mnb(alpha=1.0)[text]",
+      "family": "mnb",
+      "params": {
+        "alpha": 1.0
+      },
+      "flags": {
+        "text": true,
+        "prior": false,
+        "svd": null
+      },
+      "val": {
+        "overall": {
+          "micro_auc": 0.8701516393000444,
+          "macro_auc": 0.5703374007462031,
+          "n_labels_with_auc": 193,
+          "lrap": 0.5731668914508966,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.4684788895315211,
+          "threshold": 0.06466491833745981
+        },
+        "lib": {
+          "micro_auc": 0.7393130595250859,
+          "macro_auc": 0.5534738051571326,
+          "n_labels_with_auc": 160,
+          "lrap": 0.3594192902605436,
+          "n_rows_with_tag": 690,
+          "micro_f1": 0.0449244060475162,
+          "precision_at_3": 0.25120772946859904
+        },
+        "lang": {
+          "micro_auc": 0.8987391110066858,
+          "macro_auc": 0.6389550720989126,
+          "n_labels_with_auc": 26,
+          "lrap": 0.6996989912295372,
+          "n_rows_with_tag": 1076,
+          "micro_f1": 0.5029827315541602
+        },
+        "area": {
+          "micro_auc": 0.8425114357776337,
+          "macro_auc": 0.7009253777577517,
+          "n_labels_with_auc": 7,
+          "lrap": 0.8072972747698789,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.6471070988920804
+        }
+      },
+      "seconds": 13.6
+    },
+    {
+      "name": "cnb(alpha=0.1)[text]",
+      "family": "cnb",
+      "params": {
+        "alpha": 0.1
+      },
+      "flags": {
+        "text": true,
+        "prior": false,
+        "svd": null
+      },
+      "val": {
+        "overall": {
+          "micro_auc": 0.9068276514113147,
+          "macro_auc": 0.7041568265477497,
+          "n_labels_with_auc": 193,
+          "lrap": 0.6482881654086893,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.5251767169910114,
+          "threshold": 0.4751487690946549
+        },
+        "lib": {
+          "micro_auc": 0.8215979189556175,
+          "macro_auc": 0.6919766912927321,
+          "n_labels_with_auc": 160,
+          "lrap": 0.49130021124201795,
+          "n_rows_with_tag": 690,
+          "micro_f1": 0.2805208898534997,
+          "precision_at_3": 0.36666666666666664
+        },
+        "lang": {
+          "micro_auc": 0.9284956988920615,
+          "macro_auc": 0.7557125578154018,
+          "n_labels_with_auc": 26,
+          "lrap": 0.7668998263410883,
+          "n_rows_with_tag": 1076,
+          "micro_f1": 0.5852222549308214
+        },
+        "area": {
+          "micro_auc": 0.8675007023131109,
+          "macro_auc": 0.7910672019540159,
+          "n_labels_with_auc": 7,
+          "lrap": 0.8395459882583177,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.6846435100548446
+        }
+      },
+      "seconds": 12.4
+    },
+    {
+      "name": "cnb(alpha=0.3)[text]",
+      "family": "cnb",
+      "params": {
+        "alpha": 0.3
+      },
+      "flags": {
+        "text": true,
+        "prior": false,
+        "svd": null
+      },
+      "val": {
+        "overall": {
+          "micro_auc": 0.8812978227777898,
+          "macro_auc": 0.6306253936013393,
+          "n_labels_with_auc": 193,
+          "lrap": 0.6410739250861216,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.5137844611528822,
+          "threshold": 0.36360093701713436
+        },
+        "lib": {
+          "micro_auc": 0.7625142740361015,
+          "macro_auc": 0.6143500274137349,
+          "n_labels_with_auc": 160,
+          "lrap": 0.4461240224512136,
+          "n_rows_with_tag": 690,
+          "micro_f1": 0.17292700212615167,
+          "precision_at_3": 0.32657004830917874
+        },
+        "lang": {
+          "micro_auc": 0.9140016881319248,
+          "macro_auc": 0.6964359836279553,
+          "n_labels_with_auc": 26,
+          "lrap": 0.760024925317763,
+          "n_rows_with_tag": 1076,
+          "micro_f1": 0.5642834241744149
+        },
+        "area": {
+          "micro_auc": 0.8714006559937871,
+          "macro_auc": 0.7581944292191551,
+          "n_labels_with_auc": 7,
+          "lrap": 0.8458295281582974,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.6952402436273404
+        }
+      },
+      "seconds": 12.6
+    },
+    {
+      "name": "cnb(alpha=1.0)[text]",
+      "family": "cnb",
+      "params": {
+        "alpha": 1.0
+      },
+      "flags": {
+        "text": true,
+        "prior": false,
+        "svd": null
+      },
+      "val": {
+        "overall": {
+          "micro_auc": 0.8407973343404825,
+          "macro_auc": 0.5703374007462031,
+          "n_labels_with_auc": 193,
+          "lrap": 0.6028908267225638,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.4669365721997301,
+          "threshold": 0.20749029425176294
+        },
+        "lib": {
+          "micro_auc": 0.6868493379708858,
+          "macro_auc": 0.5534738051571326,
+          "n_labels_with_auc": 160,
+          "lrap": 0.40621178434146604,
+          "n_rows_with_tag": 690,
+          "micro_f1": 0.07674943566591422,
+          "precision_at_3": 0.28405797101449276
+        },
+        "lang": {
+          "micro_auc": 0.8810714986796819,
+          "macro_auc": 0.6389550720989126,
+          "n_labels_with_auc": 26,
+          "lrap": 0.7266982478869917,
+          "n_rows_with_tag": 1076,
+          "micro_f1": 0.5088795608653536
+        },
+        "area": {
+          "micro_auc": 0.8474000992727917,
+          "macro_auc": 0.7009253777577517,
+          "n_labels_with_auc": 7,
+          "lrap": 0.8252114952525925,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.663347044814895
+        }
+      },
+      "seconds": 14.2
+    },
+    {
+      "name": "knn(k=5)[text+svd150]",
+      "family": "knn",
+      "params": {
+        "k": 5
+      },
+      "flags": {
+        "text": true,
+        "prior": false,
+        "svd": 150
+      },
+      "val": {
+        "overall": {
+          "micro_auc": 0.8279550183670724,
+          "macro_auc": 0.6595876902512328,
+          "n_labels_with_auc": 193,
+          "lrap": 0.5517926414374906,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.4927131512348372,
+          "threshold": 0.39803130401214526
+        },
+        "lib": {
+          "micro_auc": 0.7105671017991052,
+          "macro_auc": 0.651765752193599,
+          "n_labels_with_auc": 160,
+          "lrap": 0.344009811212889,
+          "n_rows_with_tag": 690,
+          "micro_f1": 0.26685159500693484,
+          "precision_at_3": 0.2647342995169082
+        },
+        "lang": {
+          "micro_auc": 0.8473971924291257,
+          "macro_auc": 0.6920593909390441,
+          "n_labels_with_auc": 26,
+          "lrap": 0.6475993561030733,
+          "n_rows_with_tag": 1076,
+          "micro_f1": 0.5157342657342657
+        },
+        "area": {
+          "micro_auc": 0.843351262051958,
+          "macro_auc": 0.7177656718709907,
+          "n_labels_with_auc": 7,
+          "lrap": 0.801045988258318,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.6589778380823157
+        }
+      },
+      "seconds": 37.1
+    },
+    {
+      "name": "knn(k=10)[text+svd150]",
+      "family": "knn",
+      "params": {
+        "k": 10
+      },
+      "flags": {
+        "text": true,
+        "prior": false,
+        "svd": 150
+      },
+      "val": {
+        "overall": {
+          "micro_auc": 0.8635625633598953,
+          "macro_auc": 0.686436720679771,
+          "n_labels_with_auc": 193,
+          "lrap": 0.6011452548467604,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.516624487302557,
+          "threshold": 0.30421346914325254
+        },
+        "lib": {
+          "micro_auc": 0.75493198490441,
+          "macro_auc": 0.6786715694166146,
+          "n_labels_with_auc": 160,
+          "lrap": 0.3925442122099572,
+          "n_rows_with_tag": 690,
+          "micro_f1": 0.2699675803124079,
+          "precision_at_3": 0.2971014492753623
+        },
+        "lang": {
+          "micro_auc": 0.8848806642933789,
+          "macro_auc": 0.7192794066299203,
+          "n_labels_with_auc": 26,
+          "lrap": 0.6958260822631184,
+          "n_rows_with_tag": 1076,
+          "micro_f1": 0.5484057971014493
+        },
+        "area": {
+          "micro_auc": 0.8594484666320482,
+          "macro_auc": 0.7419387731656506,
+          "n_labels_with_auc": 7,
+          "lrap": 0.826974124809743,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.6741767764298093
+        }
+      },
+      "seconds": 3.3
+    },
+    {
+      "name": "knn(k=20)[text+svd150]",
+      "family": "knn",
+      "params": {
+        "k": 20
+      },
+      "flags": {
+        "text": true,
+        "prior": false,
+        "svd": 150
+      },
+      "val": {
+        "overall": {
+          "micro_auc": 0.8944641416844351,
+          "macro_auc": 0.7243801855432591,
+          "n_labels_with_auc": 193,
+          "lrap": 0.6146711223275932,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.519417052098787,
+          "threshold": 0.2977124423297843
+        },
+        "lib": {
+          "micro_auc": 0.800660267058613,
+          "macro_auc": 0.716922135850689,
+          "n_labels_with_auc": 160,
+          "lrap": 0.4225985351681861,
+          "n_rows_with_tag": 690,
+          "micro_f1": 0.254957507082153,
+          "precision_at_3": 0.3173913043478261
+        },
+        "lang": {
+          "micro_auc": 0.9126153571708677,
+          "macro_auc": 0.7621097396059342,
+          "n_labels_with_auc": 26,
+          "lrap": 0.7135203741941671,
+          "n_rows_with_tag": 1076,
+          "micro_f1": 0.5473145780051151
+        },
+        "area": {
+          "micro_auc": 0.8667140945307462,
+          "macro_auc": 0.754711549140643,
+          "n_labels_with_auc": 7,
+          "lrap": 0.8293930564615507,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.6752047029183288
+        }
+      },
+      "seconds": 3.6
+    },
+    {
+      "name": "knn(k=40)[text+svd150]",
+      "family": "knn",
+      "params": {
+        "k": 40
+      },
+      "flags": {
+        "text": true,
+        "prior": false,
+        "svd": 150
+      },
+      "val": {
+        "overall": {
+          "micro_auc": 0.9136756609114722,
+          "macro_auc": 0.759241634446406,
+          "n_labels_with_auc": 193,
+          "lrap": 0.6202504187557736,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.5150536696046776,
+          "threshold": 0.27188683879577663
+        },
+        "lib": {
+          "micro_auc": 0.8350172850226631,
+          "macro_auc": 0.7544074406557539,
+          "n_labels_with_auc": 160,
+          "lrap": 0.4310134238412562,
+          "n_rows_with_tag": 690,
+          "micro_f1": 0.23466309084813947,
+          "precision_at_3": 0.3169082125603865
+        },
+        "lang": {
+          "micro_auc": 0.9271101368506571,
+          "macro_auc": 0.7875938725384011,
+          "n_labels_with_auc": 26,
+          "lrap": 0.7218030550565082,
+          "n_rows_with_tag": 1076,
+          "micro_f1": 0.5430016863406408
+        },
+        "area": {
+          "micro_auc": 0.8693748481456283,
+          "macro_auc": 0.7644291796053252,
+          "n_labels_with_auc": 7,
+          "lrap": 0.8287816554323416,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.664904432696218
+        }
+      },
+      "seconds": 4.0
+    },
+    {
+      "name": "mlp(hidden=(32,),alpha=0.001,epochs=200)[text+prior+svd150]",
+      "family": "mlp",
+      "params": {
+        "hidden": [
+          32
+        ],
+        "alpha": 0.001,
+        "epochs": 200
+      },
+      "flags": {
+        "text": true,
+        "prior": true,
+        "svd": 150
+      },
+      "val": {
+        "overall": {
+          "micro_auc": 0.9574411885613396,
+          "macro_auc": 0.8974538281252699,
+          "n_labels_with_auc": 193,
+          "lrap": 0.7078463608702382,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.5946417662972336,
+          "threshold": 0.385116249307193
+        },
+        "lib": {
+          "micro_auc": 0.9407174103087232,
+          "macro_auc": 0.9091734927663652,
+          "n_labels_with_auc": 160,
+          "lrap": 0.6212255024281375,
+          "n_rows_with_tag": 690,
+          "micro_f1": 0.42605997931747674,
+          "precision_at_3": 0.442512077294686
+        },
+        "lang": {
+          "micro_auc": 0.9502521869425723,
+          "macro_auc": 0.8624475014079656,
+          "n_labels_with_auc": 26,
+          "lrap": 0.8179418591119083,
+          "n_rows_with_tag": 1076,
+          "micro_f1": 0.6576576576576577
+        },
+        "area": {
+          "micro_auc": 0.8695612624777058,
+          "macro_auc": 0.7595992784216508,
+          "n_labels_with_auc": 7,
+          "lrap": 0.8358299267956811,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.6984275991551279
+        }
+      },
+      "seconds": 50.4
+    },
+    {
+      "name": "blend(C=3.0,weight=0.05)[text+prior]",
+      "family": "blend",
+      "params": {
+        "C": 3.0,
+        "weight": 0.05
+      },
+      "flags": {
+        "text": true,
+        "prior": true,
+        "svd": null
+      },
+      "val": {
+        "overall": {
+          "micro_auc": 0.9684264956890483,
+          "macro_auc": 0.9138112014307324,
+          "n_labels_with_auc": 193,
+          "lrap": 0.7496468065970298,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.62281750777326,
+          "threshold": 0.31848428770121207
+        },
+        "lib": {
+          "micro_auc": 0.9530068541067307,
+          "macro_auc": 0.9204348288887605,
+          "n_labels_with_auc": 160,
+          "lrap": 0.6770461280132754,
+          "n_rows_with_tag": 690,
+          "micro_f1": 0.47829977628635345,
+          "precision_at_3": 0.4801932367149758
+        },
+        "lang": {
+          "micro_auc": 0.9654821992814467,
+          "macro_auc": 0.9062336885081949,
+          "n_labels_with_auc": 26,
+          "lrap": 0.8556682055896684,
+          "n_rows_with_tag": 1076,
+          "micro_f1": 0.6835659356308744
+        },
+        "area": {
+          "micro_auc": 0.8872497213402819,
+          "macro_auc": 0.7905590503880912,
+          "n_labels_with_auc": 7,
+          "lrap": 0.8591265854896003,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.7176676896098203
+        }
+      },
+      "seconds": 15.2
+    },
+    {
+      "name": "blend(C=3.0,weight=0.1)[text+prior]",
+      "family": "blend",
+      "params": {
+        "C": 3.0,
+        "weight": 0.1
+      },
+      "flags": {
+        "text": true,
+        "prior": true,
+        "svd": null
+      },
+      "val": {
+        "overall": {
+          "micro_auc": 0.9688059883978042,
+          "macro_auc": 0.9141290554077862,
+          "n_labels_with_auc": 193,
+          "lrap": 0.7504637823871896,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.625687634537192,
+          "threshold": 0.3075826555668305
+        },
+        "lib": {
+          "micro_auc": 0.9531621240813631,
+          "macro_auc": 0.9204990241883066,
+          "n_labels_with_auc": 160,
+          "lrap": 0.6770659902902852,
+          "n_rows_with_tag": 690,
+          "micro_f1": 0.47969486201480815,
+          "precision_at_3": 0.4806763285024155
+        },
+        "lang": {
+          "micro_auc": 0.966123748432599,
+          "macro_auc": 0.906881531014898,
+          "n_labels_with_auc": 26,
+          "lrap": 0.8566724393773594,
+          "n_rows_with_tag": 1076,
+          "micro_f1": 0.685290763968073
+        },
+        "area": {
+          "micro_auc": 0.8907492325850713,
+          "macro_auc": 0.7954491453123284,
+          "n_labels_with_auc": 7,
+          "lrap": 0.8605421106037554,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.7221494102228048
+        }
+      },
+      "seconds": 6.5
+    },
+    {
+      "name": "blend(C=3.0,weight=0.2)[text+prior]",
+      "family": "blend",
+      "params": {
+        "C": 3.0,
+        "weight": 0.2
+      },
+      "flags": {
+        "text": true,
+        "prior": true,
+        "svd": null
+      },
+      "val": {
+        "overall": {
+          "micro_auc": 0.9692360327831189,
+          "macro_auc": 0.9148121255698103,
+          "n_labels_with_auc": 193,
+          "lrap": 0.7517848348208199,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.628398309814239,
+          "threshold": 0.29071985089457114
+        },
+        "lib": {
+          "micro_auc": 0.9532088746039089,
+          "macro_auc": 0.9206000538522273,
+          "n_labels_with_auc": 160,
+          "lrap": 0.6779599664503387,
+          "n_rows_with_tag": 690,
+          "micro_f1": 0.47925640444343687,
+          "precision_at_3": 0.4821256038647343
+        },
+        "lang": {
+          "micro_auc": 0.9669846682824509,
+          "macro_auc": 0.9083031835864191,
+          "n_labels_with_auc": 26,
+          "lrap": 0.8575794951984489,
+          "n_rows_with_tag": 1076,
+          "micro_f1": 0.6885526691407365
+        },
+        "area": {
+          "micro_auc": 0.8969124896491103,
+          "macro_auc": 0.8066926921957304,
+          "n_labels_with_auc": 7,
+          "lrap": 0.8615696890628406,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.7249945992655001
+        }
+      },
+      "seconds": 7.6
+    },
+    {
+      "name": "blend(C=3.0,weight=0.3)[text+prior]",
+      "family": "blend",
+      "params": {
+        "C": 3.0,
+        "weight": 0.3
+      },
+      "flags": {
+        "text": true,
+        "prior": true,
+        "svd": null
+      },
+      "val": {
+        "overall": {
+          "micro_auc": 0.9693470382621256,
+          "macro_auc": 0.9155118518002311,
+          "n_labels_with_auc": 193,
+          "lrap": 0.7519868528409217,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.6322251454994818,
+          "threshold": 0.27606024516709754
+        },
+        "lib": {
+          "micro_auc": 0.9529810416920248,
+          "macro_auc": 0.9207860800489769,
+          "n_labels_with_auc": 160,
+          "lrap": 0.6776268723490306,
+          "n_rows_with_tag": 690,
+          "micro_f1": 0.47889273356401385,
+          "precision_at_3": 0.4830917874396135
+        },
+        "lang": {
+          "micro_auc": 0.9674222459095657,
+          "macro_auc": 0.9096707855998433,
+          "n_labels_with_auc": 26,
+          "lrap": 0.8603220528782741,
+          "n_rows_with_tag": 1076,
+          "micro_f1": 0.6939937375462567
+        },
+        "area": {
+          "micro_auc": 0.9013928454854732,
+          "macro_auc": 0.8166534520017684,
+          "n_labels_with_auc": 7,
+          "lrap": 0.8639022613611661,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.7275825346112886
+        }
+      },
+      "seconds": 3.8
+    },
+    {
+      "name": "blend(C=3.0,weight=0.4)[text+prior]",
+      "family": "blend",
+      "params": {
+        "C": 3.0,
+        "weight": 0.4
+      },
+      "flags": {
+        "text": true,
+        "prior": true,
+        "svd": null
+      },
+      "val": {
+        "overall": {
+          "micro_auc": 0.9691744012224625,
+          "macro_auc": 0.9161624750652467,
+          "n_labels_with_auc": 193,
+          "lrap": 0.7523765683159823,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.6344574663158734,
+          "threshold": 0.25920371999825886
+        },
+        "lib": {
+          "micro_auc": 0.9525440292234721,
+          "macro_auc": 0.9209845542466077,
+          "n_labels_with_auc": 160,
+          "lrap": 0.6756662517267685,
+          "n_rows_with_tag": 690,
+          "micro_f1": 0.4760782465236861,
+          "precision_at_3": 0.4826086956521739
+        },
+        "lang": {
+          "micro_auc": 0.9673223902628005,
+          "macro_auc": 0.9109769407177292,
+          "n_labels_with_auc": 26,
+          "lrap": 0.8599227644454285,
+          "n_rows_with_tag": 1076,
+          "micro_f1": 0.7006513735485698
+        },
+        "area": {
+          "micro_auc": 0.9043847933780294,
+          "macro_auc": 0.825204078496352,
+          "n_labels_with_auc": 7,
+          "lrap": 0.8651268029281737,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.7263577269867897
+        }
+      },
+      "seconds": 1.9
+    },
+    {
+      "name": "blend(C=3.0,weight=0.5)[text+prior]",
+      "family": "blend",
+      "params": {
+        "C": 3.0,
+        "weight": 0.5
+      },
+      "flags": {
+        "text": true,
+        "prior": true,
+        "svd": null
+      },
+      "val": {
+        "overall": {
+          "micro_auc": 0.9686912610771459,
+          "macro_auc": 0.9165338830941681,
+          "n_labels_with_auc": 193,
+          "lrap": 0.7499686460092397,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.6338196603683329,
+          "threshold": 0.24530432956147533
+        },
+        "lib": {
+          "micro_auc": 0.9518267881930029,
+          "macro_auc": 0.9210276603146227,
+          "n_labels_with_auc": 160,
+          "lrap": 0.6733426672337322,
+          "n_rows_with_tag": 690,
+          "micro_f1": 0.4728247623689983,
+          "precision_at_3": 0.4859903381642512
+        },
+        "lang": {
+          "micro_auc": 0.966703118999959,
+          "macro_auc": 0.9116789265699453,
+          "n_labels_with_auc": 26,
+          "lrap": 0.8588499892067606,
+          "n_rows_with_tag": 1076,
+          "micro_f1": 0.6984304932735426
+        },
+        "area": {
+          "micro_auc": 0.9059330454091805,
+          "macro_auc": 0.8318516708594602,
+          "n_labels_with_auc": 7,
+          "lrap": 0.8651853301442353,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.7220853858784894
+        }
+      },
+      "seconds": 2.3
+    },
+    {
+      "name": "blend(C=3.0,weight=0.6)[text+prior]",
+      "family": "blend",
+      "params": {
+        "C": 3.0,
+        "weight": 0.6
+      },
+      "flags": {
+        "text": true,
+        "prior": true,
+        "svd": null
+      },
+      "val": {
+        "overall": {
+          "micro_auc": 0.9678361237623085,
+          "macro_auc": 0.9166017955584393,
+          "n_labels_with_auc": 193,
+          "lrap": 0.7429430768054279,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.6287172127880093,
+          "threshold": 0.2259478966432638
+        },
+        "lib": {
+          "micro_auc": 0.9507621539267315,
+          "macro_auc": 0.9208755258493342,
+          "n_labels_with_auc": 160,
+          "lrap": 0.6702880589972771,
+          "n_rows_with_tag": 690,
+          "micro_f1": 0.4618556701030928,
+          "precision_at_3": 0.48405797101449277
+        },
+        "lang": {
+          "micro_auc": 0.9654829058562624,
+          "macro_auc": 0.9119295561415591,
+          "n_labels_with_auc": 26,
+          "lrap": 0.8510655719683474,
+          "n_rows_with_tag": 1076,
+          "micro_f1": 0.6841961106546152
+        },
+        "area": {
+          "micro_auc": 0.905971858574401,
+          "macro_auc": 0.8362705638864,
+          "n_labels_with_auc": 7,
+          "lrap": 0.86276052765094,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.7174780526735834
+        }
+      },
+      "seconds": 2.4
+    },
+    {
+      "name": "blend(C=30.0,weight=0.05)[text+prior]",
+      "family": "blend",
+      "params": {
+        "C": 30.0,
+        "weight": 0.05
+      },
+      "flags": {
+        "text": true,
+        "prior": true,
+        "svd": null
+      },
+      "val": {
+        "overall": {
+          "micro_auc": 0.9690982720003842,
+          "macro_auc": 0.9135621678011049,
+          "n_labels_with_auc": 193,
+          "lrap": 0.7523283395931485,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.6236147652076856,
+          "threshold": 0.31743848770078925
+        },
+        "lib": {
+          "micro_auc": 0.9549446543237294,
+          "macro_auc": 0.9199827685332324,
+          "n_labels_with_auc": 160,
+          "lrap": 0.6796104761678615,
+          "n_rows_with_tag": 690,
+          "micro_f1": 0.47869730091456614,
+          "precision_at_3": 0.4845410628019324
+        },
+        "lang": {
+          "micro_auc": 0.965895898836109,
+          "macro_auc": 0.9069834637564872,
+          "n_labels_with_auc": 26,
+          "lrap": 0.8561937243409329,
+          "n_rows_with_tag": 1076,
+          "micro_f1": 0.6847515705311251
+        },
+        "area": {
+          "micro_auc": 0.8882076541955579,
+          "macro_auc": 0.7912407660896328,
+          "n_labels_with_auc": 7,
+          "lrap": 0.8620661738059009,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.7191750767880649
+        }
+      },
+      "seconds": 17.6
+    },
+    {
+      "name": "blend(C=30.0,weight=0.1)[text+prior]",
+      "family": "blend",
+      "params": {
+        "C": 30.0,
+        "weight": 0.1
+      },
+      "flags": {
+        "text": true,
+        "prior": true,
+        "svd": null
+      },
+      "val": {
+        "overall": {
+          "micro_auc": 0.9694990429264945,
+          "macro_auc": 0.9140048880982463,
+          "n_labels_with_auc": 193,
+          "lrap": 0.7528838764588623,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.6261659889978474,
+          "threshold": 0.30544665950174726
+        },
+        "lib": {
+          "micro_auc": 0.9551170360123363,
+          "macro_auc": 0.9200710517199429,
+          "n_labels_with_auc": 160,
+          "lrap": 0.6800634732979901,
+          "n_rows_with_tag": 690,
+          "micro_f1": 0.4802146210596915,
+          "precision_at_3": 0.485024154589372
+        },
+        "lang": {
+          "micro_auc": 0.9665369492285679,
+          "macro_auc": 0.9077953803201368,
+          "n_labels_with_auc": 26,
+          "lrap": 0.8567424940346837,
+          "n_rows_with_tag": 1076,
+          "micro_f1": 0.6876250357244927
+        },
+        "area": {
+          "micro_auc": 0.8922102832318064,
+          "macro_auc": 0.7984136056353034,
+          "n_labels_with_auc": 7,
+          "lrap": 0.8639004493730531,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.7219426821264494
+        }
+      },
+      "seconds": 3.0
+    },
+    {
+      "name": "blend(C=30.0,weight=0.2)[text+prior]",
+      "family": "blend",
+      "params": {
+        "C": 30.0,
+        "weight": 0.2
+      },
+      "flags": {
+        "text": true,
+        "prior": true,
+        "svd": null
+      },
+      "val": {
+        "overall": {
+          "micro_auc": 0.9700149890199465,
+          "macro_auc": 0.9148197547359785,
+          "n_labels_with_auc": 193,
+          "lrap": 0.7547972063832289,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.6327034999601371,
+          "threshold": 0.2910488621506831
+        },
+        "lib": {
+          "micro_auc": 0.9553438235302416,
+          "macro_auc": 0.920320335032373,
+          "n_labels_with_auc": 160,
+          "lrap": 0.6806071152870008,
+          "n_rows_with_tag": 690,
+          "micro_f1": 0.48272747798600135,
+          "precision_at_3": 0.4864734299516908
+        },
+        "lang": {
+          "micro_auc": 0.9673947310549731,
+          "macro_auc": 0.9091743557712305,
+          "n_labels_with_auc": 26,
+          "lrap": 0.8589643843397528,
+          "n_rows_with_tag": 1076,
+          "micro_f1": 0.6974885844748858
+        },
+        "area": {
+          "micro_auc": 0.8983175433284016,
+          "macro_auc": 0.8100608298303154,
+          "n_labels_with_auc": 7,
+          "lrap": 0.8652944118286591,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.7275488069414316
+        }
+      },
+      "seconds": 3.3
+    },
+    {
+      "name": "blend(C=30.0,weight=0.3)[text+prior]",
+      "family": "blend",
+      "params": {
+        "C": 30.0,
+        "weight": 0.3
+      },
+      "flags": {
+        "text": true,
+        "prior": true,
+        "svd": null
+      },
+      "val": {
+        "overall": {
+          "micro_auc": 0.9702935905134871,
+          "macro_auc": 0.9153977691783458,
+          "n_labels_with_auc": 193,
+          "lrap": 0.7570641172758368,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.6357330782109544,
+          "threshold": 0.274292718067375
+        },
+        "lib": {
+          "micro_auc": 0.9554684395305832,
+          "macro_auc": 0.9204664548738167,
+          "n_labels_with_auc": 160,
+          "lrap": 0.679636948806417,
+          "n_rows_with_tag": 690,
+          "micro_f1": 0.48036739380022964,
+          "precision_at_3": 0.4893719806763285
+        },
+        "lang": {
+          "micro_auc": 0.96776942352348,
+          "macro_auc": 0.9103865719735224,
+          "n_labels_with_auc": 26,
+          "lrap": 0.8602659790172763,
+          "n_rows_with_tag": 1076,
+          "micro_f1": 0.7025334471961286
+        },
+        "area": {
+          "micro_auc": 0.9023004238158265,
+          "macro_auc": 0.8181551143283564,
+          "n_labels_with_auc": 7,
+          "lrap": 0.8710630571863455,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.7302673796791443
+        }
+      },
+      "seconds": 2.7
+    },
+    {
+      "name": "blend(C=30.0,weight=0.4)[text+prior]",
+      "family": "blend",
+      "params": {
+        "C": 30.0,
+        "weight": 0.4
+      },
+      "flags": {
+        "text": true,
+        "prior": true,
+        "svd": null
+      },
+      "val": {
+        "overall": {
+          "micro_auc": 0.9703687352585567,
+          "macro_auc": 0.9157938300840625,
+          "n_labels_with_auc": 193,
+          "lrap": 0.7560832255230386,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.6376464960535757,
+          "threshold": 0.25582545963622294
+        },
+        "lib": {
+          "micro_auc": 0.9555001212657017,
+          "macro_auc": 0.9206167775810343,
+          "n_labels_with_auc": 160,
+          "lrap": 0.679105444298303,
+          "n_rows_with_tag": 690,
+          "micro_f1": 0.4789325842696629,
+          "precision_at_3": 0.4864734299516908
+        },
+        "lang": {
+          "micro_auc": 0.9677640618675247,
+          "macro_auc": 0.9109506116339084,
+          "n_labels_with_auc": 26,
+          "lrap": 0.8613476127240429,
+          "n_rows_with_tag": 1076,
+          "micro_f1": 0.7025959367945824
+        },
+        "area": {
+          "micro_auc": 0.9043346098362136,
+          "macro_auc": 0.8235441272538472,
+          "n_labels_with_auc": 7,
+          "lrap": 0.8697566137566143,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.7323884070234821
+        }
+      },
+      "seconds": 5.5
+    },
+    {
+      "name": "blend(C=30.0,weight=0.5)[text+prior]",
+      "family": "blend",
+      "params": {
+        "C": 30.0,
+        "weight": 0.5
+      },
+      "flags": {
+        "text": true,
+        "prior": true,
+        "svd": null
+      },
+      "val": {
+        "overall": {
+          "micro_auc": 0.9702426004185956,
+          "macro_auc": 0.9158959165328642,
+          "n_labels_with_auc": 193,
+          "lrap": 0.7539911265096043,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.6331818544207924,
+          "threshold": 0.23951525366016369
+        },
+        "lib": {
+          "micro_auc": 0.9553946170825135,
+          "macro_auc": 0.9206003526125685,
+          "n_labels_with_auc": 160,
+          "lrap": 0.6774775644422867,
+          "n_rows_with_tag": 690,
+          "micro_f1": 0.47513812154696133,
+          "precision_at_3": 0.4855072463768116
+        },
+        "lang": {
+          "micro_auc": 0.9673714972125,
+          "macro_auc": 0.9111882547118806,
+          "n_labels_with_auc": 26,
+          "lrap": 0.8599737463193079,
+          "n_rows_with_tag": 1076,
+          "micro_f1": 0.6924791086350975
+        },
+        "area": {
+          "micro_auc": 0.9048160982646755,
+          "macro_auc": 0.8258515500461387,
+          "n_labels_with_auc": 7,
+          "lrap": 0.8679076610857442,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.7260960334029227
+        }
+      },
+      "seconds": 3.9
+    },
+    {
+      "name": "blend(C=30.0,weight=0.6)[text+prior]",
+      "family": "blend",
+      "params": {
+        "C": 30.0,
+        "weight": 0.6
+      },
+      "flags": {
+        "text": true,
+        "prior": true,
+        "svd": null
+      },
+      "val": {
+        "overall": {
+          "micro_auc": 0.9698834093071448,
+          "macro_auc": 0.9156030407401204,
+          "n_labels_with_auc": 193,
+          "lrap": 0.746355098526391,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.625687634537192,
+          "threshold": 0.21457847829362955
+        },
+        "lib": {
+          "micro_auc": 0.95509029911669,
+          "macro_auc": 0.9203450561223588,
+          "n_labels_with_auc": 160,
+          "lrap": 0.6733854833021387,
+          "n_rows_with_tag": 690,
+          "micro_f1": 0.4653712007972098,
+          "precision_at_3": 0.4845410628019324
+        },
+        "lang": {
+          "micro_auc": 0.9664920193829265,
+          "macro_auc": 0.9106013857913436,
+          "n_labels_with_auc": 26,
+          "lrap": 0.8495130557432118,
+          "n_rows_with_tag": 1076,
+          "micro_f1": 0.6739486619333698
+        },
+        "area": {
+          "micro_auc": 0.9040181201057155,
+          "macro_auc": 0.8257916932415598,
+          "n_labels_with_auc": 7,
+          "lrap": 0.8674943465970876,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.7215944113416889
+        }
+      },
+      "seconds": 4.6
+    }
+  ],
+  "val_table": [
+    [
+      "baseline: global tag frequency",
+      {
+        "overall": {
+          "micro_auc": 0.8799715884649517,
+          "macro_auc": 0.5,
+          "n_labels_with_auc": 193,
+          "lrap": 0.4932820831336675,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.3970627863109674,
+          "threshold": 0.19523809523809524
+        },
+        "lib": {
+          "micro_auc": 0.7714396223764894,
+          "macro_auc": 0.5,
+          "n_labels_with_auc": 160,
+          "lrap": 0.23407800339879226,
+          "n_rows_with_tag": 690,
+          "micro_f1": 0.0,
+          "precision_at_3": 0.17198067632850242
+        },
+        "lang": {
+          "micro_auc": 0.880595152954952,
+          "macro_auc": 0.5,
+          "n_labels_with_auc": 26,
+          "lrap": 0.5712442639115299,
+          "n_rows_with_tag": 1076,
+          "micro_f1": 0.3792878144397256
+        },
+        "area": {
+          "micro_auc": 0.7991330643541088,
+          "macro_auc": 0.5,
+          "n_labels_with_auc": 7,
+          "lrap": 0.7841794593027474,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.5510644862696699
+        }
+      }
+    ],
+    [
+      "baseline: repo prior only",
+      {
+        "overall": {
+          "micro_auc": 0.944818403496719,
+          "macro_auc": 0.8921373244072872,
+          "n_labels_with_auc": 193,
+          "lrap": 0.7124896548389701,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.6199273645981368,
+          "threshold": 0.3333333333333333
+        },
+        "lib": {
+          "micro_auc": 0.9218964872545566,
+          "macro_auc": 0.8992116616754107,
+          "n_labels_with_auc": 160,
+          "lrap": 0.6438490775295463,
+          "n_rows_with_tag": 690,
+          "micro_f1": 0.47456887142545295,
+          "precision_at_3": 0.47632850241545893
+        },
+        "lang": {
+          "micro_auc": 0.9472762081172061,
+          "macro_auc": 0.8801761900892324,
+          "n_labels_with_auc": 26,
+          "lrap": 0.8264196635723785,
+          "n_rows_with_tag": 1076,
+          "micro_f1": 0.6823596142938173
+        },
+        "area": {
+          "micro_auc": 0.879779212933983,
+          "macro_auc": 0.7748652571743825,
+          "n_labels_with_auc": 7,
+          "lrap": 0.8313475393201424,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.717701250274183
+        }
+      }
+    ],
+    [
+      "blend(C=30.0,weight=0.3)[text+prior]",
+      {
+        "overall": {
+          "micro_auc": 0.9702935905134871,
+          "macro_auc": 0.9153977691783458,
+          "n_labels_with_auc": 193,
+          "lrap": 0.7570641172758368,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.6357330782109544,
+          "threshold": 0.274292718067375
+        },
+        "lib": {
+          "micro_auc": 0.9554684395305832,
+          "macro_auc": 0.9204664548738167,
+          "n_labels_with_auc": 160,
+          "lrap": 0.679636948806417,
+          "n_rows_with_tag": 690,
+          "micro_f1": 0.48036739380022964,
+          "precision_at_3": 0.4893719806763285
+        },
+        "lang": {
+          "micro_auc": 0.96776942352348,
+          "macro_auc": 0.9103865719735224,
+          "n_labels_with_auc": 26,
+          "lrap": 0.8602659790172763,
+          "n_rows_with_tag": 1076,
+          "micro_f1": 0.7025334471961286
+        },
+        "area": {
+          "micro_auc": 0.9023004238158265,
+          "macro_auc": 0.8181551143283564,
+          "n_labels_with_auc": 7,
+          "lrap": 0.8710630571863455,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.7302673796791443
+        }
+      }
+    ],
+    [
+      "linsvc(C=0.001,loss=squared_hinge)[text+prior]",
+      {
+        "overall": {
+          "micro_auc": 0.9449203499015771,
+          "macro_auc": 0.874726896590521,
+          "n_labels_with_auc": 193,
+          "lrap": 0.7220187707251802,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.6126126126126126,
+          "threshold": -0.36271915023692985
+        },
+        "lib": {
+          "micro_auc": 0.922162420368688,
+          "macro_auc": 0.8850423917943534,
+          "n_labels_with_auc": 160,
+          "lrap": 0.6449776521927261,
+          "n_rows_with_tag": 690,
+          "micro_f1": 0.46595308585743567,
+          "precision_at_3": 0.45458937198067634
+        },
+        "lang": {
+          "micro_auc": 0.944247776502572,
+          "macro_auc": 0.8412514386838489,
+          "n_labels_with_auc": 26,
+          "lrap": 0.8368546062844965,
+          "n_rows_with_tag": 1076,
+          "micro_f1": 0.6755681818181818
+        },
+        "area": {
+          "micro_auc": 0.8763473255078925,
+          "macro_auc": 0.763281564156282,
+          "n_labels_with_auc": 7,
+          "lrap": 0.8395985721533679,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.7037996545768567
+        }
+      }
+    ],
+    [
+      "logreg(C=0.01,class_weight=None)[text+prior]",
+      {
+        "overall": {
+          "micro_auc": 0.9625358892939844,
+          "macro_auc": 0.9024977721898289,
+          "n_labels_with_auc": 193,
+          "lrap": 0.7129998820997002,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.6073507135454038,
+          "threshold": 0.2512614199801543
+        },
+        "lib": {
+          "micro_auc": 0.9460446624551312,
+          "macro_auc": 0.9161934214760074,
+          "n_labels_with_auc": 160,
+          "lrap": 0.6293010524912249,
+          "n_rows_with_tag": 690,
+          "micro_f1": 0.44984658956809065,
+          "precision_at_3": 0.44830917874396137
+        },
+        "lang": {
+          "micro_auc": 0.9583985789367305,
+          "macro_auc": 0.8574971597103069,
+          "n_labels_with_auc": 26,
+          "lrap": 0.8357952265803378,
+          "n_rows_with_tag": 1076,
+          "micro_f1": 0.672865595942519
+        },
+        "area": {
+          "micro_auc": 0.8757524752796898,
+          "macro_auc": 0.7565994920011112,
+          "n_labels_with_auc": 7,
+          "lrap": 0.8358109734000156,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.6987597225141896
+        }
+      }
+    ],
+    [
+      "mlp(hidden=(32,),alpha=0.001,epochs=200)[text+prior+svd150]",
+      {
+        "overall": {
+          "micro_auc": 0.9574411885613396,
+          "macro_auc": 0.8974538281252699,
+          "n_labels_with_auc": 193,
+          "lrap": 0.7078463608702382,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.5946417662972336,
+          "threshold": 0.385116249307193
+        },
+        "lib": {
+          "micro_auc": 0.9407174103087232,
+          "macro_auc": 0.9091734927663652,
+          "n_labels_with_auc": 160,
+          "lrap": 0.6212255024281375,
+          "n_rows_with_tag": 690,
+          "micro_f1": 0.42605997931747674,
+          "precision_at_3": 0.442512077294686
+        },
+        "lang": {
+          "micro_auc": 0.9502521869425723,
+          "macro_auc": 0.8624475014079656,
+          "n_labels_with_auc": 26,
+          "lrap": 0.8179418591119083,
+          "n_rows_with_tag": 1076,
+          "micro_f1": 0.6576576576576577
+        },
+        "area": {
+          "micro_auc": 0.8695612624777058,
+          "macro_auc": 0.7595992784216508,
+          "n_labels_with_auc": 7,
+          "lrap": 0.8358299267956811,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.6984275991551279
+        }
+      }
+    ],
+    [
+      "cnb(alpha=0.1)[text]",
+      {
+        "overall": {
+          "micro_auc": 0.9068276514113147,
+          "macro_auc": 0.7041568265477497,
+          "n_labels_with_auc": 193,
+          "lrap": 0.6482881654086893,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.5251767169910114,
+          "threshold": 0.4751487690946549
+        },
+        "lib": {
+          "micro_auc": 0.8215979189556175,
+          "macro_auc": 0.6919766912927321,
+          "n_labels_with_auc": 160,
+          "lrap": 0.49130021124201795,
+          "n_rows_with_tag": 690,
+          "micro_f1": 0.2805208898534997,
+          "precision_at_3": 0.36666666666666664
+        },
+        "lang": {
+          "micro_auc": 0.9284956988920615,
+          "macro_auc": 0.7557125578154018,
+          "n_labels_with_auc": 26,
+          "lrap": 0.7668998263410883,
+          "n_rows_with_tag": 1076,
+          "micro_f1": 0.5852222549308214
+        },
+        "area": {
+          "micro_auc": 0.8675007023131109,
+          "macro_auc": 0.7910672019540159,
+          "n_labels_with_auc": 7,
+          "lrap": 0.8395459882583177,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.6846435100548446
+        }
+      }
+    ],
+    [
+      "mnb(alpha=0.1)[text]",
+      {
+        "overall": {
+          "micro_auc": 0.9117337788336148,
+          "macro_auc": 0.7041568265477497,
+          "n_labels_with_auc": 193,
+          "lrap": 0.642986760343013,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.5344270878785234,
+          "threshold": 0.1490707414860873
+        },
+        "lib": {
+          "micro_auc": 0.827824507168531,
+          "macro_auc": 0.6919766912927321,
+          "n_labels_with_auc": 160,
+          "lrap": 0.45113368532067055,
+          "n_rows_with_tag": 690,
+          "micro_f1": 0.23154362416107382,
+          "precision_at_3": 0.34057971014492755
+        },
+        "lang": {
+          "micro_auc": 0.9318361768051355,
+          "macro_auc": 0.7557125578154018,
+          "n_labels_with_auc": 26,
+          "lrap": 0.7610231990467333,
+          "n_rows_with_tag": 1076,
+          "micro_f1": 0.5826993519301211
+        },
+        "area": {
+          "micro_auc": 0.882119928918903,
+          "macro_auc": 0.7910672019540159,
+          "n_labels_with_auc": 7,
+          "lrap": 0.846680908893239,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.6827586206896552
+        }
+      }
+    ],
+    [
+      "knn(k=40)[text+svd150]",
+      {
+        "overall": {
+          "micro_auc": 0.9136756609114722,
+          "macro_auc": 0.759241634446406,
+          "n_labels_with_auc": 193,
+          "lrap": 0.6202504187557736,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.5150536696046776,
+          "threshold": 0.27188683879577663
+        },
+        "lib": {
+          "micro_auc": 0.8350172850226631,
+          "macro_auc": 0.7544074406557539,
+          "n_labels_with_auc": 160,
+          "lrap": 0.4310134238412562,
+          "n_rows_with_tag": 690,
+          "micro_f1": 0.23466309084813947,
+          "precision_at_3": 0.3169082125603865
+        },
+        "lang": {
+          "micro_auc": 0.9271101368506571,
+          "macro_auc": 0.7875938725384011,
+          "n_labels_with_auc": 26,
+          "lrap": 0.7218030550565082,
+          "n_rows_with_tag": 1076,
+          "micro_f1": 0.5430016863406408
+        },
+        "area": {
+          "micro_auc": 0.8693748481456283,
+          "macro_auc": 0.7644291796053252,
+          "n_labels_with_auc": 7,
+          "lrap": 0.8287816554323416,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.664904432696218
+        }
+      }
+    ]
+  ],
+  "chosen": {
+    "name": "blend(C=30.0,weight=0.3)[text+prior]",
+    "family": "blend",
+    "saved_family": "blend",
+    "params": {
+      "C": 30.0,
+      "weight": 0.3
+    },
+    "flags": {
+      "text": true,
+      "prior": true,
+      "svd": null
+    },
+    "selection_metric": "validation LRAP (overall)",
+    "why": "Highest validation LRAP (0.757) of all 33 configurations; the repo-prior baseline reaches 0.712 and the global-frequency baseline 0.493.",
+    "threshold": 0.274292718067375
+  },
+  "svm_losses": {
+    "hinge": 0.6639384090945635,
+    "squared_hinge": 0.7220187707251802
+  },
+  "class_weight_check": {
+    "C": 0.03,
+    "balanced_lrap": 0.5178249839980648,
+    "none_lrap": 0.712195231346357,
+    "balanced_macro_auc": 0.8822944746135184,
+    "none_macro_auc": 0.8926802680130459
+  },
+  "ablation_family": "blend",
+  "ablation": {
+    "prior shares (baseline 2)": {
+      "val": {
+        "overall": {
+          "micro_auc": 0.944818403496719,
+          "macro_auc": 0.8921373244072872,
+          "n_labels_with_auc": 193,
+          "lrap": 0.7124896548389701,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.6199273645981368,
+          "threshold": 0.3333333333333333
+        },
+        "lib": {
+          "micro_auc": 0.9218964872545566,
+          "macro_auc": 0.8992116616754107,
+          "n_labels_with_auc": 160,
+          "lrap": 0.6438490775295463,
+          "n_rows_with_tag": 690,
+          "micro_f1": 0.47456887142545295,
+          "precision_at_3": 0.47632850241545893
+        },
+        "lang": {
+          "micro_auc": 0.9472762081172061,
+          "macro_auc": 0.8801761900892324,
+          "n_labels_with_auc": 26,
+          "lrap": 0.8264196635723785,
+          "n_rows_with_tag": 1076,
+          "micro_f1": 0.6823596142938173
+        },
+        "area": {
+          "micro_auc": 0.879779212933983,
+          "macro_auc": 0.7748652571743825,
+          "n_labels_with_auc": 7,
+          "lrap": 0.8313475393201424,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.717701250274183
+        }
+      },
+      "test": {
+        "overall": {
+          "micro_auc": 0.9319671029291241,
+          "macro_auc": 0.8701404363340094,
+          "n_labels_with_auc": 193,
+          "lrap": 0.7019573168648244,
+          "n_rows_with_tag": 1799,
+          "micro_f1": 0.6173251239952112,
+          "threshold": 0.3333333333333333
+        },
+        "lib": {
+          "micro_auc": 0.8976515219483969,
+          "macro_auc": 0.8717496440434137,
+          "n_labels_with_auc": 159,
+          "lrap": 0.6079776509379236,
+          "n_rows_with_tag": 1261,
+          "micro_f1": 0.4725348941918055,
+          "precision_at_3": 0.4903515728257996
+        },
+        "lang": {
+          "micro_auc": 0.9441719363890694,
+          "macro_auc": 0.8909423245495295,
+          "n_labels_with_auc": 27,
+          "lrap": 0.8168284156869839,
+          "n_rows_with_tag": 1778,
+          "micro_f1": 0.6818619582664527
+        },
+        "area": {
+          "micro_auc": 0.8716997917261463,
+          "macro_auc": 0.7533525781033984,
+          "n_labels_with_auc": 7,
+          "lrap": 0.8384097867421939,
+          "n_rows_with_tag": 1799,
+          "micro_f1": 0.7241962774957699
+        }
+      }
+    },
+    "text only (LR)": {
+      "family": "logreg",
+      "params": {
+        "C": 30.0
+      },
+      "flags": {
+        "text": true,
+        "prior": false,
+        "svd": null
+      },
+      "val": {
+        "overall": {
+          "micro_auc": 0.9450446073210976,
+          "macro_auc": 0.8504178056900827,
+          "n_labels_with_auc": 193,
+          "lrap": 0.6641559359022462,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.5494371236582599,
+          "threshold": 0.18010966391058747
+        },
+        "lib": {
+          "micro_auc": 0.9069830894550933,
+          "macro_auc": 0.8511550147695457,
+          "n_labels_with_auc": 160,
+          "lrap": 0.5035421383420542,
+          "n_rows_with_tag": 690,
+          "micro_f1": 0.2880451835582052,
+          "precision_at_3": 0.3676328502415459
+        },
+        "lang": {
+          "micro_auc": 0.9436228214687853,
+          "macro_auc": 0.8618049841043285,
+          "n_labels_with_auc": 26,
+          "lrap": 0.7719117537616007,
+          "n_rows_with_tag": 1076,
+          "micro_f1": 0.5906765207504264
+        },
+        "area": {
+          "micro_auc": 0.8821592550334435,
+          "macro_auc": 0.7912720783351564,
+          "n_labels_with_auc": 7,
+          "lrap": 0.8498317750235576,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.6941522928060581
+        }
+      },
+      "threshold": 0.18010966391058747,
+      "test": {
+        "overall": {
+          "micro_auc": 0.9357941117540727,
+          "macro_auc": 0.8266095065497294,
+          "n_labels_with_auc": 193,
+          "lrap": 0.6642158731133883,
+          "n_rows_with_tag": 1799,
+          "micro_f1": 0.5310012773901935,
+          "threshold": 0.18010966391058747
+        },
+        "lib": {
+          "micro_auc": 0.896040907970597,
+          "macro_auc": 0.8287534189822876,
+          "n_labels_with_auc": 159,
+          "lrap": 0.4937315731287304,
+          "n_rows_with_tag": 1261,
+          "micro_f1": 0.25115359261700726,
+          "precision_at_3": 0.3798572561459159
+        },
+        "lang": {
+          "micro_auc": 0.9348363602211146,
+          "macro_auc": 0.8288078635132671,
+          "n_labels_with_auc": 27,
+          "lrap": 0.7499977154695812,
+          "n_rows_with_tag": 1778,
+          "micro_f1": 0.566439381340429
+        },
+        "area": {
+          "micro_auc": 0.8764323656000486,
+          "macro_auc": 0.769432690150831,
+          "n_labels_with_auc": 7,
+          "lrap": 0.8678888844772679,
+          "n_rows_with_tag": 1799,
+          "micro_f1": 0.7105040493170555
+        }
+      }
+    },
+    "prior only (LR)": {
+      "family": "logreg",
+      "params": {
+        "C": 0.01,
+        "class_weight": null
+      },
+      "flags": {
+        "text": false,
+        "prior": true,
+        "svd": null
+      },
+      "val": {
+        "overall": {
+          "micro_auc": 0.9625036930458954,
+          "macro_auc": 0.9023695710170853,
+          "n_labels_with_auc": 193,
+          "lrap": 0.7125927250490902,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.6065194867298956,
+          "threshold": 0.25096532587826575
+        },
+        "lib": {
+          "micro_auc": 0.9460435880924033,
+          "macro_auc": 0.9161301701233496,
+          "n_labels_with_auc": 160,
+          "lrap": 0.626921400349041,
+          "n_rows_with_tag": 690,
+          "micro_f1": 0.449480642115203,
+          "precision_at_3": 0.4473429951690821
+        },
+        "lang": {
+          "micro_auc": 0.9583189437986651,
+          "macro_auc": 0.8574416617887954,
+          "n_labels_with_auc": 26,
+          "lrap": 0.8355432639288288,
+          "n_rows_with_tag": 1076,
+          "micro_f1": 0.6715534254299408
+        },
+        "area": {
+          "micro_auc": 0.8751640796637652,
+          "macro_auc": 0.7547166828646887,
+          "n_labels_with_auc": 7,
+          "lrap": 0.8350042762919487,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.6977329974811083
+        }
+      },
+      "threshold": 0.25096532587826575,
+      "test": {
+        "overall": {
+          "micro_auc": 0.9603200019505561,
+          "macro_auc": 0.8970893880467309,
+          "n_labels_with_auc": 193,
+          "lrap": 0.718004667633946,
+          "n_rows_with_tag": 1799,
+          "micro_f1": 0.6021810444188315,
+          "threshold": 0.25096532587826575
+        },
+        "lib": {
+          "micro_auc": 0.9434963281657327,
+          "macro_auc": 0.9040295584213527,
+          "n_labels_with_auc": 159,
+          "lrap": 0.6240033935574998,
+          "n_rows_with_tag": 1261,
+          "micro_f1": 0.42625064466219703,
+          "precision_at_3": 0.471847739888977
+        },
+        "lang": {
+          "micro_auc": 0.9588373435786344,
+          "macro_auc": 0.8966679092588651,
+          "n_labels_with_auc": 27,
+          "lrap": 0.8389006236926474,
+          "n_rows_with_tag": 1778,
+          "micro_f1": 0.6558950567909134
+        },
+        "area": {
+          "micro_auc": 0.8720297159825423,
+          "macro_auc": 0.7410740791478068,
+          "n_labels_with_auc": 7,
+          "lrap": 0.8542263559120152,
+          "n_rows_with_tag": 1799,
+          "micro_f1": 0.7224885978248158
+        }
+      }
+    },
+    "text + prior, one LR": {
+      "family": "logreg",
+      "params": {
+        "C": 0.01,
+        "class_weight": null
+      },
+      "flags": {
+        "text": true,
+        "prior": true,
+        "svd": null
+      },
+      "val": {
+        "overall": {
+          "micro_auc": 0.9625358892939844,
+          "macro_auc": 0.9024977721898289,
+          "n_labels_with_auc": 193,
+          "lrap": 0.7129998820997002,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.6073507135454038,
+          "threshold": 0.2512614199801543
+        },
+        "lib": {
+          "micro_auc": 0.9460446624551312,
+          "macro_auc": 0.9161934214760074,
+          "n_labels_with_auc": 160,
+          "lrap": 0.6293010524912249,
+          "n_rows_with_tag": 690,
+          "micro_f1": 0.44984658956809065,
+          "precision_at_3": 0.44830917874396137
+        },
+        "lang": {
+          "micro_auc": 0.9583985789367305,
+          "macro_auc": 0.8574971597103069,
+          "n_labels_with_auc": 26,
+          "lrap": 0.8357952265803378,
+          "n_rows_with_tag": 1076,
+          "micro_f1": 0.672865595942519
+        },
+        "area": {
+          "micro_auc": 0.8757524752796898,
+          "macro_auc": 0.7565994920011112,
+          "n_labels_with_auc": 7,
+          "lrap": 0.8358109734000156,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.6987597225141896
+        }
+      },
+      "threshold": 0.2512614199801543,
+      "test": {
+        "overall": {
+          "micro_auc": 0.9604073225536557,
+          "macro_auc": 0.8975674342960116,
+          "n_labels_with_auc": 193,
+          "lrap": 0.7184744561965356,
+          "n_rows_with_tag": 1799,
+          "micro_f1": 0.6028648720564105,
+          "threshold": 0.2512614199801543
+        },
+        "lib": {
+          "micro_auc": 0.9436006034528743,
+          "macro_auc": 0.9044074989962682,
+          "n_labels_with_auc": 159,
+          "lrap": 0.62394175573345,
+          "n_rows_with_tag": 1261,
+          "micro_f1": 0.4273746616832066,
+          "precision_at_3": 0.4710547184773989
+        },
+        "lang": {
+          "micro_auc": 0.9589763435067261,
+          "macro_auc": 0.897172170091986,
+          "n_labels_with_auc": 27,
+          "lrap": 0.8393585007531793,
+          "n_rows_with_tag": 1778,
+          "micro_f1": 0.6557849255880941
+        },
+        "area": {
+          "micro_auc": 0.8728473745615459,
+          "macro_auc": 0.7437248408914243,
+          "n_labels_with_auc": 7,
+          "lrap": 0.8550619171144469,
+          "n_rows_with_tag": 1799,
+          "micro_f1": 0.7235686687741483
+        }
+      }
+    },
+    "text + prior, blend": {
+      "family": "blend",
+      "params": {
+        "C": 30.0,
+        "weight": 0.3
+      },
+      "flags": {
+        "text": true,
+        "prior": true,
+        "svd": null
+      },
+      "val": {
+        "overall": {
+          "micro_auc": 0.9702935905134871,
+          "macro_auc": 0.9153977691783458,
+          "n_labels_with_auc": 193,
+          "lrap": 0.7570641172758368,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.6357330782109544,
+          "threshold": 0.274292718067375
+        },
+        "lib": {
+          "micro_auc": 0.9554684395305832,
+          "macro_auc": 0.9204664548738167,
+          "n_labels_with_auc": 160,
+          "lrap": 0.679636948806417,
+          "n_rows_with_tag": 690,
+          "micro_f1": 0.48036739380022964,
+          "precision_at_3": 0.4893719806763285
+        },
+        "lang": {
+          "micro_auc": 0.96776942352348,
+          "macro_auc": 0.9103865719735224,
+          "n_labels_with_auc": 26,
+          "lrap": 0.8602659790172763,
+          "n_rows_with_tag": 1076,
+          "micro_f1": 0.7025334471961286
+        },
+        "area": {
+          "micro_auc": 0.9023004238158265,
+          "macro_auc": 0.8181551143283564,
+          "n_labels_with_auc": 7,
+          "lrap": 0.8710630571863455,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.7302673796791443
+        }
+      },
+      "threshold": 0.274292718067375,
+      "test": {
+        "overall": {
+          "micro_auc": 0.9655617874289295,
+          "macro_auc": 0.9061730066200476,
+          "n_labels_with_auc": 193,
+          "lrap": 0.7566919791842213,
+          "n_rows_with_tag": 1799,
+          "micro_f1": 0.6326370757180156,
+          "threshold": 0.274292718067375
+        },
+        "lib": {
+          "micro_auc": 0.9469981712668643,
+          "macro_auc": 0.9087856353527394,
+          "n_labels_with_auc": 159,
+          "lrap": 0.6653533012715349,
+          "n_rows_with_tag": 1261,
+          "micro_f1": 0.46922239690409967,
+          "precision_at_3": 0.5120274914089347
+        },
+        "lang": {
+          "micro_auc": 0.9679660459260659,
+          "macro_auc": 0.9169927099381817,
+          "n_labels_with_auc": 27,
+          "lrap": 0.8592986341362443,
+          "n_rows_with_tag": 1778,
+          "micro_f1": 0.6960831334932054
+        },
+        "area": {
+          "micro_auc": 0.8991966745888763,
+          "macro_auc": 0.8050958697503928,
+          "n_labels_with_auc": 7,
+          "lrap": 0.8789084985485764,
+          "n_rows_with_tag": 1799,
+          "micro_f1": 0.7455061494796594
+        }
+      }
+    },
+    "SVD150(text) + prior, blend": {
+      "family": "blend",
+      "params": {
+        "C": 30.0,
+        "weight": 0.3
+      },
+      "flags": {
+        "text": true,
+        "prior": true,
+        "svd": 150
+      },
+      "val": {
+        "overall": {
+          "micro_auc": 0.9709540905167415,
+          "macro_auc": 0.9186431786771846,
+          "n_labels_with_auc": 193,
+          "lrap": 0.7526425000450857,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.6315873395519414,
+          "threshold": 0.28117313186503556
+        },
+        "lib": {
+          "micro_auc": 0.9567490270027028,
+          "macro_auc": 0.9245176784993469,
+          "n_labels_with_auc": 160,
+          "lrap": 0.6841146171950859,
+          "n_rows_with_tag": 690,
+          "micro_f1": 0.47797001153402535,
+          "precision_at_3": 0.4888888888888889
+        },
+        "lang": {
+          "micro_auc": 0.9682784275518292,
+          "macro_auc": 0.9089818219853435,
+          "n_labels_with_auc": 26,
+          "lrap": 0.8599341443574477,
+          "n_rows_with_tag": 1076,
+          "micro_f1": 0.6949587012247223
+        },
+        "area": {
+          "micro_auc": 0.9027519902006161,
+          "macro_auc": 0.8202539361688835,
+          "n_labels_with_auc": 7,
+          "lrap": 0.8609760817569044,
+          "n_rows_with_tag": 1095,
+          "micro_f1": 0.7259953161592506
+        }
+      },
+      "threshold": 0.28117313186503556,
+      "test": {
+        "overall": {
+          "micro_auc": 0.9667255464077509,
+          "macro_auc": 0.9053529458792926,
+          "n_labels_with_auc": 193,
+          "lrap": 0.7557589051506292,
+          "n_rows_with_tag": 1799,
+          "micro_f1": 0.6317942469211019,
+          "threshold": 0.28117313186503556
+        },
+        "lib": {
+          "micro_auc": 0.949570061696233,
+          "macro_auc": 0.9084208796814695,
+          "n_labels_with_auc": 159,
+          "lrap": 0.6688188024740767,
+          "n_rows_with_tag": 1261,
+          "micro_f1": 0.4696749150897622,
+          "precision_at_3": 0.5157282579962993
+        },
+        "lang": {
+          "micro_auc": 0.9684712640765782,
+          "macro_auc": 0.913196666515477,
+          "n_labels_with_auc": 27,
+          "lrap": 0.8579455156956739,
+          "n_rows_with_tag": 1778,
+          "micro_f1": 0.6913106096975516
+        },
+        "area": {
+          "micro_auc": 0.9002006933942248,
+          "macro_auc": 0.8054126699188517,
+          "n_labels_with_auc": 7,
+          "lrap": 0.8759875415795371,
+          "n_rows_with_tag": 1799,
+          "micro_f1": 0.7454631157200095
+        }
+      }
+    }
+  },
+  "ablation_reading": "On validation, text alone gives LRAP 0.664, the repo history alone 0.713 (raw prior shares: 0.712) and both together 0.757. Adding the text to the prior helps (difference to the best prior-only variant: +0.044 LRAP). Most of what a fix touches is predictable from what the same repo's earlier fixes touched; the text mainly helps to tell which of the repo's usual tags apply to this particular issue.",
+  "test_table": [
+    [
+      "baseline: global tag frequency (train+val)",
+      {
+        "overall": {
+          "micro_auc": 0.8880553458799126,
+          "macro_auc": 0.5,
+          "n_labels_with_auc": 193,
+          "lrap": 0.5252218898231507,
+          "n_rows_with_tag": 1799,
+          "micro_f1": 0.43313094847390876,
+          "threshold": 0.19523809523809524
+        },
+        "lib": {
+          "micro_auc": 0.8050856365742023,
+          "macro_auc": 0.5,
+          "n_labels_with_auc": 159,
+          "lrap": 0.27721105979692395,
+          "n_rows_with_tag": 1261,
+          "micro_f1": 0.0,
+          "precision_at_3": 0.20724292889241344
+        },
+        "lang": {
+          "micro_auc": 0.8819743503215763,
+          "macro_auc": 0.5,
+          "n_labels_with_auc": 27,
+          "lrap": 0.5853381719024252,
+          "n_rows_with_tag": 1778,
+          "micro_f1": 0.41534289035257654
+        },
+        "area": {
+          "micro_auc": 0.824804919340715,
+          "macro_auc": 0.5,
+          "n_labels_with_auc": 7,
+          "lrap": 0.8247220457573431,
+          "n_rows_with_tag": 1799,
+          "micro_f1": 0.6684434968017058
+        }
+      }
+    ],
+    [
+      "baseline: repo prior only",
+      {
+        "overall": {
+          "micro_auc": 0.9319671029291241,
+          "macro_auc": 0.8701404363340094,
+          "n_labels_with_auc": 193,
+          "lrap": 0.7019573168648244,
+          "n_rows_with_tag": 1799,
+          "micro_f1": 0.6173251239952112,
+          "threshold": 0.3333333333333333
+        },
+        "lib": {
+          "micro_auc": 0.8976515219483969,
+          "macro_auc": 0.8717496440434137,
+          "n_labels_with_auc": 159,
+          "lrap": 0.6079776509379236,
+          "n_rows_with_tag": 1261,
+          "micro_f1": 0.4725348941918055,
+          "precision_at_3": 0.4903515728257996
+        },
+        "lang": {
+          "micro_auc": 0.9441719363890694,
+          "macro_auc": 0.8909423245495295,
+          "n_labels_with_auc": 27,
+          "lrap": 0.8168284156869839,
+          "n_rows_with_tag": 1778,
+          "micro_f1": 0.6818619582664527
+        },
+        "area": {
+          "micro_auc": 0.8716997917261463,
+          "macro_auc": 0.7533525781033984,
+          "n_labels_with_auc": 7,
+          "lrap": 0.8384097867421939,
+          "n_rows_with_tag": 1799,
+          "micro_f1": 0.7241962774957699
+        }
+      }
+    ],
+    [
+      "chosen: blend(C=30.0,weight=0.3)[text+prior]",
+      {
+        "overall": {
+          "micro_auc": 0.9655617874289295,
+          "macro_auc": 0.9061730066200476,
+          "n_labels_with_auc": 193,
+          "lrap": 0.7566919791842213,
+          "n_rows_with_tag": 1799,
+          "micro_f1": 0.6326370757180156,
+          "threshold": 0.274292718067375
+        },
+        "lib": {
+          "micro_auc": 0.9469981712668643,
+          "macro_auc": 0.9087856353527394,
+          "n_labels_with_auc": 159,
+          "lrap": 0.6653533012715349,
+          "n_rows_with_tag": 1261,
+          "micro_f1": 0.46922239690409967,
+          "precision_at_3": 0.5120274914089347
+        },
+        "lang": {
+          "micro_auc": 0.9679660459260659,
+          "macro_auc": 0.9169927099381817,
+          "n_labels_with_auc": 27,
+          "lrap": 0.8592986341362443,
+          "n_rows_with_tag": 1778,
+          "micro_f1": 0.6960831334932054
+        },
+        "area": {
+          "micro_auc": 0.8991966745888763,
+          "macro_auc": 0.8050958697503928,
+          "n_labels_with_auc": 7,
+          "lrap": 0.8789084985485764,
+          "n_rows_with_tag": 1799,
+          "micro_f1": 0.7455061494796594
+        }
+      }
+    ]
+  ],
+  "test": {
+    "chosen": {
+      "overall": {
+        "micro_auc": 0.9655617874289295,
+        "macro_auc": 0.9061730066200476,
+        "n_labels_with_auc": 193,
+        "lrap": 0.7566919791842213,
+        "n_rows_with_tag": 1799,
+        "micro_f1": 0.6326370757180156,
+        "threshold": 0.274292718067375
+      },
+      "lib": {
+        "micro_auc": 0.9469981712668643,
+        "macro_auc": 0.9087856353527394,
+        "n_labels_with_auc": 159,
+        "lrap": 0.6653533012715349,
+        "n_rows_with_tag": 1261,
+        "micro_f1": 0.46922239690409967,
+        "precision_at_3": 0.5120274914089347
+      },
+      "lang": {
+        "micro_auc": 0.9679660459260659,
+        "macro_auc": 0.9169927099381817,
+        "n_labels_with_auc": 27,
+        "lrap": 0.8592986341362443,
+        "n_rows_with_tag": 1778,
+        "micro_f1": 0.6960831334932054
+      },
+      "area": {
+        "micro_auc": 0.8991966745888763,
+        "macro_auc": 0.8050958697503928,
+        "n_labels_with_auc": 7,
+        "lrap": 0.8789084985485764,
+        "n_rows_with_tag": 1799,
+        "micro_f1": 0.7455061494796594
+      }
+    },
+    "baseline_global": {
+      "overall": {
+        "micro_auc": 0.8880553458799126,
+        "macro_auc": 0.5,
+        "n_labels_with_auc": 193,
+        "lrap": 0.5252218898231507,
+        "n_rows_with_tag": 1799,
+        "micro_f1": 0.43313094847390876,
+        "threshold": 0.19523809523809524
+      },
+      "lib": {
+        "micro_auc": 0.8050856365742023,
+        "macro_auc": 0.5,
+        "n_labels_with_auc": 159,
+        "lrap": 0.27721105979692395,
+        "n_rows_with_tag": 1261,
+        "micro_f1": 0.0,
+        "precision_at_3": 0.20724292889241344
+      },
+      "lang": {
+        "micro_auc": 0.8819743503215763,
+        "macro_auc": 0.5,
+        "n_labels_with_auc": 27,
+        "lrap": 0.5853381719024252,
+        "n_rows_with_tag": 1778,
+        "micro_f1": 0.41534289035257654
+      },
+      "area": {
+        "micro_auc": 0.824804919340715,
+        "macro_auc": 0.5,
+        "n_labels_with_auc": 7,
+        "lrap": 0.8247220457573431,
+        "n_rows_with_tag": 1799,
+        "micro_f1": 0.6684434968017058
+      }
+    },
+    "baseline_prior": {
+      "overall": {
+        "micro_auc": 0.9319671029291241,
+        "macro_auc": 0.8701404363340094,
+        "n_labels_with_auc": 193,
+        "lrap": 0.7019573168648244,
+        "n_rows_with_tag": 1799,
+        "micro_f1": 0.6173251239952112,
+        "threshold": 0.3333333333333333
+      },
+      "lib": {
+        "micro_auc": 0.8976515219483969,
+        "macro_auc": 0.8717496440434137,
+        "n_labels_with_auc": 159,
+        "lrap": 0.6079776509379236,
+        "n_rows_with_tag": 1261,
+        "micro_f1": 0.4725348941918055,
+        "precision_at_3": 0.4903515728257996
+      },
+      "lang": {
+        "micro_auc": 0.9441719363890694,
+        "macro_auc": 0.8909423245495295,
+        "n_labels_with_auc": 27,
+        "lrap": 0.8168284156869839,
+        "n_rows_with_tag": 1778,
+        "micro_f1": 0.6818619582664527
+      },
+      "area": {
+        "micro_auc": 0.8716997917261463,
+        "macro_auc": 0.7533525781033984,
+        "n_labels_with_auc": 7,
+        "lrap": 0.8384097867421939,
+        "n_rows_with_tag": 1799,
+        "micro_f1": 0.7241962774957699
+      }
+    }
+  },
+  "test_reading": "On test the chosen model reaches LRAP 0.757 against 0.702 for the repo-prior baseline and 0.525 for the global frequency. It beats both baselines.",
+  "dirs": {
+    "k": 3,
+    "k_grid": [
+      1,
+      3,
+      5,
+      10,
+      20
+    ],
+    "val": {
+      "n_rows": 1067,
+      "n_no_history": 28,
+      "baseline_most_common": {
+        "hit1": 0.7328959700093721,
+        "hit3": 0.895032802249297
+      },
+      "knn_k1": {
+        "hit1": 0.7516401124648547,
+        "hit3": 0.8987816307403936
+      },
+      "knn_k3": {
+        "hit1": 0.7525773195876289,
+        "hit3": 0.9044048734770385
+      },
+      "knn_k5": {
+        "hit1": 0.7488284910965324,
+        "hit3": 0.9081537019681349
+      },
+      "knn_k10": {
+        "hit1": 0.7507029053420806,
+        "hit3": 0.9062792877225867
+      },
+      "knn_k20": {
+        "hit1": 0.7507029053420806,
+        "hit3": 0.9100281162136832
+      }
+    },
+    "test": {
+      "n_rows": 1715,
+      "n_no_history": 84,
+      "baseline_most_common": {
+        "hit1": 0.7096209912536443,
+        "hit3": 0.9061224489795918
+      },
+      "knn_k3": {
+        "hit1": 0.7428571428571429,
+        "hit3": 0.9154518950437318
+      }
+    },
+    "reading": "On test the kNN gets hit@1 0.743 vs 0.710 for the most-common-folder baseline (hit@3 0.915 vs 0.906). Similar past issues point to the right folder more often than the repo's habit does.",
+    "selection": "k chosen on validation hit@1 (ties -> smaller k)"
+  },
+  "caveats": [
+    "Small data on this run: 4620 training fixes from 274 repos, 1101 validation and 1809 test fixes. Many tags have only a handful of positives in validation, so per-tag AUCs are noisy (see `reports/figures/s7_per_label_auc.png`).",
+    "Every merged fix in this run comes from a repo whose code was downloaded, so no row had to be dropped for unknown library tags.",
+    "Library tags come from the imports of the touched files, not only from lines the fix added, so a tag like `lib:pytest` means 'the fix touched a file that uses pytest'. That is the skill a contributor needs to read the code, but it is a loose label.",
+    "The prior uses only fixes in this dataset (PRs linked to an issue), not every PR of the repo, so for small repos it rests on few examples (prior_n tells the model how many).",
+    "Rows with no earlier fix in the same repo: train 6.6%, val 2.5%, test 4.6%. For them the prior is the global frequency.",
+    "micro AUC looks high for every method, including the constant global-frequency baseline, because it pools all tags and common tags are easy. Judge the models by macro AUC, LRAP and lib P@3.",
+    "The threshold for micro-F1 was chosen on validation by a model trained on train only and reused for the model refit on train + val.",
+    "The blend weight is not sharply determined: with C=30.0, validation LRAP only moves between 0.746 and 0.757 across weights [0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6] (macro AUC between 0.914 and 0.916). A small weight is enough to matter: issues of the same repo at about the same time share almost the same prior, so the text term is what orders them differently.",
+    "Gain of the blend over the prior alone, by tag group (validation macro AUC): lib +0.021, lang +0.030, area +0.043; validation lib P@3 0.489 vs 0.476 (test: 0.512 vs 0.490). Library tags gain least: which libraries a fix touches is mostly a property of the repo."
+  ],
+  "runtime_seconds": 1192.3
+}

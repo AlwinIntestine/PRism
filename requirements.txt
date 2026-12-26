@@ -1,0 +1,10 @@
+pandas>=2.0
+numpy>=1.26
+scikit-learn>=1.5
+matplotlib>=3.8
+requests>=2.31
+joblib>=1.3
+fastapi>=0.110
+uvicorn>=0.27
+# only used by pipeline/s10_optimizers.py (scikit-learn's MLP has no Adagrad/RMSprop/Adadelta)
+torch>=2.2

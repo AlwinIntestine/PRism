@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRISM: GitHub issues that fit your code</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600&display=swap">
+<style>
+:root {
+  --dark: #14213D;
+  --light: #F6F4EE;
+  --paper: #FFFDF8;
+  --ink: #1B2438;
+  --muted: #4A5568;
+  --soft: #C9D3E6;
+  --accent: #C2561A;
+  --blue: #2F5E9E;
+  --line: #DAD6CC;
+}
+body { font-family: 'Inter', Arial, sans-serif; color: var(--ink); }
+section {
+  padding: 128px;
+  background: var(--light);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+section.dark { background: var(--dark); color: var(--light); }
+section.accent { background: var(--accent); color: #FFF8F0; }
+
+h1, h2, h3 { font-family: 'Space Grotesk', Georgia, sans-serif; }
+.eyebrow { font-size: 24px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); margin-bottom: 20px; }
+.dark .eyebrow { color: #F0A36F; }
+.title { font-size: 64px; font-weight: 600; line-height: 1.1; margin-bottom: 48px; }
+.hero { font-size: 120px; font-weight: 700; line-height: 1; letter-spacing: -2px; }
+.lead { font-size: 32px; line-height: 1.45; color: var(--muted); max-width: 1500px; }
+.dark .lead { color: var(--soft); }
+.body { font-size: 28px; line-height: 1.45; color: var(--muted); }
+.dark .body { color: var(--soft); }
+.small { font-size: 24px; line-height: 1.4; color: var(--muted); }
+.dark .small { color: var(--soft); }
+.hl { color: var(--accent); font-weight: 600; }
+.dark .hl { color: #F0A36F; }
+
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+.cols3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; }
+.cols4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 28px; }
+.card { background: var(--paper); border: 2px solid var(--line); border-radius: 16px; padding: 32px; }
+.dark .card { background: #1E2E52; border-color: #2E416B; }
+.card h3 { font-size: 36px; font-weight: 600; margin-bottom: 14px; }
+.card .body { font-size: 26px; }
+.card .tag { font-size: 24px; font-weight: 600; color: var(--blue); margin-bottom: 10px; }
+.dark .card .tag { color: #8FB4EA; }
+
+.num { font-family: 'Space Grotesk', Georgia, sans-serif; font-size: 96px; font-weight: 700; line-height: 1; color: var(--accent); }
+.dark .num { color: #F0A36F; }
+.numlabel { font-size: 26px; line-height: 1.35; color: var(--muted); margin-top: 12px; }
+.dark .numlabel { color: var(--soft); }
+
+/* pipeline flow */
+.flow { display: flex; align-items: stretch; gap: 16px; }
+.step { flex: 1; background: var(--paper); border: 2px solid var(--line); border-radius: 14px; padding: 24px 22px; }
+.step .k { font-family: 'Space Grotesk', Georgia, sans-serif; font-size: 24px; font-weight: 700; color: var(--accent); }
+.step h3 { font-size: 30px; font-weight: 600; margin: 6px 0 10px; }
+.step .small { font-size: 24px; }
+.arrow { width: 36px; height: 18px; background: var(--accent); align-self: center; }
+
+/* tables */
+table { font-size: 26px; color: var(--ink); width: 100%; }
+.dark table { color: var(--light); }
+tr.head { background: #E9E4D8; }
+.dark tr.head { background: #24365E; }
+tr.win { background: #F7E1D1; }
+.dark tr.win { background: #3A3346; }
+
+.lst { font-size: 28px; line-height: 1.5; color: var(--muted); }
+.dark .lst { color: var(--soft); }
+.lst li { margin-bottom: 10px; }
+
+.formula { font-family: 'Space Grotesk', Georgia, sans-serif; font-size: 56px; font-weight: 600; color: var(--ink); background: var(--paper); border: 2px solid var(--line); border-radius: 16px; padding: 32px 40px; }
+.dark .formula { background: #1E2E52; border-color: #2E416B; color: var(--light); }
+.spacer { flex: 1; }
+.footnote { font-size: 24px; color: var(--muted); margin-top: 28px; }
+.dark .footnote { color: var(--soft); }
+
+/* arrival motion */
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+.in { animation: rise 600ms ease-out both; animation-delay: calc(var(--i, 0) * 120ms); }
+
+html, body { margin:0; height:100%; background:#0d1526; overflow:hidden; }
+h1,h2,h3,p,ul,table { margin:0; }
+#stage { position:absolute; left:50%; top:50%; width:1920px; height:1080px; transform-origin:center center; }
+#stage > section { position:absolute; inset:0; width:1920px; height:1080px; display:none; }
+#stage > section.on { display:flex; }
+.arrow2 { align-self:center; font-size:48px; font-weight:700; color:var(--accent); }
+table { border-collapse:collapse; }
+th, td { text-align:left; padding:12px 18px; border-bottom:1px solid var(--line); }
+.dark th, .dark td { border-bottom-color:#2E416B; }
+.notes { display:none; }
+body.shownotes .on .notes { display:block; position:absolute; left:0; right:0; bottom:0; padding:20px 128px; font-size:24px;
+  background:rgba(13,21,38,.92); color:#F6F4EE; line-height:1.4; }
+#hud { position:fixed; right:16px; bottom:12px; color:#8a95ad; font:14px Inter, Arial, sans-serif; }
+</style></head><body>
+<div id="stage">
+<section id="cover" class="dark" data-transition="fade">
+<p class="eyebrow">Applied Machine Learning project</p>
+<h1 class="hero in">PRISM</h1>
+<p class="lead in" style="--i:1; margin-top:32px; font-size:44px; color:#F6F4EE;">GitHub issues ranked by how well they fit <span class="hl">your actual code</span>, how likely your PR is to be merged, and whether anyone has already claimed them.</p>
+<div class="spacer"></div>
+<div class="cols4 in" style="--i:2;">
+<div><p class="num">11,868</p><p class="numlabel">issue–PR pairs</p></div>
+<div><p class="num">277</p><p class="numlabel">repositories with data</p></div>
+<div><p class="num">5</p><p class="numlabel">learned models, all from the syllabus</p></div>
+<div><p class="num">0.413</p><p class="numlabel">MRR for the issue a developer really solved (random 0.103)</p></div>
+</div>
+<div class="notes">PRISM: Python, scikit-learn, FastAPI, a web page and a Chrome extension. Every ML technique comes from the course syllabus, no LLM or embedding APIs. The four numbers are the headline: data size, repo count, number of learned parts, and the end-to-end matching result on the test period.</div>
+</section>
+<section id="problem">
+<p class="eyebrow">The problem and the idea</p>
+<h2 class="title">Don’t trust what an issue says about itself</h2>
+<div class="cols">
+<div class="card in" style="--i:0;">
+<p class="tag">The problem</p>
+<h3>Newcomers pick the wrong issues</h3>
+<p class="body">“Good first issue” labels are unreliable, issues rarely state the skills they need, many are already claimed, and some repos almost never merge outside PRs. A weekend lost on an issue that was too hard, taken or ignored.</p>
+</div>
+<div class="card in" style="--i:1;">
+<p class="tag">The idea</p>
+<h3>Closed issues come with an answer key</h3>
+<p class="body">The PR that fixed an issue shows what the fix really involved: languages, libraries, folders, size, review, merged or not. Learn to predict that from what is visible <b>before</b> the work starts, then compare it with the code in the developer’s own merged PRs.</p>
+</div>
+</div>
+<p class="footnote in" style="--i:2;">Not a normal recommender: there are no clicks or ratings. PRISM learns from outcomes, and builds the developer side from evidence, not a typed skill list.</p>
+<div class="notes">The key move is to learn from outcomes. A closed issue with its fixing PR is a labelled example: we know what the fix touched and whether it was merged. Data even supports the problem statement: issues with a good-first-issue label are merged less often (49% vs 65%).</div>
+</section>
+<section id="pipeline">
+<p class="eyebrow">The ML pipeline at a glance</p>
+<h2 class="title">Thirteen numbered steps, one shared library</h2>
+<div class="flow in" style="--i:0;">
+<div class="step"><p class="k">s1–s4</p><h3>Collect</h3><p class="small">Repos, linked PRs, repo histories, code imports via GitHub GraphQL + REST</p></div>
+<div class="arrow2">&#8594;</div>
+<div class="step"><p class="k">s5</p><h3>Dataset</h3><p class="small">One row per (issue, PR); features as of t; labels from the fix; time split</p></div>
+<div class="arrow2">&#8594;</div>
+<div class="step"><p class="k">s6–s11</p><h3>Models</h3><p class="small">Repo types, requirements, effort, merge, claims, optimizer study</p></div>
+<div class="arrow2">&#8594;</div>
+<div class="step"><p class="k">s12–s13</p><h3>Matching</h3><p class="small">Fixers’ earlier work, fit formula chosen on validation, triplet loss</p></div>
+<div class="arrow2">&#8594;</div>
+<div class="step"><p class="k">app</p><h3>Serve</h3><p class="small">FastAPI engine, web page, Chrome extension</p></div>
+</div>
+<div class="spacer"></div>
+<div class="cols3 in" style="--i:1;">
+<div class="card"><p class="tag">prism/</p><p class="body">Shared code used by the pipeline <b>and</b> the live app, so training and live features are computed identically.</p></div>
+<div class="card"><p class="tag">Rule 1: no leakage</p><p class="body">Prediction time t = the moment the PR was opened. Every feature uses only what was visible before t.</p></div>
+<div class="card"><p class="tag">Rule 2: honest testing</p><p class="body">Choose on validation, refit on train + validation, score test once. Always against simple baselines.</p></div>
+</div>
+<div class="notes">Walk through left to right. Collection is four scripts because GitHub data comes in different shapes and rate limits. Step 5 is where leakage is prevented. Steps 6 to 11 each train and compare models and write a report. Steps 12 and 13 test the matching idea itself and choose the fit formula the app uses.</div>
+</section>
+<section id="data">
+<p class="eyebrow">Steps 1–4 · Data collection</p>
+<h2 class="title">From 2,274 candidate repos to 11,868 clean pairs</h2>
+<div class="cols4 in" style="--i:0;">
+<div class="card"><p class="tag">s1 · Repositories</p><p class="body">Python, JavaScript, TypeScript in 4 star bands. 300 drawn at random per band (150 / 75 / 75), so welcoming and unresponsive repos are both in.</p></div>
+<div class="card"><p class="tag">s2 · Linked PRs</p><p class="body">Only GitHub’s own closing reference (“Fixes #12”), exactly one issue, same repo. Merged <b>and</b> rejected, max 50 + 50 per repo.</p></div>
+<div class="card"><p class="tag">s3 · Repo history</p><p class="body">All PRs since 2022 (up to 2,000) for repo statistics; busy repos get a weighted per-quarter sample (s3b).</p></div>
+<div class="card"><p class="tag">s4 · Code imports</p><p class="body">Touched code files read at the merge commit; their imports become the library labels.</p></div>
+</div>
+<div class="spacer"></div>
+<div class="cols in" style="--i:1;">
+<div><p class="num">48% → 0.1%</p><p class="numlabel">training rows without repo statistics, before and after the per-quarter history sample</p></div>
+<div><p class="num">29%</p><p class="numlabel">of merged fixes add any import, so the label uses the imports of the touched files, not only the added lines</p></div>
+</div>
+<div class="notes">GraphQL first, then REST when the GraphQL budget of 5,000 points per hour became the bottleneck. All responses are cached on disk, so reruns are free. Bots are removed everywhere because their PRs are auto-merged.</div>
+</section>
+<section id="split">
+<p class="eyebrow">Step 5 · Dataset, labels and the time split</p>
+<h2 class="title">Every feature is computed “as of” the moment the PR was opened</h2>
+<div class="cols">
+<div class="in" style="--i:0;">
+<table>
+<tr class="head"><th style="width:28%">split</th><th style="width:36%">PRs opened</th><th style="width:16%">pairs</th><th style="width:20%">merged</th></tr>
+<tr><td>train</td><td>2023-01 → 2025-06</td><td>6,768</td><td>68.3%</td></tr>
+<tr><td>validation</td><td>2025-07 → 2025-12</td><td>1,769</td><td>62.2%</td></tr>
+<tr><td>test</td><td>2026-01 → 2026-07</td><td>3,331</td><td>54.3%</td></tr>
+</table>
+<p class="small" style="margin-top:24px;">Choose on validation, refit on train + validation, score test once. An issue never appears in two splits. PRs after 31 July 2026 are dropped (right-censoring: many were still open).</p>
+</div>
+<div class="in" style="--i:1;">
+<ul class="lst">
+<li><b>Features before t:</b> labels replayed from the issue timeline, comments before t, repo stats from PRs decided before t, the author’s earlier PRs.</li>
+<li><b>Labels from the fix:</b> merged or not, changed lines → effort bucket, languages / areas / libraries touched → requirement tags.</li>
+<li><b>Dropped as ambiguous:</b> bots (560), PRs linking 2+ issues (981), issue in another repo (315), issue opened after the PR (294).</li>
+</ul>
+</div>
+</div>
+<div class="notes">Why split by time: PRISM is used on future issues, and a random split would let the model learn a repo's later behaviour. The falling merge rate (68% to 54%) is real distribution shift, so the test period is harder than training. Why "PR opened" as t: it is when a contributor decides, and an old issue should be judged by how the repo behaves today.</div>
+</section>
+<section id="features">
+<p class="eyebrow">Preprocessing and features · prism/features.py</p>
+<h2 class="title">Turning issues and repositories into numbers</h2>
+<div class="cols3">
+<div class="card in" style="--i:0;">
+<p class="tag">Text</p>
+<h3>TF-IDF → SVD</h3>
+<p class="body">Title (twice) + body, unigrams and bigrams, up to 30,000 sparse columns. Truncated SVD compresses them to 50–300 dense “topics” for trees, kNN and the MLP; linear models and Naive Bayes use sparse TF-IDF.</p>
+</div>
+<div class="card in" style="--i:1;">
+<p class="tag">Repo context as of t</p>
+<h3>11 repo statistics</h3>
+<p class="body">Outsider merge rate (Laplace-smoothed), days to merge, hours to first response, no-response and stale-open rates, PR volume, typical PR size.</p>
+</div>
+<div class="card in" style="--i:2;">
+<p class="tag">Issue and author</p>
+<h3>Engineered signals</h3>
+<p class="body">Label flags, issue age, comments, code blocks, tracebacks, other PRs before t, the author’s earlier merged PRs in the repo.</p>
+</div>
+</div>
+<div class="spacer"></div>
+<p class="body in" style="--i:3;"><b>Preprocessing:</b> median imputation <b>plus a missing-indicator column</b> · log(1 + x) and caps for heavy tails · StandardScaler · one-hot repo language · chi-square feature selection (k = 5,000) in the merge model.</p>
+<div class="notes">One function, add_engineered, builds every input from a row, and the backend calls the same function on live issues, so the model sees identically computed features. The missing indicator lets the model learn that "unknown" is itself informative.</div>
+</section>
+<section id="requirements">
+<p class="eyebrow">Step 7 · Hidden requirements · multi-label classification</p>
+<h2 class="title">Which languages, libraries and areas will the fix touch?</h2>
+<div class="cols">
+<div class="in" style="--i:0;">
+<p class="body">197 tags (163 libraries, 27 languages, 7 areas), each seen in ≥ 10 training fixes from ≥ 3 repos. Inputs: issue TF-IDF + the <b>repo prior</b>, the share of the repo’s fixes merged before t that had each tag.</p>
+<p class="body" style="margin-top:24px;">Compared: global frequency, repo prior, one-vs-rest logistic regression (BCE), linear SVM (hinge), Naive Bayes, cosine kNN, MLP. Metric: LRAP, are the real tags ranked first?</p>
+<p class="body" style="margin-top:24px;"><b>Deployed:</b> blend = 0.3 × text logistic regression + 0.7 × repo prior.</p>
+</div>
+<div class="in" style="--i:1;">
+<table>
+<tr class="head"><th style="width:64%">model (test)</th><th style="width:36%">LRAP</th></tr>
+<tr><td>global tag frequency</td><td>0.525</td></tr>
+<tr><td>repo prior only</td><td>0.702</td></tr>
+<tr class="win"><td><b>blend: text + prior</b></td><td><b>0.757</b></td></tr>
+</table>
+<p class="small" style="margin-top:24px;">Validation ablation: text only 0.664 · prior only 0.713 · one joint model 0.713 · blend 0.757. Folder kNN (k = 3): test hit@1 0.743 vs 0.710 baseline.</p>
+</div>
+</div>
+<div class="notes">Most of what a fix touches is predictable from the repo's own earlier fixes. The text helps pick which of the repo's usual tags apply. One joint logistic regression could not learn to use the prior column for its own tag, so the averaging blend was the fix. Class weights hurt here (LRAP 0.518).</div>
+</section>
+<section id="effort">
+<p class="eyebrow">Step 8 · Effort · 3-class classification + regression view</p>
+<h2 class="title">Small (≤ 30 lines), medium (31–200) or large fix?</h2>
+<div class="cols">
+<div class="in" style="--i:0;">
+<table>
+<tr class="head"><th style="width:66%">model (validation)</th><th style="width:34%">macro-F1</th></tr>
+<tr><td>majority class</td><td>0.200</td></tr>
+<tr><td>repo’s typical PR size</td><td>0.422</td></tr>
+<tr><td>entropy decision tree (ID3 idea)</td><td>0.437</td></tr>
+<tr><td>multinomial logistic regression</td><td>0.477</td></tr>
+<tr><td>gradient boosting</td><td>0.481</td></tr>
+<tr class="win"><td><b>random forest (deployed)</b></td><td><b>0.482</b></td></tr>
+</table>
+<p class="small" style="margin-top:20px;">Test: <b>0.475</b> vs 0.440 for the repo baseline. Also compared: Naive Bayes, SVM (hinge), kNN, bagging, AdaBoost, MLP.</p>
+</div>
+<div class="in" style="--i:1;">
+<ul class="lst">
+<li><b>Regression on log(lines):</b> least squares R² 0.226 (val); ridge, lasso (zeroes 9 of 138 weights), SGD with MSE / Huber / MAE losses. Bucketed regression lost to direct classification (0.426 vs 0.482).</li>
+<li><b>Overfitting shown:</b> tree depth 25 reaches train F1 1.000 but validation 0.381; best depth 6.</li>
+<li><b>Honest:</b> a weak result. “Medium” is often called “small”.</li>
+</ul>
+</div>
+</div>
+<div class="notes">Macro-F1 averages F1 over the three classes so "always small" cannot look good. The same issue can be fixed in 10 or 300 lines, so size is noisy. Residual plots checked model adequacy. SGD with MSE diverged on the outliers; Huber and MAE stayed stable.</div>
+</section>
+<section id="merge">
+<p class="eyebrow">Step 9 · Merge likelihood · binary classification on outsiders</p>
+<h2 class="title">If you submit a PR, how likely is it to be merged?</h2>
+<div class="cols">
+<div class="in" style="--i:0;">
+<table>
+<tr class="head"><th style="width:68%">test ROC AUC</th><th style="width:32%">AUC</th></tr>
+<tr><td>good-first-issue label alone</td><td>0.481</td></tr>
+<tr><td>majority class</td><td>0.500</td></tr>
+<tr><td>repo outsider merge rate</td><td>0.571</td></tr>
+<tr><td>repo-only logistic regression</td><td>0.598</td></tr>
+<tr class="win"><td><b>L2 logistic regression + chi²</b></td><td><b>0.686</b></td></tr>
+</table>
+<p class="small" style="margin-top:20px;">95% CI 0.662–0.707. Log loss 0.627 vs 0.728 (majority). Gradient boosting tied on validation (0.690 vs 0.689); the calibrated, readable model was kept.</p>
+</div>
+<div class="in" style="--i:1;">
+<ul class="lst">
+<li><b>Population:</b> outside contributors only; maintainers’ PRs are merged ~82% of the time and would make the task look easy.</li>
+<li><b>Imbalance:</b> none vs class weights vs over- vs under-sampling; class weights won on log loss (0.640).</li>
+<li><b>Ablation:</b> without the author’s record in the repo, AUC drops to 0.603. Text and repo stats add little.</li>
+<li><b>Shift:</b> outsider merge rate 59.8% → 43.0% from train to test.</li>
+</ul>
+</div>
+</div>
+<div class="notes">Binary cross-entropy is maximum likelihood for a yes or no outcome, and we need an honest probability because the score multiplies it. Candidates also included linear SVM, perceptron, Naive Bayes, kNN, decision tree, random forest, bagging, AdaBoost and MLP. 0.686 is modest: PR quality, which nobody sees in advance, decides much of the outcome.</div>
+</section>
+<section id="availability">
+<p class="eyebrow">Step 11 · Availability · rules + a Naive Bayes claim detector</p>
+<h2 class="title">Is the issue free, claimed, or claimed and gone quiet?</h2>
+<div class="cols">
+<div class="in" style="--i:0;">
+<div class="card" style="margin-bottom:24px;"><p class="tag">Rules (prism/labels.py)</p><p class="body">Open PR referencing the issue → claimed. Assignee or claim comment by a non-maintainer → claimed, or <b>stale</b> after 30 silent days. Else free. Factors 1.0 / 0.6 / 0.15; closed = 0.</p></div>
+<div class="card"><p class="tag">The fuzzy part</p><p class="body">Is “happy to take this!” a claim? “Is anyone working on this?” is not. That needs a text classifier.</p></div>
+</div>
+<div class="in" style="--i:1;">
+<table>
+<tr class="head"><th style="width:66%">natural-mix F1 (5-fold CV)</th><th style="width:34%">F1</th></tr>
+<tr><td>regex rule</td><td>0.46</td></tr>
+<tr><td>logistic regression</td><td>0.60</td></tr>
+<tr class="win"><td><b>Naive Bayes (deployed)</b></td><td><b>0.59</b></td></tr>
+</table>
+<p class="small" style="margin-top:20px;">600 hand-labelled comments, stratified so claims are not rare, scores re-weighted to the real mix. Cross-validation, not a time split: language does not change over time. On unseen repos the gain mostly disappears (0.48 vs 0.46).</p>
+</div>
+</div>
+<div class="notes">Naive Bayes was kept over logistic regression because the gap (0.03) is smaller than the fold-to-fold noise (0.054), and it is fast and easy to explain. Threshold 0.80 maximises F1 on the natural mix of comments, where claims are only about 17%.</div>
+</section>
+<section id="clusters">
+<p class="eyebrow">Step 6 · Repository types · unsupervised clustering</p>
+<h2 class="title">How does a repo treat pull requests?</h2>
+<div class="cols">
+<div class="in" style="--i:0;">
+<p class="body">216 repos, 8 statistics as of 2025-07-01 (outsider merge rate, response time, days to merge, stale rate…), log-transformed and standardised.</p>
+<table style="margin-top:28px;">
+<tr class="head"><th style="width:62%">method</th><th style="width:38%">silhouette</th></tr>
+<tr class="win"><td><b>K-means, k = 2 (deployed)</b></td><td><b>0.244</b></td></tr>
+<tr><td>CLARA (Euclidean)</td><td>0.243</td></tr>
+<tr><td>K-medoids (Manhattan)</td><td>0.146</td></tr>
+<tr><td>Ward linkage</td><td>0.142</td></tr>
+<tr><td>DBSCAN</td><td>1 cluster + 7% noise</td></tr>
+</table>
+</div>
+<div class="in" style="--i:1;">
+<div class="card" style="margin-bottom:24px;"><p class="tag">164 repos</p><h3>Middle of the road</h3><p class="body">83% of outside PRs merged, first response ~4 h.</p></div>
+<div class="card" style="margin-bottom:24px;"><p class="tag">52 repos</p><h3>Slow to respond</h3><p class="body">69% merged, first response ~25 h.</p></div>
+<p class="small">Honest: 0.244 is weak structure; repo behaviour is a continuum. Single / complete / average linkage scored higher only by isolating 1–6 odd repos. As a merge-model feature it added +0.0007 AUC, so it is not used.</p>
+</div>
+</div>
+<div class="notes">K-medoids and CLARA are short own implementations in prism/clustering.py, with Euclidean and Manhattan distances. The selection rule was fixed before looking: no cluster below 5% of repos. The repo type is shown in the web page's detail panel only.</div>
+</section>
+<section id="matching">
+<p class="eyebrow">Steps 12–13 · Developer profile and the fit</p>
+<h2 class="title">The profile lives in the same tag space as the issue</h2>
+<div class="cols">
+<div class="in" style="--i:0;">
+<div class="card" style="margin-bottom:24px;"><p class="tag">Profile (prism/profile.py)</p><p class="body">30 most recent merged PRs, imports read from 10 of them, the same fix_signature as the training labels. Tag strength = 1 − exp(−count / 2): one PR is some evidence, twenty are not ten times better than two.</p></div>
+<div class="card"><p class="tag">Cold start</p><p class="body">Fewer than 3 merged PRs → languages of the user’s own repos + a few typed skills. A kNN expansion was tested and switched off (it did not help on validation).</p></div>
+</div>
+<div class="in" style="--i:1;">
+<table>
+<tr class="head"><th style="width:64%">fit formula (validation MRR)</th><th style="width:36%">MRR</th></tr>
+<tr><td>coverage, hand-set weights</td><td>0.301</td></tr>
+<tr><td>coverage, triplet weights</td><td>0.334</td></tr>
+<tr><td>cosine, hand-set weights</td><td>0.485</td></tr>
+<tr class="win"><td><b>cosine, triplet weights</b></td><td><b>0.500</b></td></tr>
+</table>
+<p class="small" style="margin-top:20px;"><b>Triplet loss</b> max(0, margin − s(issue, fixer) + s(issue, other)), trained by mini-batch SGD with momentum, learned that libraries (1.00) and languages (0.91) matter far more than generic areas (0.19).</p>
+</div>
+</div>
+<div class="notes">The fit compares the vector of predicted requirement probabilities with the developer's tag strengths. Cosine compares direction not length, so prolific developers are not favoured just for having more tags. Learned weights were only allowed to compete because they won out of fold.</div>
+</section>
+<section id="score" class="dark">
+<p class="eyebrow">Combining it all · prism/scoring.py</p>
+<h2 class="title">One explainable score</h2>
+<p class="formula in" style="--i:0;">score = fit × P(merge) × availability</p>
+<div class="cols3 in" style="--i:1; margin-top:40px;">
+<div class="card"><p class="tag">fit</p><p class="body">Weighted cosine (predicted requirements, your profile) × size match: −0.15 per effort level above your usual PRs.</p></div>
+<div class="card"><p class="tag">P(merge)</p><p class="body">Calibrated probability from the outsider merge model, including your own record in that repo.</p></div>
+<div class="card"><p class="tag">availability</p><p class="body">1.0 free · 0.6 stale claim · 0.15 claimed · 0 closed · 1.0 if claimed by you.</p></div>
+</div>
+<div class="spacer"></div>
+<p class="lead in" style="--i:2;">“68% fit · medium fix · needs pydantic + starlette · 77% merge chance · repo responds to PRs in ~7 h · unclaimed”</p>
+<div class="notes">Each factor is between 0 and 1 and can be explained alone, and a product lets one very bad factor sink an issue. The reason line is a real example from the live app on the final models. Availability factors are hand-set because there is no label for whether a claimer was still working.</div>
+</section>
+<section id="optimizers">
+<p class="eyebrow">Step 10 · Optimizers and losses · PyTorch study (not deployed)</p>
+<h2 class="title">Same network, same start weights, seven optimizers</h2>
+<div class="cols">
+<div class="in" style="--i:0;">
+<table>
+<tr class="head"><th style="width:60%">optimizer (32-unit MLP)</th><th style="width:40%">val AUC</th></tr>
+<tr><td>SGD, batch 1</td><td>0.682</td></tr>
+<tr><td>mini-batch SGD</td><td>0.685</td></tr>
+<tr><td>SGD + momentum</td><td>0.685</td></tr>
+<tr><td>Adagrad</td><td>0.680</td></tr>
+<tr><td>RMSprop</td><td>0.685</td></tr>
+<tr class="win"><td><b>Adadelta</b></td><td><b>0.689</b></td></tr>
+<tr><td>Adam</td><td>0.686</td></tr>
+</table>
+</div>
+<div class="in" style="--i:1;">
+<ul class="lst">
+<li>scikit-learn’s MLP only has SGD and Adam, so this one script uses PyTorch; <b>backpropagation</b> = loss.backward().</li>
+<li><b>Losses:</b> BCE 0.687 · hinge 0.682 · MSE on the sigmoid 0.685. BCE kept because it gives probabilities (maximum likelihood).</li>
+<li><b>Overfitting:</b> a 256-unit net for 100 epochs hits train loss 0.062 but val loss 1.353; early stopping fixes it.</li>
+<li><b>Verdict:</b> all within ±0.02 noise. Adadelta’s test AUC 0.693 ≈ the deployed logistic regression (0.686).</li>
+</ul>
+</div>
+</div>
+<div class="notes">The real differences between optimizers are in the loss curves: speed and smoothness, not the end point. Batch-1 SGD is noisy and slow. Every optimizer picked the smallest learning rate in its grid, which partly rewards the run that overfits least in 30 epochs.</div>
+</section>
+<section id="results">
+<p class="eyebrow">Results on the test period (Jan–Jul 2026)</p>
+<h2 class="title">Every deployed model beats its baselines, most of them modestly</h2>
+<div class="in" style="--i:0;">
+<table>
+<tr class="head"><th style="width:32%">part</th><th style="width:16%">metric</th><th style="width:30%">best baseline</th><th style="width:22%">PRISM</th></tr>
+<tr><td>Hidden requirements</td><td>LRAP</td><td>0.702 repo prior</td><td><b>0.757</b></td></tr>
+<tr><td>Effort</td><td>macro-F1</td><td>0.440 repo PR size</td><td><b>0.475</b></td></tr>
+<tr><td>Merge (outsiders)</td><td>ROC AUC</td><td>0.598 repo-only</td><td><b>0.686</b></td></tr>
+<tr><td>Real fixer among 50 devs</td><td>MRR</td><td>0.223 languages only</td><td><b>0.411</b></td></tr>
+<tr class="win"><td><b>Solved issue among 50</b></td><td>MRR</td><td>0.269 merge only · 0.097 label</td><td><b>0.413</b></td></tr>
+<tr><td>Cold start, 3 typed skills</td><td>MRR</td><td>0.103 random</td><td><b>0.330</b></td></tr>
+</table>
+</div>
+<p class="footnote in" style="--i:1;">The good-first-issue label alone ranks the solved issue no better than random (0.097 vs 0.103) and predicts merging worse than a coin (AUC 0.481).</p>
+<div class="notes">MRR is the mean of 1 over the rank of the right answer among 50; random gives about 0.10. Test B is the closest test of the product: for each developer, would PRISM have ranked the issue they really went on to solve near the top? It does, at 0.413, against 0.269 for the merge model alone.</div>
+</section>
+<section id="limits">
+<p class="eyebrow">Limitations, said plainly</p>
+<h2 class="title">What PRISM cannot promise</h2>
+<div class="cols">
+<div class="card in" style="--i:0;">
+<p class="tag">The biggest weakness</p>
+<h3>Matching runs on same-repo history</h3>
+<p class="body">Without the developer’s earlier PRs in that repo, finding the real fixer is close to random (AUC 0.523), and fit-only ranking drops from 0.399 to 0.226 MRR. PRISM is good at “go back to the project you know”, weaker at finding a new one.</p>
+</div>
+<div class="in" style="--i:1;">
+<ul class="lst">
+<li><b>Selection bias:</b> only issues that got a PR, so P(merge) means “if a PR is submitted”.</li>
+<li><b>Distribution shift:</b> merge rates fall over time; probabilities are slightly optimistic.</li>
+<li><b>Label noise:</b> “not merged” includes superseded PRs; lines changed is a rough effort proxy.</li>
+<li><b>Small leaks, documented:</b> current author association, issue text as collected.</li>
+<li><b>Ethics:</b> public data only, no LLM APIs; a ranking aid, not a judgement of anyone.</li>
+</ul>
+</div>
+</div>
+<div class="notes">A final independent code review found 31 issues, including a leak in the matching test where PRs merged after the fix were counted. All were fixed and everything affected was retrained. The remaining approximations are written up in DECISIONS.md.</div>
+</section>
+<section id="app">
+<p class="eyebrow">Delivery · FastAPI backend, web page, Chrome extension</p>
+<h2 class="title">Type a username, get a ranked list with reasons</h2>
+<div class="flow in" style="--i:0;">
+<div class="step"><p class="k">1</p><h3>Profile</h3><p class="small">Read your 30 latest merged PRs and the imports of their code</p></div>
+<div class="arrow2">&#8594;</div>
+<div class="step"><p class="k">2</p><h3>Repos</h3><p class="small">8 dataset repos matching your languages and tags, friendliest first</p></div>
+<div class="arrow2">&#8594;</div>
+<div class="step"><p class="k">3</p><h3>Issues</h3><p class="small">25 most recently updated open issues per repo, live from GitHub</p></div>
+<div class="arrow2">&#8594;</div>
+<div class="step"><p class="k">4</p><h3>Score</h3><p class="small">Requirements, effort, P(merge), availability → fit × P(merge) × availability</p></div>
+</div>
+<div class="spacer"></div>
+<div class="cols in" style="--i:1;">
+<div class="card"><p class="tag">Web page</p><p class="body">Profile chips, ranked cards with a one-line reason, details panel, and a thumbs up/down that is stored for the user test.</p></div>
+<div class="card"><p class="tag">Chrome extension (MV3)</p><p class="body">A coloured “PRISM 64” badge on GitHub issue pages and lists, reason on hover; settings popup for username and backend.</p></div>
+</div>
+<div class="notes">On a real user the first request takes about 44 seconds and scores around 160 open issues; later requests are cached. The backend computes every feature with the same prism code as training. Closed issues get availability 0, and without a username the extension shows a grey merge-chance badge.</div>
+</section>
+<section id="close" class="dark">
+<p class="eyebrow">Wrap-up</p>
+<h2 class="title">Learn from outcomes, test honestly, say what is weak</h2>
+<div class="cols3 in" style="--i:0;">
+<div><p class="num">0.413</p><p class="numlabel">MRR for the issue a developer really solved, vs 0.103 random and 0.097 for the label alone</p></div>
+<div><p class="num">0.686</p><p class="numlabel">merge AUC for outside contributors, vs 0.598 for the best baseline</p></div>
+<div><p class="num">31</p><p class="numlabel">issues found by an independent code review, all fixed and retrained</p></div>
+</div>
+<div class="spacer"></div>
+<p class="lead in" style="--i:1;">Syllabus covered: TF-IDF, SVD, imputation, scaling, feature selection, time split and CV, imbalance handling, linear and logistic regression, ridge, lasso, Naive Bayes, kNN, entropy trees, random forest, bagging, boosting, perceptron, MLP, SVM, all seven optimizers, MSE / MAE / Huber / BCE / hinge / triplet loss, K-means, K-medoids, CLARA, hierarchical, DBSCAN.</p>
+<p class="footnote in" style="--i:2;">Next: a cross-repository skill signal for newcomers, more hand-labelled claims, recalibration on recent months, and the user test with classmates.</p>
+<div class="notes">Close on the three ideas: outcomes as the answer key, a strict time split with baselines, and plain reporting of weak results. The study guide has 62 practice questions with answers and maps every syllabus item to a file and function.</div>
+</section>
+
+</div>
+<div id="hud"></div>
+<script>
+const S = [...document.querySelectorAll('#stage > section')];
+let i = Math.max(0, Math.min(S.length - 1, (parseInt(location.hash.slice(1)) || 1) - 1));
+function fit() { const k = Math.min(innerWidth / 1920, innerHeight / 1080);
+  document.getElementById('stage').style.transform = `translate(-50%,-50%) scale(${k})`; }
+function show() { S.forEach((s, j) => s.classList.toggle('on', j === i)); history.replaceState(null, '', '#' + (i + 1));
+  document.getElementById('hud').textContent = (i + 1) + ' / ' + S.length + '   ← → to move · N notes · F fullscreen'; }
+addEventListener('keydown', e => {
+  if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) i = Math.min(S.length - 1, i + 1);
+  else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) i = Math.max(0, i - 1);
+  else if (e.key === 'Home') i = 0; else if (e.key === 'End') i = S.length - 1;
+  else if (e.key === 'n' || e.key === 'N') document.body.classList.toggle('shownotes');
+  else if (e.key === 'f' || e.key === 'F') (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen());
+  else return;
+  e.preventDefault(); show(); });
+addEventListener('click', e => { i = e.clientX > innerWidth / 3 ? Math.min(S.length - 1, i + 1) : Math.max(0, i - 1); show(); });
+addEventListener('resize', fit); fit(); show();
+</script></body></html>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PRISM · issues that fit you</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>PRISM</h1>
+    <p class="tagline">Open GitHub issues ranked by how well they fit <em>your actual code</em>,
+      how likely a PR is to be merged, and whether anyone has already claimed them.</p>
+  </header>
+
+  <main>
+    <form id="search">
+      <label>GitHub username
+        <input id="username" name="username" placeholder="e.g. octocat" autocomplete="off">
+      </label>
+      <label>Skills <span class="hint">(optional; used when you have little PR history)</span>
+        <input id="skills" name="skills" placeholder="e.g. python, django, pytest">
+      </label>
+      <button type="submit" id="go">Find issues</button>
+    </form>
+
+    <div id="status" class="status" hidden></div>
+
+    <section id="profile" hidden>
+      <h2>Your profile <span class="hint" id="profile-source"></span></h2>
+      <div id="profile-tags" class="chips"></div>
+      <p id="profile-size" class="hint"></p>
+    </section>
+
+    <section id="results-section" hidden>
+      <h2>Recommended issues <span class="hint" id="results-meta"></span></h2>
+      <ol id="results"></ol>
+    </section>
+
+    <details class="how">
+      <summary>How is the score computed?</summary>
+      <p><b>score = fit × P(merge) × availability</b>.</p>
+      <ul>
+        <li><b>fit</b>: how similar the issue's <em>predicted</em> requirements (languages, libraries, parts of the
+          code base, learned from the PRs that fixed similar past issues) are to the tags found in the code of your
+          merged PRs (weighted cosine similarity; the weights per tag were learned with a triplet loss), reduced a
+          little if the fix looks bigger than the PRs you usually make.</li>
+        <li><b>P(merge)</b>: a model trained on past outside-contributor PRs: if you submit a PR, how likely is it to be merged
+          in this repository?</li>
+        <li><b>availability</b>: 1.0 if nobody has claimed the issue, 0.6 if a claim has gone quiet for 30+ days,
+          0.15 if someone is actively on it.</li>
+      </ul>
+      <p class="hint">The thumbs buttons store your feedback locally for the user study.</p>
+    </details>
+  </main>
+
+  <template id="card">
+    <li class="card">
+      <div class="score"><span class="num"></span><span class="lbl">score</span></div>
+      <div class="body">
+        <a class="title" target="_blank" rel="noopener"></a>
+        <div class="repo"></div>
+        <div class="reason"></div>
+        <details class="more">
+          <summary>details</summary>
+          <div class="detail"></div>
+        </details>
+      </div>
+      <div class="vote">
+        <button class="up" title="Good suggestion">👍</button>
+        <button class="down" title="Bad suggestion">👎</button>
+      </div>
+    </li>
+  </template>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

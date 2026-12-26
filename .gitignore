@@ -1,0 +1,20 @@
+# secrets
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# data and large files (collected data, cloned repos, cached API responses, trained models)
+data/
+cache/
+clones/
+*.parquet
+*.db
+*.joblib
+
+# misc
+.ipynb_checkpoints/
+.DS_Store

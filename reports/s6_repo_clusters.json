@@ -1,0 +1,1328 @@
+{
+  "what": "repository clustering by PR-handling behaviour; snapshot as of TRAIN_END",
+  "snapshot_date": "2025-07-01",
+  "min_prs_year_for_fit": 10,
+  "features": [
+    "repo_outsider_merge_rate",
+    "repo_merge_rate",
+    "repo_median_hours_first_response",
+    "repo_median_days_to_merge",
+    "repo_no_response_rate",
+    "repo_stale_open_rate",
+    "repo_outsider_share",
+    "repo_n_prs_year"
+  ],
+  "log1p_on": [
+    "repo_median_hours_first_response",
+    "repo_median_days_to_merge",
+    "repo_n_prs_year"
+  ],
+  "missing_share_before_imputation": {
+    "repo_outsider_merge_rate": 0.0,
+    "repo_merge_rate": 0.0,
+    "repo_median_hours_first_response": 0.065,
+    "repo_median_days_to_merge": 0.0,
+    "repo_no_response_rate": 0.116,
+    "repo_stale_open_rate": 0.005,
+    "repo_outsider_share": 0.0,
+    "repo_n_prs_year": 0.0
+  },
+  "counts": {
+    "repos_listed": 300,
+    "repos_with_history_file": 300,
+    "repos_used_for_fitting": 216,
+    "repos_skipped_partial_history_window": 0,
+    "repos_skipped_too_little_history": 84,
+    "repos_labelled_from_train_end_snapshot": 216,
+    "repos_labelled_from_latest_snapshot": 67,
+    "repos_unlabelled": 17
+  },
+  "pair_rows_per_split": {
+    "train": 6768,
+    "val": 1769,
+    "test": 3331
+  },
+  "kmeans": [
+    {
+      "k": 2,
+      "inertia": 1420.7658446273072,
+      "sizes": [
+        164,
+        52
+      ],
+      "silhouette": 0.24449767963129215,
+      "davies_bouldin": 1.8585709064991507
+    },
+    {
+      "k": 3,
+      "inertia": 1221.170115694965,
+      "sizes": [
+        133,
+        57,
+        26
+      ],
+      "silhouette": 0.18113832862533255,
+      "davies_bouldin": 1.740492972888932
+    },
+    {
+      "k": 4,
+      "inertia": 1067.6430683374454,
+      "sizes": [
+        103,
+        65,
+        43,
+        5
+      ],
+      "silhouette": 0.18602228661680534,
+      "davies_bouldin": 1.5295554404706349
+    },
+    {
+      "k": 5,
+      "inertia": 981.2427361306435,
+      "sizes": [
+        73,
+        60,
+        45,
+        33,
+        5
+      ],
+      "silhouette": 0.13789595810680078,
+      "davies_bouldin": 1.568446381295053
+    },
+    {
+      "k": 6,
+      "inertia": 910.9696072416193,
+      "sizes": [
+        63,
+        52,
+        38,
+        30,
+        28,
+        5
+      ],
+      "silhouette": 0.1386199819488304,
+      "davies_bouldin": 1.661966475997833
+    },
+    {
+      "k": 7,
+      "inertia": 855.9221859006453,
+      "sizes": [
+        49,
+        44,
+        38,
+        33,
+        25,
+        22,
+        5
+      ],
+      "silhouette": 0.13758823097958175,
+      "davies_bouldin": 1.6637814857977937
+    },
+    {
+      "k": 8,
+      "inertia": 799.4936003626798,
+      "sizes": [
+        57,
+        42,
+        28,
+        28,
+        28,
+        18,
+        10,
+        5
+      ],
+      "silhouette": 0.15951606934815474,
+      "davies_bouldin": 1.5005430986480923
+    }
+  ],
+  "kmedoids_and_clara": [
+    {
+      "method": "K-medoids",
+      "metric": "euclidean",
+      "k": 2,
+      "cost": 526.2335871859426,
+      "sizes": [
+        117,
+        99
+      ],
+      "silhouette": 0.13069068638861922,
+      "davies_bouldin": 2.185311714350101
+    },
+    {
+      "method": "CLARA",
+      "metric": "euclidean",
+      "k": 2,
+      "cost": 539.6219360508603,
+      "sizes": [
+        167,
+        49
+      ],
+      "silhouette": 0.24250580109393158,
+      "davies_bouldin": 2.1875094914856894
+    },
+    {
+      "method": "K-medoids",
+      "metric": "euclidean",
+      "k": 3,
+      "cost": 497.5914317440605,
+      "sizes": [
+        92,
+        84,
+        40
+      ],
+      "silhouette": 0.13547510786724548,
+      "davies_bouldin": 2.128020643787868
+    },
+    {
+      "method": "CLARA",
+      "metric": "euclidean",
+      "k": 3,
+      "cost": 521.6309500509745,
+      "sizes": [
+        120,
+        79,
+        17
+      ],
+      "silhouette": 0.14154105855626792,
+      "davies_bouldin": 1.9939057792691812
+    },
+    {
+      "method": "K-medoids",
+      "metric": "euclidean",
+      "k": 4,
+      "cost": 476.2040997237948,
+      "sizes": [
+        76,
+        68,
+        46,
+        26
+      ],
+      "silhouette": 0.14009236077187925,
+      "davies_bouldin": 1.8021571293478558
+    },
+    {
+      "method": "CLARA",
+      "metric": "euclidean",
+      "k": 4,
+      "cost": 492.85821906925935,
+      "sizes": [
+        96,
+        76,
+        39,
+        5
+      ],
+      "silhouette": 0.12692454359209848,
+      "davies_bouldin": 1.6969450210301096
+    },
+    {
+      "method": "K-medoids",
+      "metric": "euclidean",
+      "k": 5,
+      "cost": 460.77815255369376,
+      "sizes": [
+        77,
+        45,
+        44,
+        27,
+        23
+      ],
+      "silhouette": 0.0835055943410558,
+      "davies_bouldin": 1.9593469823871543
+    },
+    {
+      "method": "CLARA",
+      "metric": "euclidean",
+      "k": 5,
+      "cost": 469.50165276646584,
+      "sizes": [
+        76,
+        43,
+        42,
+        33,
+        22
+      ],
+      "silhouette": 0.08582867519683549,
+      "davies_bouldin": 1.9522953182719274
+    },
+    {
+      "method": "K-medoids",
+      "metric": "euclidean",
+      "k": 6,
+      "cost": 451.0009136191055,
+      "sizes": [
+        54,
+        47,
+        40,
+        33,
+        28,
+        14
+      ],
+      "silhouette": 0.09528407008096519,
+      "davies_bouldin": 1.997172895515572
+    },
+    {
+      "method": "CLARA",
+      "metric": "euclidean",
+      "k": 6,
+      "cost": 460.4303547080581,
+      "sizes": [
+        73,
+        45,
+        38,
+        23,
+        20,
+        17
+      ],
+      "silhouette": 0.12650014223062483,
+      "davies_bouldin": 1.7440976550774694
+    },
+    {
+      "method": "K-medoids",
+      "metric": "euclidean",
+      "k": 7,
+      "cost": 439.45056296408933,
+      "sizes": [
+        54,
+        54,
+        35,
+        26,
+        19,
+        17,
+        11
+      ],
+      "silhouette": 0.09894088794872567,
+      "davies_bouldin": 1.7970289055755262
+    },
+    {
+      "method": "CLARA",
+      "metric": "euclidean",
+      "k": 7,
+      "cost": 440.4402552493341,
+      "sizes": [
+        77,
+        35,
+        34,
+        29,
+        25,
+        11,
+        5
+      ],
+      "silhouette": 0.13979309074497306,
+      "davies_bouldin": 1.70384229403678
+    },
+    {
+      "method": "K-medoids",
+      "metric": "euclidean",
+      "k": 8,
+      "cost": 422.98733630189975,
+      "sizes": [
+        55,
+        33,
+        32,
+        25,
+        25,
+        24,
+        16,
+        6
+      ],
+      "silhouette": 0.1138519228875014,
+      "davies_bouldin": 1.831171702175335
+    },
+    {
+      "method": "CLARA",
+      "metric": "euclidean",
+      "k": 8,
+      "cost": 436.88892823334714,
+      "sizes": [
+        57,
+        42,
+        27,
+        24,
+        24,
+        17,
+        15,
+        10
+      ],
+      "silhouette": 0.07481087760977491,
+      "davies_bouldin": 1.9021399417466387
+    },
+    {
+      "method": "K-medoids",
+      "metric": "manhattan",
+      "k": 2,
+      "cost": 1201.9445251404,
+      "sizes": [
+        115,
+        101
+      ],
+      "silhouette": 0.14357818282417398,
+      "davies_bouldin": 2.2103600356413344
+    },
+    {
+      "method": "CLARA",
+      "metric": "manhattan",
+      "k": 2,
+      "cost": 1197.2091672723452,
+      "sizes": [
+        116,
+        100
+      ],
+      "silhouette": 0.1401003816822054,
+      "davies_bouldin": 2.220972751022736
+    },
+    {
+      "method": "K-medoids",
+      "metric": "manhattan",
+      "k": 3,
+      "cost": 1114.0274664866838,
+      "sizes": [
+        93,
+        88,
+        35
+      ],
+      "silhouette": 0.14631126819429438,
+      "davies_bouldin": 1.8986968986443367
+    },
+    {
+      "method": "CLARA",
+      "metric": "manhattan",
+      "k": 3,
+      "cost": 1164.1735548607667,
+      "sizes": [
+        111,
+        86,
+        19
+      ],
+      "silhouette": 0.1307634294344152,
+      "davies_bouldin": 2.130294384940044
+    },
+    {
+      "method": "K-medoids",
+      "metric": "manhattan",
+      "k": 4,
+      "cost": 1076.7989212096377,
+      "sizes": [
+        60,
+        57,
+        52,
+        47
+      ],
+      "silhouette": 0.10954427199411751,
+      "davies_bouldin": 2.0920587617324653
+    },
+    {
+      "method": "CLARA",
+      "metric": "manhattan",
+      "k": 4,
+      "cost": 1087.552195736236,
+      "sizes": [
+        66,
+        65,
+        54,
+        31
+      ],
+      "silhouette": 0.09807763245243824,
+      "davies_bouldin": 2.4007787427017826
+    },
+    {
+      "method": "K-medoids",
+      "metric": "manhattan",
+      "k": 5,
+      "cost": 1036.3776302698216,
+      "sizes": [
+        70,
+        48,
+        46,
+        39,
+        13
+      ],
+      "silhouette": 0.09185066704975872,
+      "davies_bouldin": 2.5242036834812285
+    },
+    {
+      "method": "CLARA",
+      "metric": "manhattan",
+      "k": 5,
+      "cost": 1058.101566517234,
+      "sizes": [
+        57,
+        51,
+        38,
+        35,
+        35
+      ],
+      "silhouette": 0.0692034127539836,
+      "davies_bouldin": 2.190836814724949
+    },
+    {
+      "method": "K-medoids",
+      "metric": "manhattan",
+      "k": 6,
+      "cost": 1004.1754318096382,
+      "sizes": [
+        65,
+        52,
+        38,
+        26,
+        25,
+        10
+      ],
+      "silhouette": 0.1158214680150919,
+      "davies_bouldin": 2.1119672899011834
+    },
+    {
+      "method": "CLARA",
+      "metric": "manhattan",
+      "k": 6,
+      "cost": 1022.6150746011988,
+      "sizes": [
+        71,
+        61,
+        36,
+        33,
+        9,
+        6
+      ],
+      "silhouette": 0.09990690947406425,
+      "davies_bouldin": 1.9962195573202528
+    },
+    {
+      "method": "K-medoids",
+      "metric": "manhattan",
+      "k": 7,
+      "cost": 990.6397674656369,
+      "sizes": [
+        52,
+        44,
+        35,
+        32,
+        22,
+        21,
+        10
+      ],
+      "silhouette": 0.09001611342986553,
+      "davies_bouldin": 2.0317926336362993
+    },
+    {
+      "method": "CLARA",
+      "metric": "manhattan",
+      "k": 7,
+      "cost": 1002.3094565744727,
+      "sizes": [
+        46,
+        40,
+        36,
+        35,
+        32,
+        20,
+        7
+      ],
+      "silhouette": 0.09040585872300416,
+      "davies_bouldin": 2.08987480287585
+    },
+    {
+      "method": "K-medoids",
+      "metric": "manhattan",
+      "k": 8,
+      "cost": 953.4374249421755,
+      "sizes": [
+        58,
+        38,
+        34,
+        31,
+        30,
+        12,
+        8,
+        5
+      ],
+      "silhouette": 0.1084846302674486,
+      "davies_bouldin": 1.764506265689099
+    },
+    {
+      "method": "CLARA",
+      "metric": "manhattan",
+      "k": 8,
+      "cost": 992.3035443657703,
+      "sizes": [
+        67,
+        42,
+        36,
+        34,
+        11,
+        10,
+        8,
+        8
+      ],
+      "silhouette": 0.1185950557745638,
+      "davies_bouldin": 1.9727060388995872
+    }
+  ],
+  "agglomerative": [
+    {
+      "linkage": "ward",
+      "k": 2,
+      "sizes": [
+        113,
+        103
+      ],
+      "silhouette": 0.13204352274920209,
+      "davies_bouldin": 2.2198082104262062
+    },
+    {
+      "linkage": "ward",
+      "k": 3,
+      "sizes": [
+        108,
+        103,
+        5
+      ],
+      "silhouette": 0.1418080085576836,
+      "davies_bouldin": 1.7601226936312964
+    },
+    {
+      "linkage": "ward",
+      "k": 4,
+      "sizes": [
+        108,
+        81,
+        22,
+        5
+      ],
+      "silhouette": 0.1371468142953408,
+      "davies_bouldin": 1.5852009000006995
+    },
+    {
+      "linkage": "ward",
+      "k": 5,
+      "sizes": [
+        96,
+        81,
+        22,
+        12,
+        5
+      ],
+      "silhouette": 0.13767205398759064,
+      "davies_bouldin": 1.6642737615365395
+    },
+    {
+      "linkage": "ward",
+      "k": 6,
+      "sizes": [
+        96,
+        53,
+        28,
+        22,
+        12,
+        5
+      ],
+      "silhouette": 0.08645014168347964,
+      "davies_bouldin": 1.5917277946594854
+    },
+    {
+      "linkage": "ward",
+      "k": 7,
+      "sizes": [
+        78,
+        53,
+        28,
+        22,
+        18,
+        12,
+        5
+      ],
+      "silhouette": 0.09981769902056285,
+      "davies_bouldin": 1.607348327507164
+    },
+    {
+      "linkage": "ward",
+      "k": 8,
+      "sizes": [
+        57,
+        53,
+        28,
+        22,
+        21,
+        18,
+        12,
+        5
+      ],
+      "silhouette": 0.10940128127050708,
+      "davies_bouldin": 1.6157283932956723
+    },
+    {
+      "linkage": "complete",
+      "k": 2,
+      "sizes": [
+        211,
+        5
+      ],
+      "silhouette": 0.5283282007821526,
+      "davies_bouldin": 0.7572302538555358
+    },
+    {
+      "linkage": "complete",
+      "k": 3,
+      "sizes": [
+        193,
+        18,
+        5
+      ],
+      "silhouette": 0.24151044481704367,
+      "davies_bouldin": 1.4772469380148268
+    },
+    {
+      "linkage": "complete",
+      "k": 4,
+      "sizes": [
+        146,
+        47,
+        18,
+        5
+      ],
+      "silhouette": 0.1513656891498453,
+      "davies_bouldin": 1.665246562560153
+    },
+    {
+      "linkage": "complete",
+      "k": 5,
+      "sizes": [
+        75,
+        71,
+        47,
+        18,
+        5
+      ],
+      "silhouette": 0.11297931812968941,
+      "davies_bouldin": 1.8188473135218726
+    },
+    {
+      "linkage": "complete",
+      "k": 6,
+      "sizes": [
+        75,
+        71,
+        47,
+        18,
+        4,
+        1
+      ],
+      "silhouette": 0.11061882634880066,
+      "davies_bouldin": 1.5902811287621372
+    },
+    {
+      "linkage": "complete",
+      "k": 7,
+      "sizes": [
+        75,
+        71,
+        36,
+        18,
+        11,
+        4,
+        1
+      ],
+      "silhouette": 0.10128414738052724,
+      "davies_bouldin": 1.589103782573282
+    },
+    {
+      "linkage": "complete",
+      "k": 8,
+      "sizes": [
+        75,
+        37,
+        36,
+        34,
+        18,
+        11,
+        4,
+        1
+      ],
+      "silhouette": 0.09724508312752642,
+      "davies_bouldin": 1.7452435337138434
+    },
+    {
+      "linkage": "average",
+      "k": 2,
+      "sizes": [
+        210,
+        6
+      ],
+      "silhouette": 0.5014423579889963,
+      "davies_bouldin": 0.8826183562706825
+    },
+    {
+      "linkage": "average",
+      "k": 3,
+      "sizes": [
+        210,
+        5,
+        1
+      ],
+      "silhouette": 0.44809781537638,
+      "davies_bouldin": 0.7585730546022704
+    },
+    {
+      "linkage": "average",
+      "k": 4,
+      "sizes": [
+        210,
+        3,
+        2,
+        1
+      ],
+      "silhouette": 0.42426190055310553,
+      "davies_bouldin": 0.7298445599558382
+    },
+    {
+      "linkage": "average",
+      "k": 5,
+      "sizes": [
+        197,
+        13,
+        3,
+        2,
+        1
+      ],
+      "silhouette": 0.2779092701070617,
+      "davies_bouldin": 0.9657934108823968
+    },
+    {
+      "linkage": "average",
+      "k": 6,
+      "sizes": [
+        196,
+        13,
+        3,
+        2,
+        1,
+        1
+      ],
+      "silhouette": 0.20520934209368302,
+      "davies_bouldin": 0.9037819682663417
+    },
+    {
+      "linkage": "average",
+      "k": 7,
+      "sizes": [
+        196,
+        13,
+        3,
+        1,
+        1,
+        1,
+        1
+      ],
+      "silhouette": 0.1929239631994528,
+      "davies_bouldin": 0.7555341731676354
+    },
+    {
+      "linkage": "average",
+      "k": 8,
+      "sizes": [
+        171,
+        25,
+        13,
+        3,
+        1,
+        1,
+        1,
+        1
+      ],
+      "silhouette": 0.16558931159151993,
+      "davies_bouldin": 0.8632573392219862
+    },
+    {
+      "linkage": "single",
+      "k": 2,
+      "sizes": [
+        215,
+        1
+      ],
+      "silhouette": 0.6378938017117309,
+      "davies_bouldin": 0.2505925816233508
+    },
+    {
+      "linkage": "single",
+      "k": 3,
+      "sizes": [
+        214,
+        1,
+        1
+      ],
+      "silhouette": 0.5092378222871387,
+      "davies_bouldin": 0.31616313684200464
+    },
+    {
+      "linkage": "single",
+      "k": 4,
+      "sizes": [
+        211,
+        3,
+        1,
+        1
+      ],
+      "silhouette": 0.45171271631688237,
+      "davies_bouldin": 0.5086658635351653
+    },
+    {
+      "linkage": "single",
+      "k": 5,
+      "sizes": [
+        210,
+        3,
+        1,
+        1,
+        1
+      ],
+      "silhouette": 0.29425667822875395,
+      "davies_bouldin": 0.514850804281368
+    },
+    {
+      "linkage": "single",
+      "k": 6,
+      "sizes": [
+        209,
+        3,
+        1,
+        1,
+        1,
+        1
+      ],
+      "silhouette": 0.2084778504261873,
+      "davies_bouldin": 0.5256091702132479
+    },
+    {
+      "linkage": "single",
+      "k": 7,
+      "sizes": [
+        209,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "silhouette": 0.20248472248735427,
+      "davies_bouldin": 0.5096899970414598
+    },
+    {
+      "linkage": "single",
+      "k": 8,
+      "sizes": [
+        208,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "silhouette": 0.1401417457043946,
+      "davies_bouldin": 0.5231406859621526
+    }
+  ],
+  "dbscan": {
+    "min_samples": 5,
+    "eps_from_knee": 2.3246039179181888,
+    "runs": [
+      {
+        "eps": 1.7434529384386415,
+        "eps_factor": 0.75,
+        "min_samples": 5,
+        "n_clusters": 1,
+        "noise_share": 0.2638888888888889,
+        "sizes": [
+          159
+        ],
+        "silhouette": null,
+        "davies_bouldin": null
+      },
+      {
+        "eps": 2.3246039179181888,
+        "eps_factor": 1.0,
+        "min_samples": 5,
+        "n_clusters": 1,
+        "noise_share": 0.06944444444444445,
+        "sizes": [
+          201
+        ],
+        "silhouette": null,
+        "davies_bouldin": null
+      },
+      {
+        "eps": 2.905754897397736,
+        "eps_factor": 1.25,
+        "min_samples": 5,
+        "n_clusters": 1,
+        "noise_share": 0.023148148148148147,
+        "sizes": [
+          211
+        ],
+        "silhouette": null,
+        "davies_bouldin": null
+      }
+    ]
+  },
+  "method_summary": [
+    {
+      "method": "K-means",
+      "metric": "euclidean",
+      "best_k": 2,
+      "best_silhouette": 0.24449767963129215,
+      "sizes_at_best_k": [
+        164,
+        52
+      ],
+      "silhouette_at_chosen_k": 0.24449767963129215,
+      "sizes_at_chosen_k": [
+        164,
+        52
+      ]
+    },
+    {
+      "method": "K-medoids",
+      "metric": "euclidean",
+      "best_k": 4,
+      "best_silhouette": 0.14009236077187925,
+      "sizes_at_best_k": [
+        76,
+        68,
+        46,
+        26
+      ],
+      "silhouette_at_chosen_k": 0.13069068638861922,
+      "sizes_at_chosen_k": [
+        117,
+        99
+      ]
+    },
+    {
+      "method": "K-medoids",
+      "metric": "manhattan",
+      "best_k": 3,
+      "best_silhouette": 0.14631126819429438,
+      "sizes_at_best_k": [
+        93,
+        88,
+        35
+      ],
+      "silhouette_at_chosen_k": 0.14357818282417398,
+      "sizes_at_chosen_k": [
+        115,
+        101
+      ]
+    },
+    {
+      "method": "CLARA",
+      "metric": "euclidean",
+      "best_k": 2,
+      "best_silhouette": 0.24250580109393158,
+      "sizes_at_best_k": [
+        167,
+        49
+      ],
+      "silhouette_at_chosen_k": 0.24250580109393158,
+      "sizes_at_chosen_k": [
+        167,
+        49
+      ]
+    },
+    {
+      "method": "CLARA",
+      "metric": "manhattan",
+      "best_k": 2,
+      "best_silhouette": 0.1401003816822054,
+      "sizes_at_best_k": [
+        116,
+        100
+      ],
+      "silhouette_at_chosen_k": 0.1401003816822054,
+      "sizes_at_chosen_k": [
+        116,
+        100
+      ]
+    },
+    {
+      "method": "agglomerative (ward)",
+      "metric": "euclidean",
+      "best_k": 3,
+      "best_silhouette": 0.1418080085576836,
+      "sizes_at_best_k": [
+        108,
+        103,
+        5
+      ],
+      "silhouette_at_chosen_k": 0.13204352274920209,
+      "sizes_at_chosen_k": [
+        113,
+        103
+      ]
+    },
+    {
+      "method": "agglomerative (complete)",
+      "metric": "euclidean",
+      "best_k": 2,
+      "best_silhouette": 0.5283282007821526,
+      "sizes_at_best_k": [
+        211,
+        5
+      ],
+      "silhouette_at_chosen_k": 0.5283282007821526,
+      "sizes_at_chosen_k": [
+        211,
+        5
+      ]
+    },
+    {
+      "method": "agglomerative (average)",
+      "metric": "euclidean",
+      "best_k": 2,
+      "best_silhouette": 0.5014423579889963,
+      "sizes_at_best_k": [
+        210,
+        6
+      ],
+      "silhouette_at_chosen_k": 0.5014423579889963,
+      "sizes_at_chosen_k": [
+        210,
+        6
+      ]
+    },
+    {
+      "method": "agglomerative (single)",
+      "metric": "euclidean",
+      "best_k": 2,
+      "best_silhouette": 0.6378938017117309,
+      "sizes_at_best_k": [
+        215,
+        1
+      ],
+      "silhouette_at_chosen_k": 0.6378938017117309,
+      "sizes_at_chosen_k": [
+        215,
+        1
+      ]
+    }
+  ],
+  "chosen": {
+    "kind": "kmeans",
+    "k": 2,
+    "why": "No k in 3-4 was within 0.05 of the best acceptable silhouette, so the best one was taken: kmeans k=2 (silhouette 0.244).",
+    "silhouette": 0.24449767963129215,
+    "davies_bouldin": 1.8585709064991507,
+    "sizes": [
+      164,
+      52
+    ],
+    "size_by_cluster": {
+      "0": 164,
+      "1": 52
+    },
+    "names": {
+      "1": "slow to respond",
+      "0": "middle of the road"
+    },
+    "descriptions": {
+      "0": "middle of the road: merges 83% of outside PRs, first reply ~4 h, merge ~0.3 days",
+      "1": "slow to respond: merges 69% of outside PRs, first reply ~25 h, merge ~2.0 days"
+    },
+    "centers_z": {
+      "0": {
+        "repo_outsider_merge_rate": 0.239,
+        "repo_merge_rate": 0.329,
+        "repo_median_hours_first_response": -0.217,
+        "repo_median_days_to_merge": -0.293,
+        "repo_no_response_rate": -0.05,
+        "repo_stale_open_rate": -0.291,
+        "repo_outsider_share": -0.113,
+        "repo_n_prs_year": 0.23
+      },
+      "1": {
+        "repo_outsider_merge_rate": -0.754,
+        "repo_merge_rate": -1.039,
+        "repo_median_hours_first_response": 0.683,
+        "repo_median_days_to_merge": 0.923,
+        "repo_no_response_rate": 0.158,
+        "repo_stale_open_rate": 0.917,
+        "repo_outsider_share": 0.356,
+        "repo_n_prs_year": -0.726
+      }
+    },
+    "member_mean_z": {
+      "0": {
+        "repo_outsider_merge_rate": 0.239,
+        "repo_merge_rate": 0.329,
+        "repo_median_hours_first_response": -0.217,
+        "repo_median_days_to_merge": -0.293,
+        "repo_no_response_rate": -0.05,
+        "repo_stale_open_rate": -0.291,
+        "repo_outsider_share": -0.113,
+        "repo_n_prs_year": 0.23
+      },
+      "1": {
+        "repo_outsider_merge_rate": -0.754,
+        "repo_merge_rate": -1.039,
+        "repo_median_hours_first_response": 0.683,
+        "repo_median_days_to_merge": 0.923,
+        "repo_no_response_rate": 0.158,
+        "repo_stale_open_rate": 0.917,
+        "repo_outsider_share": 0.356,
+        "repo_n_prs_year": -0.726
+      }
+    },
+    "profiles_raw_median": {
+      "0": {
+        "repo_outsider_merge_rate": 0.8274150268336314,
+        "repo_merge_rate": 0.8886008796964711,
+        "repo_median_hours_first_response": 4.295555555555556,
+        "repo_median_days_to_merge": 0.3119589120370371,
+        "repo_no_response_rate": 0.2222222222222222,
+        "repo_stale_open_rate": 0.02127659574468085,
+        "repo_outsider_share": 0.5722113328581611,
+        "repo_n_prs_year": 410.5
+      },
+      "1": {
+        "repo_outsider_merge_rate": 0.6876172607879925,
+        "repo_merge_rate": 0.7602627257799671,
+        "repo_median_hours_first_response": 24.57472222222222,
+        "repo_median_days_to_merge": 2.045405092592593,
+        "repo_no_response_rate": 0.30194805194805197,
+        "repo_stale_open_rate": 0.10331143951833607,
+        "repo_outsider_share": 0.6840463458110517,
+        "repo_n_prs_year": 111.5
+      }
+    }
+  },
+  "agreement_ari_with_deployed": {
+    "kmeans": 1.0,
+    "agglomerative_ward": 0.17031758800863675,
+    "kmedoids_euclidean": 0.11271666221039049,
+    "kmedoids_manhattan": 0.1698623466897356,
+    "clara_euclidean": 0.17245046421363663,
+    "clara_manhattan": 0.13296282136827434
+  },
+  "ablations": {
+    "no_scaling": {
+      "sizes": [
+        136,
+        80
+      ],
+      "silhouette": 0.3068344936932399,
+      "davies_bouldin": 1.2305014110102206,
+      "ari_vs_deployed": 0.1972820136433487
+    },
+    "no_log1p": {
+      "sizes": [
+        192,
+        24
+      ],
+      "silhouette": 0.43691325253440183,
+      "davies_bouldin": 1.5449302719316336,
+      "ari_vs_deployed": 0.46017140807485174
+    },
+    "drop_n_prs_year": {
+      "sizes": [
+        187,
+        29
+      ],
+      "silhouette": 0.3462504280960122,
+      "davies_bouldin": 1.4996552375111698,
+      "ari_vs_deployed": 0.4880409439837967
+    }
+  },
+  "merge_rate_by_cluster": {
+    "train": {
+      "overall_merge_rate": 0.6826241134751773,
+      "share_with_cluster": 0.995419621749409,
+      "by_cluster": [
+        {
+          "cluster": -1,
+          "name": "not enough history",
+          "n_pairs": 31,
+          "merge_rate": 0.9354838709677419,
+          "n_outsider_pairs": 15,
+          "outsider_merge_rate": 0.8666666666666667
+        },
+        {
+          "cluster": 0,
+          "name": "middle of the road",
+          "n_pairs": 5407,
+          "merge_rate": 0.6907712224893656,
+          "n_outsider_pairs": 3172,
+          "outsider_merge_rate": 0.6046658259773013
+        },
+        {
+          "cluster": 1,
+          "name": "slow to respond",
+          "n_pairs": 1330,
+          "merge_rate": 0.643609022556391,
+          "n_outsider_pairs": 962,
+          "outsider_merge_rate": 0.5717255717255717
+        }
+      ]
+    },
+    "val": {
+      "overall_merge_rate": 0.6223855285472019,
+      "share_with_cluster": 0.998304126625212,
+      "by_cluster": [
+        {
+          "cluster": -1,
+          "name": "not enough history",
+          "n_pairs": 3,
+          "merge_rate": 1.0,
+          "n_outsider_pairs": 1,
+          "outsider_merge_rate": 1.0
+        },
+        {
+          "cluster": 0,
+          "name": "middle of the road",
+          "n_pairs": 1405,
+          "merge_rate": 0.6355871886120996,
+          "n_outsider_pairs": 868,
+          "outsider_merge_rate": 0.5276497695852534
+        },
+        {
+          "cluster": 1,
+          "name": "slow to respond",
+          "n_pairs": 361,
+          "merge_rate": 0.5678670360110804,
+          "n_outsider_pairs": 250,
+          "outsider_merge_rate": 0.44
+        }
+      ]
+    },
+    "test": {
+      "overall_merge_rate": 0.5430801561092765,
+      "share_with_cluster": 0.9930951666166317,
+      "by_cluster": [
+        {
+          "cluster": -1,
+          "name": "not enough history",
+          "n_pairs": 23,
+          "merge_rate": 0.5652173913043478,
+          "n_outsider_pairs": 19,
+          "outsider_merge_rate": 0.47368421052631576
+        },
+        {
+          "cluster": 0,
+          "name": "middle of the road",
+          "n_pairs": 2445,
+          "merge_rate": 0.5439672801635992,
+          "n_outsider_pairs": 1638,
+          "outsider_merge_rate": 0.4267399267399267
+        },
+        {
+          "cluster": 1,
+          "name": "slow to respond",
+          "n_pairs": 863,
+          "merge_rate": 0.5399768250289687,
+          "n_outsider_pairs": 672,
+          "outsider_merge_rate": 0.43601190476190477
+        }
+      ]
+    }
+  },
+  "note": "Unsupervised: no labels were used to fit or choose. The val/test merge rates are descriptive only."
+}

@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body { width: 290px; margin: 12px; font: 14px/1.4 -apple-system, "Segoe UI", Roboto, sans-serif; color: #1d1d1f; }
+    h1 { font-size: 16px; margin: 0 0 8px; }
+    label { display: block; font-size: 12px; color: #6b6b70; margin-top: 8px; }
+    input { width: 100%; box-sizing: border-box; font: inherit; padding: 6px 8px; margin-top: 2px;
+            border: 1px solid #d0d7de; border-radius: 6px; }
+    .row { display: flex; gap: 8px; margin-top: 12px; }
+    button { font: inherit; padding: 6px 12px; border-radius: 6px; border: 1px solid #d0d7de; background: #f6f8fa; cursor: pointer; }
+    button.primary { background: #3b5bdb; border-color: #3b5bdb; color: #fff; }
+    #msg { margin-top: 10px; font-size: 12px; min-height: 16px; }
+    .ok { color: #2b8a3e; } .bad { color: #c92a2a; }
+  </style>
+</head>
+<body>
+  <h1>PRISM settings</h1>
+  <label>Your GitHub username
+    <input id="username" placeholder="octocat">
+  </label>
+  <label>Backend address
+    <input id="backend" placeholder="http://localhost:8000">
+  </label>
+  <div class="row">
+    <button class="primary" id="save">Save</button>
+    <button id="test">Test connection</button>
+  </div>
+  <div id="msg"></div>
+  <script src="popup.js"></script>
+</body>
+</html>
